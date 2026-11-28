@@ -8,7 +8,8 @@ export default defineConfig({
             input: [
                 'resources/css/app.css', 
                 'resources/js/app.js', 
-                'resources/css/global.css'
+                'resources/css/global.css',
+                'resources/js/global.js'
             ],
             refresh: true,
         }),

@@ -26,7 +26,7 @@ header{
     align-items: center;
     justify-content: space-between;
     background-color: #FFFFFF;
-    padding: 20px 50px;
+    padding: 10px 50px;
     border-bottom: 2px solid #D91B5B;
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
@@ -71,7 +71,7 @@ header{
 }
 
 .nav-link:focus-visible{
-    outline: 3px solid #3C5BDA;
+    outline: 2px solid #3C5BDA;
     border-radius: 8px;
 }
 
@@ -114,6 +114,24 @@ header{
 .cart-btn:focus-visible{
     border: 1px solid #D91B5B;
     outline: 2px solid #3C5BDA;
+}
+
+.cart-badge{
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    
+    border-radius: 100px;
+    border: 2px solid white;
+
+    background-color: #D91B5B;
+    
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
 }
 
 /*Tombol Login*/
@@ -176,5 +194,129 @@ header{
 }
 
 .daftar-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+/*User Dropdown*/
+.user-dropdown{
+    position: relative;
+}
+
+.dropdown-btn{
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    height: 50px;
+
+    gap: 8px;
+    padding: 10px 10px 10px 4px;
+    border-radius: 100px;
+    border: 1px solid #FBD9E7;
+    background-color: white;
+    color: #1E1436;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dropdown-btn:hover{
+    border: 1px solid #D91B5B;
+}
+
+.dropdown-btn:active{
+    background-color: #FBD9E7;
+}
+
+.dropdown-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.user-avatar{
+    width: 36px;
+    height: 36px;
+
+    border-radius: 100px;
+    background-color: #CDB8F5;
+    color: #4B2F8F;
+    font-size: 13px;
+    font-weight: 600;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow-down{
+    font-size: 20px;
+    color: #1E1436;
+}
+
+/*Dropdown*/
+.user-dropdown.open .arrow-down{
+    transform: rotate(180deg);
+}
+
+.dropdown-menu{
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 280px;
+
+    background-color: white;
+    border: 2px solid #FBD9E7;
+    border-radius: 8px;
+    padding: 15px 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 200;
+}
+
+.user-dropdown.open .dropdown-menu{
+    display: flex;
+}
+
+.dropdown-item{
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1E1436;
+    
+    cursor: pointer;
+}
+
+.dropdown-icon{
+    font-size: 30px;
+}
+
+.dropdown-item.logout{
+    color: #D92D1F;
+}
+
+.dropdown-item:hover{
+    background-color: #FBD9E7;
+}
+
+.dropdown-item:active{
+    border: 1px solid #D91B5B;
+    font-weight: 600;
+}
+
+.dropdown-item:focus-visible{
     outline: 2px solid #3C5BDA;
 }
