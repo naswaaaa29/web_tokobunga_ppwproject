@@ -1,0 +1,180 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1E1536;
+    font-weight: 500;
+    font-size: 16px;
+
+    background-color: #FCD9E6;
+}
+
+
+header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    padding: 20px 50px;
+    border-bottom: 2px solid #D91B5B;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+/*Bagian nama toko*/
+.navbar-brand{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1E1536;
+}
+
+/*Bagian Menu Navigasi*/
+.menu-navbar{
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-link{
+    text-decoration: none;
+    color: #1E1536;
+    padding: 10px 5px;
+    display: inline-block;
+}
+
+.nav-link:hover{
+    color: #D91B5B;
+    border-bottom: 2px solid #FCD9E6;
+}
+
+.nav-link.active{
+    border-bottom: 2px solid #D91B5B;
+    font-weight: 600;
+    color: #D91B5B;
+}
+
+.nav-link:focus-visible{
+    outline: 3px solid #3C5BDA;
+    border-radius: 8px;
+}
+
+/*Bagian Tombol cart*/
+.tombol-navbar{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-btn{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    
+    border-radius: 100px;
+    border: 1px solid #E4D9F7;
+    
+    background-color: #FFFFFF;
+    
+    color: #1E1436;
+    text-decoration: none;
+}
+
+.cart-btn:hover{
+    background-color: #FBD9E7;
+    color: #D91B5B;
+}
+
+.cart-btn:active{
+    background-color: #EFBED3;
+    color: #D91B5B;
+    border: 1px solid #D91B5B;
+}
+
+.cart-btn:focus-visible{
+    border: 1px solid #D91B5B;
+    outline: 2px solid #3C5BDA;
+}
+
+/*Tombol Login*/
+.login-btn{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: #D91B5B;
+
+    padding: 8px 10px;
+    border-radius: 100px;
+
+    width: 100px;
+    height: 50px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-btn:hover{
+    background-color: #efbed380;
+}
+
+.login-btn:active{
+    background-color: #EFBED3;
+}
+
+.login-btn:focus-visible{
+    border: 1px solid #E4D9F7;
+    outline: 2px solid #3C5BDA;
+}
+
+/*Tombol daftar*/
+.daftar-btn{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+
+    background-color: #D91B5B;
+
+    padding: 8px 10px;
+    border-radius: 100px;
+
+    width: 100px;
+    height: 50px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.daftar-btn:hover{
+    background-color: #B8134C;
+}
+
+.daftar-btn:active{
+    background-color: #9A0F40;
+}
+
+.daftar-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
