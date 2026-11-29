@@ -18,6 +18,6 @@
 </head>
 
 <body>
-        
+    @include('navbarbefore')
 </body>
 </html>
