@@ -1,0 +1,177 @@
+main{
+    padding: 20px 100px 0;
+}
+
+/*----------------Bagian HERO----------------------*/
+.hero-section{
+    overflow: hidden;
+}
+
+.hero-container{
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content{
+    width: 65%;
+    padding-left: 5px;
+}
+
+.hero-content h2{
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B8134C;
+    margin-bottom: 16px;
+}
+
+.highlight{
+    color: #B8134C;
+}
+
+.hero-content h1{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.hero-content p{
+    color: #5F5780;
+    margin-bottom: 16px;
+}
+
+.hero-btn{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.katalog-btn, .custom-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 10px;
+    border-radius: 100px;
+    width: 200px;
+    height: 50px;
+
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.katalog-btn{
+    color: #FFFFFF;
+    background-color: #D91B5B;
+}
+
+.katalog-btn:hover{
+    background-color: #B8134C;
+}
+
+.katalog-btn:active{
+    background-color: #9A0F40;
+}
+
+.katalog-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.custom-btn{
+    color: #1E1436;
+    background-color: #CDB8F5;
+}
+
+.custom-btn:hover{
+    background-color: #B097E2;
+}
+
+.custom-btn:active{
+    background-color: #9878D9;
+}
+
+.custom-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.hero-image{
+    width: 45%;
+    display: flex;
+    justify-content: flex-end;
+    align-self: flex-end;
+}
+
+.hero-image img{
+    width: 650px;
+    max-width: none;
+    height: auto;
+    display: block;
+    filter: drop-shadow(10px -10px 3px rgba(154, 15, 61, 0.25));
+    margin-right: -80px;
+    margin-bottom: -200px;
+}
+
+/*----------------Bagian Katalog---------------------*/
+.katalog-section{
+    background-color: #F8F5FE;
+    border-radius: 24px 24px 0 0;
+    padding: 80px 64px;
+}
+
+.katalog-header{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E4D9F7;
+    margin-bottom: 56px;
+}
+
+.katalog-header h2{
+    color: #B8134C;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    
+    margin-bottom: 8px;
+}
+
+.katalog-header h3{
+    color: #1E1436;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.lihat-semua{
+    font-weight: 700;
+    color: #D91B5B;
+    text-decoration: none;
+    padding: 5px;
+}
+
+.lihat-semua:hover{
+    border-bottom: 2px solid #FCD9E6;
+}
+
+.lihat-semua:active{
+    border-bottom: 2px solid #D91B5B;
+}
+
+.lihat-semua:focus-visible{
+    outline: 2px solid #3C5BDA;
+    border-radius: 8px;
+}
+
+.produk-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 350px);
+    justify-content: space-between;
+}
+
