@@ -19,7 +19,7 @@
             <!--Menu Navigasi-->
             <ul class='menu-navbar'>
                 <li>
-                    <a href='{{url("beranda")}}' class='nav-link active'>Beranda</a>
+                    <a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a>
                 </li>
 
                 <li>
@@ -27,7 +27,7 @@
                 </li>
 
                 <li>
-                    <a href='#' class='nav-link'>Custom Buket</a>
+                    <a href="{{ url('/custom-buket') }}" class="nav-link {{ request()->is('custom-buket*') ? 'active' : '' }}" class='nav-link'>Custom Buket</a>
                 </li>
 
                 <li>
