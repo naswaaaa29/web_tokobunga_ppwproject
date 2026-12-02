@@ -171,7 +171,36 @@ main{
 
 .produk-grid{
     display: grid;
-    grid-template-columns: repeat(3, 350px);
-    justify-content: space-between;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.produk-card{
+    min-width: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #FBD9E7;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.produk-img{
+    position: relative;
+    background-color: #EFE6FB;
+
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    overflow: hidden;
+}
+
+.produk-img img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
