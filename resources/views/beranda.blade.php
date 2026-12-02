@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florea - Rangkai Buket Impianmu</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,8 @@
     @vite([
         'resources/css/global.css',
         'resources/css/beranda.css',
-        'resources/js/global.js'
+        'resources/js/global.js',
+        'resources/js/beranda.js'
     ])
 </head>
 
@@ -46,8 +48,8 @@
     </section>
 
     <section class='katalog-section'>
-        <div class='katalog-header'>
-            <div>
+        <div class='subheader'>
+            <div class='subheading'>
                 <h2>KATALOG</h2>
                 <h3>Paling Banyak Dipesan</h3>
             </div>
@@ -64,14 +66,14 @@
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Meadow Fresh Bouquet</h3>
                     <p class='harga-produk'>Rp 185.000</p>
-                    <p class='deskripsi-produk'>Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan untuk kado ulang tahun atau ucapan lekas sembuh.</p>
+                    <p class='deskripsi-produk'>Buket segar paduan lily putih dan daisy dalam balutan mesh hijau, pilihan menenangkan untuk kado ulang tahun atau ucapan lekas sembuh.</p>
                 </div>
 
                 <div class='produk-btn'>
                     <div class='qty-control'>
-                        <button type='button' class='qty-btn minus'>-<button>
-                        <span class='qty-nilai'>0</span>
-                        <button type='button' class='qty-btn plus'>+</button>
+                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
+                        <span class='qty-nilai'>1</span>
+                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
                     </div>
 
                     <button type='button' class='btn-tambah'>Tambah</button>
@@ -86,22 +88,22 @@
 
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Golden Sunshine Bouquet</h3>
-                    <p class='harga-produk'>Rp Rp 220.000</p>
-                    <p class='deskripsi-produk'>Kehangatan empat bunga matahari yang mekar cerah berpadu manis dengan baby's breath dan aksen pita goni natural. Buket penuh energi positif untuk menyemangati hari atau merayakan kelulusan sahabat.</p>
+                    <p class='harga-produk'>Rp 220.000</p>
+                    <p class='deskripsi-produk'>Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari atau kado kelulusan.</p>
                 </div>
 
                 <div class='produk-btn'>
                     <div class='qty-control'>
-                        <button type='button' class='qty-btn minus'>-<button>
-                        <span class='qty-nilai'>0</span>
-                        <button type='button' class='qty-btn plus'>+</button>
+                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
+                        <span class='qty-nilai'>1</span>
+                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
                     </div>
 
                     <button type='button' class='btn-tambah'>Tambah</button>
                 </div>
             </div>
 
-            <div class='produk-card'>
+            <div class='produk-card stok-habis'>
                 <div class='produk-img'>
                     <span class='badge stok-habis'>Stok Habis</span>
                     <img src='{{ asset ("images/Rustic Memories.png")}}' alt='Rustic Memories Bouquet'>
@@ -110,20 +112,114 @@
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Rustic Memories Bouquet</h3>
                     <p class='harga-produk'>Rp 150.000</p>
-                    <p class='deskripsi-produk'>Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu, sempurna sebagai dekorasi ruang maupun kado berkesan.</p>
+                    <p class='deskripsi-produk'>Paduan estetik earth tone dari mawar kering, bunny tails, dan baby's breath. Keindahan abadi tanpa layu untuk dekorasi ruang maupun kado berkesan.</p>
                 </div>
 
                 <div class='produk-btn'>
                     <div class='qty-control'>
-                        <button type='button' class='qty-btn minus'>-<button>
-                        <span class='qty-nilai'>0</span>
-                        <button type='button' class='qty-btn plus'>+</button>
+                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
+                        <span class='qty-nilai'>1</span>
+                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
                     </div>
 
                     <button type='button' class='btn-tambah'>Tambah</button>
                 </div>
             </div>
         </div>        
+    </section>
+
+    <section class='carapesan-section' id='cara-pesan'>
+        <div class='subheader'>
+            <div class='subheading'>
+                <h2>CARA PESAN</h2>
+                <h3>Empat langkah sampai buket tiba</h3>
+            </div>
+        </div>
+
+        <div class="carapesan-grid">
+            <div class="carapesan-card">
+                <div class="nomor">1</div>
+                <h3>Pilih buket</h3>
+                <p>Pilih dari katalog atau rancang sendiri lewat halaman custom dengan preview langsung.</p>
+            </div>
+
+            <div class="carapesan-card">
+                <div class="nomor">2</div>
+                <h3>Tulis kartu</h3>
+                <p>Tambahkan kartu ucapan dengan template pilihanmu.</p>
+            </div>
+
+            <div class="carapesan-card">
+                <div class="nomor">3</div>
+                <h3>Pilih opsi pengambilan dan bayar</h3>
+                <p>Pilih antar atau ambil di toko, lalu lakukan pembayaran.</p>
+            </div>
+
+            <div class="carapesan-card">
+                <div class="nomor">4</div>
+                <h3>Pantau progresnya</h3>
+                <p>Lihat status buket dari diterima, dibuat, sampai siap diantar atau diambil.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class='faq-section'>
+        <div class='subheader'>
+            <div class='subheading'>
+                <h2>FAQ</h2>
+                <h3>Pertanyaan yang sering ditanyakan</h3>
+            </div>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button type="button" class="faq-question">                        <span>Bagaimana cara memesan buket?</span>
+                    <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question">                        <span>Apakah buket bisa diambil di toko?</span>
+                    <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question">                        <span>Berapa lama buket dikerjakan?</span>
+                    <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question">                        <span>Bagaimana cara melihat status pesananku?</span>
+                    <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                    </p>
+                </div>
+            </div>
+        </div>
     </section>
     </main>
 

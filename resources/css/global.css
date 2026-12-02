@@ -18,7 +18,7 @@ body {
 
 
 header{
-    position: sticky;
+    position: fixed;
     top: 0;
     z-index: 1000;
     width: 100%;
@@ -39,12 +39,15 @@ header{
 .navbar-brand{
     display: flex;
     align-items: center;
-    gap: 8px;
     text-decoration: none;
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 20px;
     font-weight: 600;
     color: #1E1536;
+}
+
+.navbar-brand img{
+    width: 50px;
 }
 
 /*Bagian Menu Navigasi*/

@@ -1,5 +1,5 @@
 main{
-    padding: 20px 100px 0;
+    padding: 20px 80px 0;
 }
 
 /*----------------Bagian HERO----------------------*/
@@ -64,6 +64,8 @@ main{
 
     text-decoration: none;
     font-weight: 700;
+    font-family: inherit;
+    font-size: inherit;
 }
 
 .katalog-btn{
@@ -121,10 +123,10 @@ main{
 .katalog-section{
     background-color: #F8F5FE;
     border-radius: 24px 24px 0 0;
-    padding: 80px 64px;
+    padding: 80px 48px;
 }
 
-.katalog-header{
+.subheader{
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -133,7 +135,7 @@ main{
     margin-bottom: 56px;
 }
 
-.katalog-header h2{
+.subheading h2{
     color: #B8134C;
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 24px;
@@ -142,7 +144,7 @@ main{
     margin-bottom: 8px;
 }
 
-.katalog-header h3{
+.subheading h3{
     color: #1E1436;
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 18px;
@@ -185,9 +187,19 @@ main{
     flex-direction: column;
 }
 
+.produk-card:hover{
+    box-shadow: 5px -5px 20px rgba(154, 15, 61, 0.25);
+}
+
+.produk-card:not(.stok-habis):hover .nama-produk{
+    color: #D91B5B;
+}
+
 .produk-img{
     position: relative;
     background-color: #EFE6FB;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
 
     height: 220px;
     display: flex;
@@ -199,8 +211,288 @@ main{
 }
 
 .produk-img img{
-    max-width: 100%;
-    max-height: 100%;
+    width: 165%;
+    margin-bottom: -100px;
     object-fit: contain;
 }
 
+.badge{
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 8px 10px;
+    border-radius: 100px;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.badge.bestseller{
+    background-color: #FBD9E7;
+    color: #D91B5B;
+}
+
+.badge.stok-terbatas{
+    background-color: #FFF1D6;
+    color: #7A4B00;
+}
+
+.badge.stok-habis{
+    background-color: #5E4A54;
+    color: #EBDDE3;
+}
+
+.produk-detail{
+    flex: 1;
+    padding: 25px 15px;
+}
+
+.nama-produk{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.harga-produk{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #B8134C;
+    margin-top: 3px;
+}
+
+.deskripsi-produk{
+    color: #5F5780;
+    margin-top: 8px;
+}
+
+.produk-btn{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 16px 16px;
+}
+
+.qty-control{
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    border: 1px solid #D91B5B;
+    border-radius: 100px;
+    
+    padding: 8px;
+    min-width: 105px;
+    height: 50px;
+    box-sizing: border-box;
+}
+
+.qty-btn{
+    background: none;
+    border: none;
+    
+    color: #1E1436;
+    cursor: pointer;
+    padding: 6px 8px;
+
+    border-radius: 100px;
+}
+
+.qty-btn span{
+    font-size: 18px;
+}
+
+.qty-btn:hover:not(:disabled) {
+    color: #C81D59;
+    background-color: #FBD9E7;
+}
+
+.qty-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.qty-btn:disabled{
+    color: #E4D9F7;
+    cursor: default;
+}
+
+.qty-nilai{
+    color: #1E1436;
+    text-align: center;
+}
+
+.btn-tambah{
+    flex: 1;
+    max-width: 120px;
+    height: 50px;
+
+    border: none;
+    border-radius: 100px;
+
+    background-color: #D91B5B;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-tambah:hover{
+    background-color: #B8134C;
+}
+
+.btn-tambah:active{
+    background-color: #9A0F40;
+}
+
+.btn-tambah:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+/*Klo stoknya habis*/
+.produk-card.stok-habis .produk-img{
+    background-color: #EDE6EA;
+}
+
+.produk-card.stok-habis img{
+    opacity: 0.5;
+    filter: grayscale(25%);
+}
+
+.produk-card.stok-habis .nama-produk,
+.produk-card.stok-habis .harga-produk,
+.produk-card.stok-habis .deskripsi-produk{
+    color: #6B5560;
+}
+
+.produk-card.stok-habis .qty-control{
+    border-color: #EBDDE3;
+}
+
+.produk-card.stok-habis .qty-btn,
+.produk-card.stok-habis .qty-nilai{
+    color: #A08C97;
+}
+
+.produk-card.stok-habis .btn-tambah,
+.btn-tambah:disabled{
+    background-color: #EBDDE3;
+    color: #A08C97;
+    cursor: default;
+    pointer-events: none;
+}
+
+/*Cara pesan*/
+.carapesan-section{
+    background-color: #EFE7FC;
+    padding: 48px 64px;
+}
+
+.carapesan-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.carapesan-card{
+    border: 1px solid #FBD9E7;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.nomor{
+    width: 44px;
+    height: 44px;
+
+    background-color: #D91B5B;
+    color: #FFFFFF;
+
+    font-weight: 700;
+    border-radius: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 16px;
+}
+
+.carapesan-card h3{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.carapesan-card p{
+    color: #5F5780;
+}
+
+/*FAQ*/
+.faq-section{
+    padding: 56px 64px 80px;
+    background-color: #F8F5FE;
+}
+.faq-list{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.faq-item{
+    background-color: #FFFFFF;
+    border: 1px solid #FBD9E7;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.faq-item:hover{
+    border: 1px solid #B8134C;
+}
+
+.faq-question{
+    width: 100%;
+    background: none;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    text-align: left;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+.open-faq{
+    flex-shrink: 0;
+    color: #1E1436;
+}
+
+.faq-item.open .open-faq{
+    transform: rotate(180deg);
+}
+
+.faq-answer{
+    display: none;
+    margin-top: 10px;
+}
+
+.faq-item.open .faq-answer{
+    display: block;
+}
+
+.faq-answer p{
+    color: #5F5780;
+}
+
+/*
+*/
