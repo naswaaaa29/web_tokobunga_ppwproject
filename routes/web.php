@@ -17,3 +17,10 @@ Route::get('/login', function () {
 Route::get('/signup', function () {
     return view('daftar');
 });
+Route::get('/profile', function () {
+    return view('profile');
+})->name('profile');
+
+Route::get('/custom-buket', function () {
+    return view('custom-buket');
+})->name('custom-buket');
