@@ -26,7 +26,7 @@
                 </li>
 
                 <li>
-                    <a href='#' class='nav-link'>Custom Buket</a>
+                    <a href="{{ route('custom-buket') }}" class='nav-link'>Custom Buket</a>
                 </li>
 
                 <li>
