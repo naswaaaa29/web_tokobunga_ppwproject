@@ -9,7 +9,11 @@ export default defineConfig({
                 'resources/css/app.css', 
                 'resources/js/app.js', 
                 'resources/css/global.css',
-                'resources/js/global.js'
+                'resources/js/global.js',
+                'resources/css/beranda.css',
+                'resources/js/beranda.js',
+                'resources/css/auth.css',
+                'resources/js/auth.js'
             ],
             refresh: true,
         }),
