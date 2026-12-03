@@ -22,4 +22,9 @@ class Products extends Model
         'img_product',
         'is_available',
     ];
+
+    public function orderDetails(): HasMany
+    {
+        return $this->hasMany(order_details::class, 'id_product', 'id_product');
+    }
 }

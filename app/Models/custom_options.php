@@ -22,4 +22,9 @@ class custom_options extends Model
         'img_option',
         'is_available',
     ];
+
+    public function orderDetails(): HasMany
+    {
+        return $this->hasMany(order_details::class, 'id_custom', 'id_custom');
+    }
 }

@@ -25,4 +25,19 @@ class order_details extends Model
         'greeting_template',
         'greeting_message',
     ];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Orders::class, 'id_order', 'id_order');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Products::class, 'id_product', 'id_product');
+    }
+
+    public function customOption(): BelongsTo
+    {
+        return $this->belongsTo(custom_options::class, 'id_custom', 'id_custom');
+    }
 }

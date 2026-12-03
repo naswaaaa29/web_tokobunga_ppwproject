@@ -25,4 +25,14 @@ class Orders extends Model
         'total_price',
         'order_date',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(Users::class, 'id_user', 'id_user');
+    }
+
+    public function details(): HasMany
+    {
+        return $this->hasMany(order_details::class, 'id_order', 'id_order');
+    }
 }

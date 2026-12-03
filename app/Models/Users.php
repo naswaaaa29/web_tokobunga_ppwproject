@@ -23,4 +23,9 @@ class Users extends Model
         'no_phone',
         'address'
     ];
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Orders::class, 'id_user', 'id_user');
+    }
 }
