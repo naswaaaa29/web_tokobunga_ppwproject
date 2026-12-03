@@ -125,7 +125,7 @@
 
 /* ===== WIZARD HEADER & STEPPER ===== */
 .cb-wizard-wrapper {
-    padding: 36px 24px 64px;
+    padding: 120px 24px 64px;
     min-height: 78vh;
 }
 
@@ -139,6 +139,10 @@
     font-weight: 800;
     color: #D81B60;
     margin: 0 0 4px;
+}
+
+.cb-header {
+    text-align: center;
 }
 
 .cb-main-subtitle {
@@ -432,7 +436,29 @@
 .flower-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 16px;
+    max-height: 540px; 
+    overflow-y: auto;
+    padding-right: 8px; 
+    align-content: start;
+}
+
+.flower-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.flower-grid::-webkit-scrollbar-track {
+    background: #fdf2f6;
+    border-radius: 10px;
+}
+
+.flower-grid::-webkit-scrollbar-thumb {
+    background: #e8a5be;
+    border-radius: 10px;
+}
+
+.flower-grid::-webkit-scrollbar-thumb:hover {
+    background: #d81b60;
 }
 
 .flower-card {
@@ -677,6 +703,147 @@
     margin: 0;
 }
 
+.sub-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2b193d;
+    margin-bottom: 12px;
+}
+
+.optional-tag {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #6b7280;
+}
+
+/* Pilihan Warna */
+.color-swatch-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-chip:hover {
+    border-color: #d81b60;
+}
+
+.color-chip.selected {
+    border-color: #d81b60;
+    background-color: #fdf2f6;
+    color: #d81b60;
+    font-weight: 600;
+}
+
+.swatch-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Pilihan Add-ons */
+.addons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.addon-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.addon-card input.addon-checkbox {
+    display: none;
+}
+
+.addon-photo-slot {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #fdf2f6;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.addon-photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.addon-info h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 2px 0;
+}
+
+.addon-price {
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
+.addon-check {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: transparent;
+    transition: all 0.2s ease;
+}
+
+.addon-card:has(input:checked),
+.addon-card.selected {
+    border-color: #d81b60;
+    background-color: #fdf2f6;
+}
+
+.addon-card:has(input:checked) .addon-check,
+.addon-card.selected .addon-check {
+    background-color: #d81b60;
+    border-color: #d81b60;
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .addons-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ===== STEP 4: ORDER & RINGKASAN ===== */
 .order-workspace {
     display: grid;
@@ -835,5 +1002,10 @@
     }
     .cb-hero-title {
         font-size: 34px;
+    }
+
+    .flower-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-height: 760px; /* 3 baris x 2 kolom = 6 kartu */
     }
 }

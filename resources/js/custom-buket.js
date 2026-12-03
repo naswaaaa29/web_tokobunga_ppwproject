@@ -129,6 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     card.style.display = 'none';
                 }
+
+                const flowerGrid = document.querySelector('.flower-grid');
+                if (flowerGrid) {
+                    flowerGrid.scrollTop = 0;
+                }
             });
         });
     });
@@ -177,3 +182,76 @@ document.addEventListener('DOMContentLoaded', () => {
         alert(`Custom ${state.sizeName} (${state.totalFlowers} bunga, ${state.wrapperName}) berhasil ditambahkan ke keranjang!`);
     });
 });
+
+// Pilih Warna Wrapper
+document.querySelectorAll('.color-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        document.querySelectorAll('.color-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        updateOrderSummary();
+    });
+});
+
+// Pilih Add-ons (Multi-select)
+document.querySelectorAll('.addon-checkbox').forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+        checkbox.closest('.addon-card').classList.toggle('selected', checkbox.checked);
+        updateOrderSummary();
+    });
+});
+
+// Reset Step 3 (Wrapper, Warna, Add-ons)
+const btnResetWrapper = document.getElementById('btnResetWrapper');
+if (btnResetWrapper) {
+    btnResetWrapper.addEventListener('click', () => {
+        // Reset Wrapper ke pilihan pertama
+        const wrappers = document.querySelectorAll('.wrapper-card');
+        wrappers.forEach((w, idx) => w.classList.toggle('selected', idx === 0));
+
+        // Reset Warna ke White
+        const colors = document.querySelectorAll('.color-chip');
+        colors.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+
+        // Uncheck semua Add-ons
+        document.querySelectorAll('.addon-checkbox').forEach(cb => {
+            cb.checked = false;
+            cb.closest('.addon-card').classList.remove('selected');
+        });
+
+        updateOrderSummary();
+    });
+}
+
+// Helper format Rupiah & update ringkasan Step 4
+function formatRupiah(angka) {
+    return 'Rp' + angka.toLocaleString('id-ID');
+}
+
+function updateOrderSummary() {
+    const selectedSize = document.querySelector('.size-card.selected');
+    const basePrice = selectedSize ? parseInt(selectedSize.dataset.price || 0) : 150000;
+
+    const selectedWrapper = document.querySelector('.wrapper-card.selected');
+    const wrapperName = selectedWrapper ? selectedWrapper.dataset.wrapper : 'Korean Style Wrapping';
+    const wrapperPrice = selectedWrapper ? parseInt(selectedWrapper.dataset.wrapperPrice || 0) : 0;
+
+    const selectedColorEl = document.querySelector('.color-chip.selected');
+    const colorName = selectedColorEl ? selectedColorEl.dataset.color : 'White';
+
+    const checkedAddons = Array.from(document.querySelectorAll('.addon-checkbox:checked'));
+    const addonNames = checkedAddons.map(cb => cb.value);
+    const addonsPrice = checkedAddons.reduce((total, cb) => total + parseInt(cb.dataset.addonPrice || 0), 0);
+
+    // Update teks di Step 4
+    const summaryWrapperName = document.getElementById('summaryWrapperName');
+    const summaryWrapperPrice = document.getElementById('summaryWrapperPrice');
+    const summaryAddonsName = document.getElementById('summaryAddonsName');
+    const summaryAddonsPrice = document.getElementById('summaryAddonsPrice');
+    const summarySubtotal = document.getElementById('summarySubtotal');
+
+    if (summaryWrapperName) summaryWrapperName.textContent = `${wrapperName} (${colorName})`;
+    if (summaryWrapperPrice) summaryWrapperPrice.textContent = formatRupiah(wrapperPrice);
+    if (summaryAddonsName) summaryAddonsName.textContent = addonNames.length > 0 ? addonNames.join(', ') : 'Tidak ada';
+    if (summaryAddonsPrice) summaryAddonsPrice.textContent = formatRupiah(addonsPrice);
+    if (summarySubtotal) summarySubtotal.textContent = formatRupiah(basePrice + wrapperPrice + addonsPrice);
+}
