@@ -15,7 +15,7 @@
                 </li>
 
                 <li>
-                    <a href='#' class='nav-link'>Katalog</a>
+                    <a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a>
                 </li>
 
                 <li>

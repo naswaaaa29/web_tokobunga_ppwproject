@@ -1,0 +1,386 @@
+main{
+    padding: 120px 100px 20px;
+}
+
+/* Header Judul */
+.katalog-header {
+    margin-bottom: 56px;
+}
+
+.katalog-header h2{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.katalog-header h1{
+    font-size: 44px;
+    font-weight: 800;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    color: #D91B5B;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box span {
+    position: absolute;
+    left: 16px;
+    font-size: 20px;
+    color: #5F5780;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 40px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #5F5780;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #5F5780;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #D91B5B;
+    color: #1E1536;
+}
+
+.sort-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 200px;
+}
+
+.sort-box select {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    
+    appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #5F5780;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #1E1536;
+    cursor: pointer;
+}
+
+.sort-box span{
+    position: absolute;
+    right: 12px;
+    font-size: 20px;
+    color: #1E1536;
+    pointer-events: none;
+}
+
+.katalog-count {
+    color: #5F5780;
+}
+
+.category-bar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background-color: #FFFFFF;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 56px;
+}
+
+.category-tab {
+    background: none;
+    border: none;
+    border: 2px solid transparent;
+    padding: 10px 5px;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: #1E1536;
+    cursor: pointer;
+}
+
+.category-tab:hover{
+    color: #D91B5B;
+    border-bottom: 2px solid #FCD9E6;
+}
+
+.category-tab.active{
+    border-bottom: 2px solid #D91B5B;
+    font-weight: 600;   
+    color: #D91B5B;
+}
+
+.category-tab:focus-visible{
+    outline: 2px solid #3C5BDA;
+    border-radius: 8px;
+}
+
+.bouquet-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 24px;
+}
+
+.bouquet-card {
+    flex: 0 0 calc((100% - 72px) / 4);
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(30, 21, 54, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bouquet-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(30, 21, 54, 0.08);
+}
+
+/* Kotak Gambar & Badge Status */
+.card-image-box {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    background-color: #EAE4F8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.bouquet-card.is-out .card-image-box {
+    background-color: #E3DADC;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-out {
+    background-color: #5C4E52;
+    color: #FFFFFF;
+}
+
+.badge-low {
+    background-color: #FDF3C7;
+    color: #8A6D1B;
+}
+
+.badge-best {
+    background-color: #FAD2E1;
+    color: #C2185B;
+}
+
+.badge-available {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 4px 4px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1E1536;
+    margin-bottom: 4px;
+}
+
+.bouquet-card:hover .card-title {
+    color: #D91B5B;
+}
+
+.bouquet-card.is-out .card-title {
+    color: #7D7478;
+}
+
+.card-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #D91B5B;
+    margin-bottom: 8px;
+}
+
+.bouquet-card.is-out .card-price {
+    color: #8E8589;
+}
+
+.card-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #5A5268;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.bouquet-card.is-out .card-desc {
+    color: #9A9296;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 92px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #D91B5B;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: #D91B5B;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.qty-btn:hover:not(:disabled) {
+    color: #C81D59;
+    background-color: #FBD9E7;
+}
+
+.qty-btn:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.qty-btn:disabled{
+    color: #E4D9F7;
+    cursor: default;
+}
+
+.qty-nilai {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E1536;
+}
+
+.btn-add-cart {
+    flex: 1;
+    height: 36px;
+    border: none;
+    border-radius: 999px;
+    background-color: #D91B5B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-cart:hover:not(:disabled) {
+    background-color: #B8144B;
+}
+
+.bouquet-card.is-out .qty-control {
+    border-color: #E3DADC;
+    background-color: #F4EFF1;
+}
+
+.bouquet-card.is-out .qty-btn,
+.bouquet-card.is-out .qty-value {
+    color: #B3A9AD;
+    cursor: not-allowed;
+}
+
+.btn-add-cart:disabled {
+    background-color: #E3DADC;
+    color: #9E9498;
+    cursor: not-allowed;
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 48px;
+}
+
+.page-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #1E1536;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(30, 21, 54, 0.05);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-btn.active {
+    background-color: #D91B5B;
+    color: #FFFFFF;
+}
+
+.page-btn:disabled {
+    color: #C4BCC9;
+    cursor: not-allowed;
+}

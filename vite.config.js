@@ -13,7 +13,9 @@ export default defineConfig({
                 'resources/css/beranda.css',
                 'resources/js/beranda.js',
                 'resources/css/auth.css',
-                'resources/js/auth.js'
+                'resources/js/auth.js',
+                'resources/css/katalog.css',
+                'resources/js/katalog.js'
             ],
             refresh: true,
         }),

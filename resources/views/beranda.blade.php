@@ -66,7 +66,7 @@
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Meadow Fresh Bouquet</h3>
                     <p class='harga-produk'>Rp 185.000</p>
-                    <p class='deskripsi-produk'>Buket segar paduan lily putih dan daisy dalam balutan mesh hijau, pilihan menenangkan untuk kado ulang tahun atau ucapan lekas sembuh.</p>
+                    <p class='deskripsi-produk'>Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan.</p>
                 </div>
 
                 <div class='produk-btn'>
@@ -89,7 +89,7 @@
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Golden Sunshine Bouquet</h3>
                     <p class='harga-produk'>Rp 220.000</p>
-                    <p class='deskripsi-produk'>Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari atau kado kelulusan.</p>
+                    <p class='deskripsi-produk'>Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari.</p>
                 </div>
 
                 <div class='produk-btn'>
@@ -112,7 +112,7 @@
                 <div class='produk-detail'>
                     <h3 class='nama-produk'>Rustic Memories Bouquet</h3>
                     <p class='harga-produk'>Rp 150.000</p>
-                    <p class='deskripsi-produk'>Paduan estetik earth tone dari mawar kering, bunny tails, dan baby's breath. Keindahan abadi tanpa layu untuk dekorasi ruang maupun kado berkesan.</p>
+                    <p class='deskripsi-produk'>Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu.</p>
                 </div>
 
                 <div class='produk-btn'>

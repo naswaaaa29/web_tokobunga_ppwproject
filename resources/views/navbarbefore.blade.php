@@ -8,16 +8,16 @@
 
         <!--Menu Navigasi-->
         <ul class='menu-navbar'>
-               <li>
-                <a href='{{url("beranda")}}'class='nav-link active'>Beranda</a>
+            <li>
+                <a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a>
             </li>
 
-               <li>
-                    <a href='#' class='nav-link'>Katalog</a>
+                <li>
+                    <a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a>
                 </li>
 
                 <li>
-                    <a href="{{ route('custom-buket') }}" class='nav-link'>Custom Buket</a>
+                    <a href="{{ url('/custom-buket') }}" class="nav-link {{ request()->is('custom-buket*') ? 'active' : '' }}" class='nav-link'>Custom Buket</a>
                 </li>
 
                 <li>

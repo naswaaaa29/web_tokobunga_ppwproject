@@ -24,3 +24,7 @@ Route::get('/profile', function () {
 Route::get('/custom-buket', function () {
     return view('custom-buket');
 })->name('custom-buket');
+
+Route::get('/catalogue', function () {
+    return view('katalog');
+});
