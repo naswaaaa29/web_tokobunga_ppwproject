@@ -6,5 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Products extends Model
 {
-    //
+    protected $table = 'products';
+
+    protected $primaryKey = 'id_product';
+
+    public $incrementing = false;
+    
+    protected $keyType = 'string';
+
+    protected $fillable = [
+        'id_product',
+        'name_product',
+        'description',
+        'product_price',
+        'img_product',
+        'is_available',
+    ];
 }
