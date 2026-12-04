@@ -4,6 +4,13 @@ const countText = document.getElementById('katalog-count');
 const searchInput = document.getElementById('search-bouquet');
 const sortSelect = document.getElementById('sort-bouquet');
 const categoryTabs = document.querySelectorAll('.category-tab');
+const listContainer = document.getElementById('bouquet-list');
+
+// Elemen Empty State
+const emptyState = document.getElementById('empty-state');
+const emptyDesc = document.getElementById('empty-desc');
+const btnClearSearch = document.getElementById('btn-clear-search');
+const btnResetAll = document.getElementById('btn-reset-all');
 
 const itemsPerPage = 8;
 let currentPage = 1;
@@ -12,37 +19,62 @@ let activeCategory = 'semua';
 function renderKatalog() {
     const keyword = searchInput.value.trim().toLowerCase();
 
-    //filter bedasar kategori
+    // Filter berdasarkan kategori & pencarian
     let filtered = cards.filter((card) => {
         const matchCat = activeCategory === 'semua' || card.dataset.category === activeCategory;
         const matchText = card.dataset.name.includes(keyword) || card.dataset.desc.includes(keyword);
         return matchCat && matchText;
     });
 
-    // urutkan harga terendah/tertinggi
+    // Urutkan harga terendah/tertinggi
     if (sortSelect.value === 'price-asc') {
         filtered.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
     } else if (sortSelect.value === 'price-desc') {
         filtered.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
     }
 
-    const listContainer = document.getElementById('bouquet-list');
     filtered.forEach((card) => listContainer.appendChild(card));
 
-    //hitung halaman pagination
     const totalItems = filtered.length;
+
+    // Jika hasil kosong, tampilkan Empty State dan sembunyikan grid + pagination
+    if (totalItems === 0) {
+        listContainer.style.display = 'none';
+        paginationBar.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'flex';
+        countText.textContent = 'Menampilkan 0 dari 0 buket';
+
+        const rawKeyword = searchInput.value.trim();
+        if (emptyDesc && btnClearSearch) {
+            if (rawKeyword !== '') {
+                emptyDesc.innerHTML = `Tidak ada hasil untuk "<strong>${rawKeyword}</strong>". Coba kata kunci lain atau hapus filter yang aktif.`;
+                btnClearSearch.style.display = 'inline-flex';
+            } else {
+                emptyDesc.textContent = 'Belum ada buket yang sesuai dengan kategori ini. Coba pilih kategori lain.';
+                btnClearSearch.style.display = 'none';
+            }
+        }
+        return;
+    }
+
+    // Jika ada hasil, tampilkan kembali grid & pagination, sembunyikan Empty State
+    listContainer.style.display = 'flex';
+    paginationBar.style.display = 'flex';
+    if (emptyState) emptyState.style.display = 'none';
+
+    // Hitung halaman pagination
     const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
     if (currentPage > totalPages) currentPage = 1;
 
     const start = (currentPage - 1) * itemsPerPage;
     const end = start + itemsPerPage;
 
-    //menampilkan kartu aktif
+    // Menampilkan kartu aktif
     cards.forEach((card) => (card.style.display = 'none'));
     const visibleCards = filtered.slice(start, end);
     visibleCards.forEach((card) => (card.style.display = 'flex'));
 
-    //buat teks munculkan x dari y bunga
+    // Buat teks munculkan x dari y bunga
     countText.textContent = `Menampilkan ${visibleCards.length} dari ${totalItems} buket`;
 
     paginationBar.innerHTML = '';
@@ -82,7 +114,7 @@ function renderKatalog() {
     paginationBar.appendChild(nextBtn);
 }
 
-// buat tab kategori
+// Buat tab kategori
 categoryTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
         categoryTabs.forEach((t) => t.classList.remove('active'));
@@ -93,7 +125,7 @@ categoryTabs.forEach((tab) => {
     });
 });
 
-// buat nyari 
+// Buat nyari & urutkan
 searchInput.addEventListener('input', () => {
     currentPage = 1;
     renderKatalog();
@@ -104,15 +136,39 @@ sortSelect.addEventListener('change', () => {
     renderKatalog();
 });
 
-//buat tombol + -
+// Tombol "Hapus Pencarian" di Empty State
+if (btnClearSearch) {
+    btnClearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        currentPage = 1;
+        renderKatalog();
+        searchInput.focus();
+    });
+}
+
+// Tombol "Lihat semua buket" di Empty State
+if (btnResetAll) {
+    btnResetAll.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCategory = 'semua';
+        sortSelect.value = 'newest';
+        categoryTabs.forEach((t) => {
+            t.classList.toggle('active', t.dataset.category === 'semua');
+        });
+        currentPage = 1;
+        renderKatalog();
+    });
+}
+
+// Buat tombol + -
 function updateQtyState(control) {
-    const card = control.closest('.produk-card');
+    const card = control.closest('.bouquet-card, .produk-card');
     const nilaiEl = control.querySelector('.qty-nilai');
     const btnMinus = control.querySelector('.minus');
     const btnPlus = control.querySelector('.plus');
 
-    //Jika stok habis
-    if (card && card.classList.contains('stok-habis')) {
+    // Jika stok habis
+    if (card && (card.classList.contains('is-out') || card.classList.contains('stok-habis'))) {
         nilaiEl.textContent = 0;
         btnMinus.disabled = true;
         btnPlus.disabled = true;
@@ -127,10 +183,10 @@ function updateQtyState(control) {
     btnPlus.disabled = jumlah >= max;
 }
 
-//status tombol saat halaman pertama kali dimuat
+// Status tombol saat halaman pertama kali dimuat
 document.querySelectorAll('.qty-control').forEach(updateQtyState);
 
-//Buat klik + dan - nya
+// Buat klik + dan - nya
 document.addEventListener('click', (e) => {
     const btnPlus = e.target.closest('.plus');
     const btnMinus = e.target.closest('.minus');

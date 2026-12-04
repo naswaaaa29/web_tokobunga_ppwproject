@@ -26,7 +26,11 @@ export default defineConfig({
                 'resources/css/pembayaran.css',
                 'resources/js/pembayaran.js',
                 'resources/css/kartu.css',
-                'resources/js/kartu.js'
+                'resources/js/kartu.js',
+                'resources/css/admin.css',
+                'resources/css/admin-dashboard.css',
+                'resources/css/admin-catalog.css',
+                
             ],
             refresh: true,
         }),

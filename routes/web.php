@@ -44,3 +44,26 @@ Route::get('/keranjang', function () {
 Route::get('/kartu', function () {
     return view('kartu');
 });
+Route::get('/admin-dashboard', function () {
+    return view('admin-dashboard');
+})->name('admin-dashboard');
+
+Route::get('/admin-catalog', function () {
+    return view('admin-catalog');
+})->name('admin-catalog');
+
+Route::get('/admin-inventory', function () {
+    return view('admin-inventory');
+})->name('admin-inventory');
+
+Route::get('/admin-pricing', function () {
+    return view('admin-pricing');
+})->name('admin-pricing');
+
+Route::get('/admin-orders', function () {
+    return view('admin-orders');
+})->name('admin-orders');
+
+Route::get('/admin-statistics', function () {
+    return view('admin-statistics');
+})->name('admin-statistics');

@@ -1,5 +1,5 @@
 main{
-    padding: 120px 100px 20px;
+    padding: 60px 100px 20px;
 }
 
 /* Header Judul */
@@ -404,4 +404,115 @@ main{
 .page-btn:disabled {
     color: #C4BCC9;
     cursor: default;
+}
+
+/*Empty State Pencarian*/
+.empty-search-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-icon-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 100px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.empty-icon-circle .material-symbols-outlined {
+    font-size: 60px;
+    color: #D92D1F;
+}
+
+.empty-title {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #1E1436;
+    margin-bottom: 16px;
+}
+
+.empty-desc {
+    max-width: 440px;
+    font-size: 18px;
+    color: #5F5780;
+    margin-bottom: 32px;
+}
+
+.empty-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.btn-empty-outline {
+    width: 250px;
+    height: 50px;
+    padding: 10px 8px;
+    border-radius: 100px;
+    border: 1px solid #D91B5B;
+    background-color: #FFFFFF;
+    color: #D91B5B;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-empty-outline:hover {
+    background-color: #FBD9E7;
+}
+
+.btn-empty-outline:active{
+    background-color: #FBD9E7;
+}
+
+.btn-empty-outline:focus-visible{    
+    outline: 2px solid #3C5BDA;
+}
+
+.btn-empty-text{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: #D91B5B;
+
+    padding: 8px 10px;
+    border-radius: 100px;
+
+    height: 50px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: none;
+}
+
+.btn-empty-text:hover{
+    background-color: #efbed380;
+}
+
+.btn-empty-text:active{
+    background-color: #EFBED3;
+}
+
+.btn-empty-text:focus-visible{
+    border: 1px solid #E4D9F7;
+    outline: 2px solid #3C5BDA;
 }
