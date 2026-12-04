@@ -1,9 +1,7 @@
 <footer class="footer">
     <div class="footer-container">
-        <!-- Kolom 1: Brand, Tagline & Sosial Media -->
         <div class="footer-col brand-col">
             <a href="{{ url('/beranda') }}" class="footer-brand">
-                <!-- Ikon Bunga -->
                 <svg class="brand-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="16" cy="7.5" r="5" fill="#F472B6"/>
                     <circle cx="24" cy="13.5" r="5" fill="#F472B6"/>

@@ -26,7 +26,7 @@
         @include('navbarbefore')
     @endauth
 
-    <!-- Data Dummy (Nanti tinggal dipindah ke Controller / Database) -->
+    <!-- Data Dummy -->
     @php
         $sizes = [
             ['name' => 'Small', 'data_size' => 'Small Bouquet', 'max' => 10, 'price' => 100000, 'img' => 'size-small.jpeg', 'best' => false, 'selected' => false],
@@ -172,7 +172,7 @@
         ];
     @endphp
 
-    <!-- ==================== VIEW 0: LANDING HERO CUSTOM BUKET ==================== -->
+    <!-- Landing Custom Buket -->
     <section class="cb-hero-section" id="cbHeroView">
         <div class="cb-hero-container">
             <div class="cb-hero-image-slot">
@@ -180,7 +180,7 @@
                      alt="Buket Bunga Custom Florea"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="photo-placeholder-box hero-placeholder" style="display:none;">
-                    <span>[Masukkan Foto Buket Hero di sini:<br>public/images/custom-hero-bouquet.png]</span>
+                    <img src="/Images/Garden Grace.png" style="width: 150%; height: 150%; object-fit: cover;">
                 </div>
             </div>
 
@@ -200,7 +200,7 @@
         </div>
     </section>
 
-    <!-- ==================== VIEW 1-4: WIZARD CUSTOM BUKET ==================== -->
+    <!-- Menu Utama Custom Buket -->
     <main class="cb-wizard-wrapper" id="cbWizardView" style="display: none;">
         <div class="cb-container">
 
@@ -232,7 +232,7 @@
                 </div>
             </div>
 
-            <!-- ================= STEP 1: SIZE ================= -->
+            <!-- Menu 1: Ukuran -->
             <div class="cb-step-panel active" id="step-1">
                 <div class="step-center-heading">
                     <h2>Pilih ukuran buket</h2>
@@ -265,7 +265,7 @@
                 </div>
             </div>
 
-            <!-- ================= STEP 2: CUSTOMIZE FLOWERS ================= -->
+            <!-- Menu 2: Bunga -->
             <div class="cb-step-panel" id="step-2">
                 <div class="two-col-workspace">
                     <!-- Kiri: Pilihan Bunga -->
@@ -345,7 +345,7 @@
                 </div>
             </div>
 
-            <!-- ================= STEP 3: WRAPPER ================= -->
+            <!-- Menu 3: Wrapper -->
             <div class="cb-step-panel" id="step-3">
                 <div class="two-col-workspace">
                     <!-- Kiri: Pilihan Wrapper, Warna & Add-ons -->
@@ -431,7 +431,7 @@
                 </div>
             </div>
 
-            <!-- ================= STEP 4: ORDER & RINGKASAN ================= -->
+            <!-- Menu 4: Ringkasan Order -->
             <div class="cb-step-panel" id="step-4">
                 <div class="order-workspace">
                     <div class="white-panel">
@@ -516,7 +516,21 @@
 
         </div>
     </main>
-
+    
+    <!-- Toast Notifikasi Masuk ke Keranjang -->
+    <div class="cb-toast" id="cbCartToast" role="status" aria-live="polite">
+        <div class="cb-toast-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24161D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <div class="cb-toast-body">
+            <h4 class="cb-toast-title">Masuk ke Keranjang</h4>
+            <p class="cb-toast-desc" id="cbToastMessage">Buket Custom berhasil ditambahkan.</p>
+            <a href="{{ url('/keranjang') }}" class="cb-toast-link">Lihat keranjang</a>
+        </div>
+        <button type="button" class="cb-toast-close" id="cbToastClose" aria-label="Tutup">&times;</button>
+    </div>
     @include('footer')
 </body>
 </html>

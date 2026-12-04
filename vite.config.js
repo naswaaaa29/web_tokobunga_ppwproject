@@ -15,7 +15,13 @@ export default defineConfig({
                 'resources/css/auth.css',
                 'resources/js/auth.js',
                 'resources/css/katalog.css',
-                'resources/js/katalog.js'
+                'resources/js/katalog.js',
+                'resources/css/profile.css',
+                'resources/js/profile.js',
+                'resources/css/custom-buket.css',
+                'resources/js/custom-buket.js',
+                'resources/css/pembayaran.css',
+                'resources/js/pembayaran.js'
             ],
             refresh: true,
         }),

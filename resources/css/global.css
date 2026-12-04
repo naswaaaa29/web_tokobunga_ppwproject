@@ -14,6 +14,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    padding-top: 72px;
 }
 
 
@@ -329,9 +330,9 @@ header{
 
 /* ================= FOOTER ================= */
 .footer {
-    background-color: #24151E; /* Warna dark plum/burgundy gelap dari gambar */
+    background-color: #24151E; 
     color: #FFFFFF;
-    padding: 56px 50px 28px 50px; /* Padding kiri-kanan 50px disamakan dengan .navbar */
+    padding: 56px 50px 28px 50px; 
     width: 100%;
     margin-top: auto;
 }
@@ -343,14 +344,13 @@ header{
     padding-bottom: 48px;
 }
 
-/* Brand & Tagline */
 .footer-brand {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     text-decoration: none;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 20px; /* Disamakan dengan .navbar-brand */
+    font-size: 20px; 
     font-weight: 600;
     color: #FFFFFF;
     margin-bottom: 16px;
@@ -365,7 +365,6 @@ header{
     margin-bottom: 24px;
 }
 
-/* Tombol Sosial Media (Pill) */
 .social-links {
     display: flex;
     flex-wrap: wrap;
@@ -378,7 +377,7 @@ header{
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    border-radius: 100px; /* Disamakan dengan .cart-btn & .dropdown-btn */
+    border-radius: 100px; 
     border: 1px solid rgba(255, 255, 255, 0.25);
     background-color: transparent;
     color: #FFFFFF;
@@ -394,7 +393,7 @@ header{
 }
 
 .social-pill:hover {
-    border-color: #D91B5B; /* Aksen pink utama dari header */
+    border-color: #D91B5B; 
     background-color: rgba(217, 27, 91, 0.15);
     color: #FBD9E7;
 }
@@ -404,19 +403,16 @@ header{
 }
 
 .social-pill:focus-visible {
-    outline: 2px solid #3C5BDA; /* Focus ring disamakan dengan header */
+    outline: 2px solid #3C5BDA; 
 }
 
-/* Heading Kolom */
 .footer-heading {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 16px; /* Disamakan dengan base body font-size */
-    font-weight: 600;
+    font-size: 16px; 
     color: #FFFFFF;
     margin-bottom: 20px;
 }
 
-/* List Link Menu & Bantuan */
 .footer-links {
     list-style: none;
     display: flex;
@@ -449,7 +445,6 @@ header{
     border-radius: 4px;
 }
 
-/* List Kontak */
 .footer-contact {
     list-style: none;
     display: flex;
@@ -468,12 +463,11 @@ header{
 }
 
 .contact-icon {
-    font-size: 20px; /* Disamakan dengan .arrow-down */
-    color: #E84A8A; /* Warna pink cerah sesuai ikon kontak di gambar */
+    font-size: 20px; 
+    color: #E84A8A; 
     flex-shrink: 0;
 }
 
-/* Bagian Copyright Bawah */
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding-top: 24px;
@@ -482,7 +476,6 @@ header{
     color: #B8A6B1;
 }
 
-/* ================= RESPONSIVE (MOBILE & TABLET) ================= */
 @media (max-width: 992px) {
     .footer-container {
         grid-template-columns: 1fr 1fr;
