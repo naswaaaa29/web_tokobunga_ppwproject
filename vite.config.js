@@ -18,7 +18,13 @@ export default defineConfig({
                 'resources/js/katalog.js',
                 'resources/css/pemesanan.css',
                 'resources/js/pemesanan.js',
-                'resources/css/404.css'
+                'resources/css/404.css',
+                'resources/css/profile.css',
+                'resources/js/profile.js',
+                'resources/css/custom-buket.css',
+                'resources/js/custom-buket.js',
+                'resources/css/pembayaran.css',
+                'resources/js/pembayaran.js'
             ],
             refresh: true,
         }),

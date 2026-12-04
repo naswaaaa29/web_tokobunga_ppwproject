@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Perpindahan Tab Utama (Biodata, Riwayat, Alamat, Keamanan)
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -15,14 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Accordion Menu Sidebar Kiri
     document.querySelectorAll('[data-accordion]').forEach((header) => {
         header.addEventListener('click', () => {
             header.closest('.sidebar-group').classList.toggle('collapsed');
         });
     });
 
-    // 3. Filter Status Riwayat Pemesanan (Semua / Berlangsung / Berhasil)
     const filterPills = document.querySelectorAll('.filter-pill');
     const orderCards = document.querySelectorAll('.order-card');
 
@@ -43,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Live Search Daftar Alamat
     const searchInput = document.getElementById('addressSearchInput');
     const addressCards = document.querySelectorAll('.address-card');
 
@@ -57,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Preview Foto Profil saat Pilih Foto
     const photoInput = document.getElementById('photoInput');
     const photoPreview = document.getElementById('photoPreview');
 
@@ -74,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Buka, Tutup, dan Pindah Antar Modal (Lacak Pesanan & Detail Transaksi)
     document.querySelectorAll('[data-open-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const modal = document.getElementById(btn.dataset.openModal);
@@ -88,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Tutup modal jika klik area gelap di luar kotak
     document.querySelectorAll('.modal-overlay').forEach((overlay) => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) {
@@ -97,12 +90,100 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Pindah dari Modal Lacak Pesanan langsung ke Modal Detail Transaksi
     document.querySelectorAll('[data-switch-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
             btn.closest('.modal-overlay').classList.remove('show');
             const targetModal = document.getElementById(btn.dataset.switchModal);
             if (targetModal) targetModal.classList.add('show');
+        });
+    });
+
+    // 7. Inline Editing Biodata Diri & Kontak
+    const bulanIndo = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const formatTanggalIndo = (isoDate) => {
+        if (!isoDate) return '';
+        const [year, month, day] = isoDate.split('-');
+        return `${parseInt(day, 10)} ${bulanIndo[parseInt(month, 10) - 1]} ${year}`;
+    };
+
+    document.querySelectorAll('.btn-inline-edit').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const row = btn.closest('.info-row');
+            const valueSpan = row.querySelector('.info-value');
+            const type = row.dataset.type || 'text';
+            const rawValue = row.dataset.raw || valueSpan.textContent.trim();
+
+            // Sembunyikan teks lama & tombol Ubah
+            valueSpan.style.display = 'none';
+            btn.style.display = 'none';
+
+            // Buat input sesuai tipe field
+            let inputEl;
+            if (type === 'select') {
+                inputEl = document.createElement('select');
+                ['Wanita', 'Pria'].forEach((opsi) => {
+                    const option = document.createElement('option');
+                    option.value = opsi;
+                    option.textContent = opsi;
+                    if (opsi === rawValue) option.selected = true;
+                    inputEl.appendChild(option);
+                });
+            } else {
+                inputEl = document.createElement('input');
+                inputEl.type = type;
+                inputEl.value = rawValue;
+            }
+
+            inputEl.className = 'inline-edit-input';
+            row.insertBefore(inputEl, btn);
+            inputEl.focus();
+
+            let finished = false;
+            const finishEdit = (save) => {
+                if (finished) return;
+                finished = true;
+
+                const newVal = inputEl.value.trim();
+
+                if (save && newVal !== '') {
+                    row.dataset.raw = newVal;
+                    valueSpan.textContent = (type === 'date')
+                        ? formatTanggalIndo(newVal)
+                        : newVal;
+
+                    // Jika yang diubah adalah Nama, ikut update nama di sidebar kiri
+                    if (row.querySelector('.info-label').textContent.trim() === 'Nama') {
+                        const sidebarName = document.querySelector('.user-display-name');
+                        if (sidebarName) sidebarName.textContent = newVal;
+                    }
+                }
+
+                inputEl.remove();
+                valueSpan.style.display = '';
+                btn.style.display = '';
+            };
+
+            // Enter untuk simpan, Escape untuk batal
+            inputEl.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    finishEdit(true);
+                } else if (ev.key === 'Escape') {
+                    finishEdit(false);
+                }
+            });
+
+            // Simpan otomatis saat klik di luar kolom atau ganti dropdown
+            inputEl.addEventListener('blur', () => finishEdit(true));
+            if (type === 'select') {
+                inputEl.addEventListener('change', () => finishEdit(true));
+            }
         });
     });
 });

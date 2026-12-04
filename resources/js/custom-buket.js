@@ -1,17 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // State pilihan user (Default: Medium Bouquet)
     const state = {
         sizeName: 'Medium Bouquet',
         maxFlowers: 15,
         basePrice: 150000,
         totalFlowers: 0,
-        wrapperName: 'Kraft / Matte Paper',
+        wrapperName: 'Korean Style Wrapping',
         zoomScale: 1
     };
 
     const formatRupiah = (num) => 'Rp' + num.toLocaleString('id-ID');
 
-    // 1. Tombol "Mulai Custom Sekarang >" dari Hero ke Step 1
     const btnStartCustom = document.getElementById('btnStartCustom');
     const cbHeroView = document.getElementById('cbHeroView');
     const cbWizardView = document.getElementById('cbWizardView');
@@ -24,14 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Fungsi Perpindahan Step (1 - 4) + Update Stepper
     window.goToStep = function (targetStep) {
         document.querySelectorAll('.cb-step-panel').forEach((panel) => {
             panel.classList.remove('active');
         });
         document.getElementById(`step-${targetStep}`).classList.add('active');
 
-        // Update lingkaran & garis stepper
         document.querySelectorAll('[data-step-indicator]').forEach((item) => {
             const stepNum = parseInt(item.dataset.stepIndicator, 10);
             item.classList.remove('active', 'completed');
@@ -47,19 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
             line.classList.toggle('completed', lineNum < targetStep);
         });
 
-        // Update Ringkasan jika masuk Step 4
         if (targetStep === 4) {
             document.getElementById('summarySizeName').textContent = state.sizeName;
             document.getElementById('summaryFlowerCount').textContent = `${state.totalFlowers} bunga`;
             document.getElementById('summaryBasePrice').textContent = 'Rp.' + state.basePrice.toLocaleString('id-ID');
-            document.getElementById('summaryWrapperName').textContent = state.wrapperName;
-            document.getElementById('summarySubtotal').textContent = formatRupiah(state.basePrice);
+            updateOrderSummary(); // Hitung ulang wrapper, warna, add-ons, & subtotal
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // 3. Step 1: Pilih Ukuran Buket (Small / Medium / Large)
     document.querySelectorAll('.size-card').forEach((card) => {
         card.addEventListener('click', () => {
             document.querySelectorAll('.size-card').forEach((c) => c.classList.remove('selected'));
@@ -69,15 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
             state.maxFlowers = parseInt(card.dataset.max, 10);
             state.basePrice = parseInt(card.dataset.price, 10);
 
-            // Reset hitungan bunga jika melebihi kapasitas ukuran baru
             if (state.totalFlowers > state.maxFlowers) {
                 resetAllFlowers();
             }
             document.getElementById('maxFlowerCount').textContent = state.maxFlowers;
+            updateOrderSummary();
         });
     });
 
-    // 4. Step 2: Tambah / Kurang Bunga & Validasi
     const alertBox = document.getElementById('flowerAlert');
 
     function updateFlowerCounter() {
@@ -116,7 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Filter Kategori Bunga
     document.querySelectorAll('.cat-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
             document.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('active'));
@@ -130,10 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.style.display = 'none';
                 }
             });
+
+            const flowerGrid = document.querySelector('.flower-grid');
+            if (flowerGrid) {
+                flowerGrid.scrollTop = 0;
+            }
         });
     });
 
-    // Validasi tombol Next: Wrapper
     document.getElementById('btnToWrapper').addEventListener('click', () => {
         if (state.totalFlowers < 1) {
             alertBox.style.display = 'flex';
@@ -142,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
         goToStep(3);
     });
 
-    // Reset Bunga
     function resetAllFlowers() {
         document.querySelectorAll('.flower-card .qty-val').forEach((el) => {
             el.textContent = '0';
@@ -151,16 +145,77 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.getElementById('btnResetFlowers').addEventListener('click', resetAllFlowers);
 
-    // 5. Step 3: Pilih Wrapper
     document.querySelectorAll('.wrapper-card').forEach((card) => {
         card.addEventListener('click', () => {
             document.querySelectorAll('.wrapper-card').forEach((c) => c.classList.remove('selected'));
             card.classList.add('selected');
             state.wrapperName = card.dataset.wrapper;
+            updateOrderSummary();
         });
     });
 
-    // 6. Zoom Preview Canvas (+ / -)
+    document.querySelectorAll('.color-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.color-chip').forEach((c) => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            updateOrderSummary();
+        });
+    });
+
+    document.querySelectorAll('.addon-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', () => {
+            checkbox.closest('.addon-card').classList.toggle('selected', checkbox.checked);
+            updateOrderSummary();
+        });
+    });
+
+    const btnResetWrapper = document.getElementById('btnResetWrapper');
+    if (btnResetWrapper) {
+        btnResetWrapper.addEventListener('click', () => {
+            const wrappers = document.querySelectorAll('.wrapper-card');
+            wrappers.forEach((w, idx) => w.classList.toggle('selected', idx === 0));
+            state.wrapperName = wrappers[0] ? wrappers[0].dataset.wrapper : 'Korean Style Wrapping';
+
+            const colors = document.querySelectorAll('.color-chip');
+            colors.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+
+            document.querySelectorAll('.addon-checkbox').forEach((cb) => {
+                cb.checked = false;
+                cb.closest('.addon-card').classList.remove('selected');
+            });
+
+            updateOrderSummary();
+        });
+    }
+
+    function updateOrderSummary() {
+        const selectedSize = document.querySelector('.size-card.selected');
+        const basePrice = selectedSize ? parseInt(selectedSize.dataset.price || 0, 10) : 150000;
+
+        const selectedWrapper = document.querySelector('.wrapper-card.selected');
+        const wrapperName = selectedWrapper ? selectedWrapper.dataset.wrapper : 'Korean Style Wrapping';
+        const wrapperPrice = selectedWrapper ? parseInt(selectedWrapper.dataset.wrapperPrice || 0, 10) : 0;
+
+        const selectedColorEl = document.querySelector('.color-chip.selected');
+        const colorName = selectedColorEl ? selectedColorEl.dataset.color : 'White';
+
+        const checkedAddons = Array.from(document.querySelectorAll('.addon-checkbox:checked'));
+        const addonNames = checkedAddons.map((cb) => cb.value);
+        const addonsPrice = checkedAddons.reduce((total, cb) => total + parseInt(cb.dataset.addonPrice || 0, 10), 0);
+
+        const summaryWrapperName = document.getElementById('summaryWrapperName');
+        const summaryWrapperPrice = document.getElementById('summaryWrapperPrice');
+        const summaryAddonsName = document.getElementById('summaryAddonsName');
+        const summaryAddonsPrice = document.getElementById('summaryAddonsPrice');
+        const summarySubtotal = document.getElementById('summarySubtotal');
+
+        if (summaryWrapperName) summaryWrapperName.textContent = `${wrapperName} (${colorName})`;
+        if (summaryWrapperPrice) summaryWrapperPrice.textContent = formatRupiah(wrapperPrice);
+        if (summaryAddonsName) summaryAddonsName.textContent = addonNames.length > 0 ? addonNames.join(', ') : 'Tidak ada';
+        if (summaryAddonsPrice) summaryAddonsPrice.textContent = formatRupiah(addonsPrice);
+        if (summarySubtotal) summarySubtotal.textContent = formatRupiah(basePrice + wrapperPrice + addonsPrice);
+    }
+
     const applyZoom = (stageId, delta) => {
         state.zoomScale = Math.min(1.4, Math.max(0.7, state.zoomScale + delta));
         const stage = document.getElementById(stageId);
@@ -172,8 +227,51 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('zoomInWrapBtn').addEventListener('click', () => applyZoom('wrapperPreviewStage', 0.1));
     document.getElementById('zoomOutWrapBtn').addEventListener('click', () => applyZoom('wrapperPreviewStage', -0.1));
 
-    // 7. Tombol Masukkan ke Keranjang
+    const toast = document.getElementById('cbCartToast');
+    const toastMessage = document.getElementById('cbToastMessage');
+    const toastClose = document.getElementById('cbToastClose');
+    let toastTimeout;
+
+    function showCartToast(bouquetTitle) {
+        if (!toast) return;
+        toastMessage.textContent = `${bouquetTitle} berhasil ditambahkan.`;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 5000);
+    }
+
+    if (toastClose) {
+        toastClose.addEventListener('click', () => {
+            toast.classList.remove('show');
+            clearTimeout(toastTimeout);
+        });
+    }
+
     document.getElementById('btnAddToCart').addEventListener('click', () => {
-        alert(`Custom ${state.sizeName} (${state.totalFlowers} bunga, ${state.wrapperName}) berhasil ditambahkan ke keranjang!`);
+        const orderedSizeName = state.sizeName;
+
+        resetAllFlowers();
+        if (btnResetWrapper) btnResetWrapper.click();
+
+        const noteInput = document.getElementById('floristNote');
+        if (noteInput) noteInput.value = '';
+
+        const sizeCards = document.querySelectorAll('.size-card');
+        sizeCards.forEach((c, idx) => c.classList.toggle('selected', idx === 1));
+        state.sizeName = 'Medium Bouquet';
+        state.maxFlowers = 15;
+        state.basePrice = 150000;
+        document.getElementById('maxFlowerCount').textContent = 15;
+
+        goToStep(1);
+
+        cbWizardView.style.display = 'none';
+        cbHeroView.style.display = '';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showCartToast(`Custom ${orderedSizeName}`);
     });
 });

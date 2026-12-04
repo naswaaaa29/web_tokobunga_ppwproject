@@ -22,7 +22,6 @@
 
 <body class="profile-body">
 
-    {{-- Navbar --}}
     @include('navbarafter')
 
     <main class="profile-wrapper">
@@ -109,32 +108,32 @@
                         <!-- Kolom Detail Biodata -->
                         <div class="biodata-info-box">
                             <h3 class="section-subtitle">Ubah Biodata Diri</h3>
-                            <div class="info-row">
+                            <div class="info-row" data-type="text" data-raw="Michelle Kezia">
                                 <span class="info-label">Nama</span>
                                 <span class="info-value">Michelle Kezia</span>
-                                <a href="#" class="link-pink">Ubah</a>
+                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
                             </div>
-                            <div class="info-row">
+                            <div class="info-row" data-type="date" data-raw="2007-07-21">
                                 <span class="info-label">Tanggal Lahir</span>
                                 <span class="info-value">21 Juli 2007</span>
-                                <a href="#" class="link-pink">Ubah Tanggal Lahir</a>
+                                <a href="#" class="link-pink btn-inline-edit">Ubah Tanggal Lahir</a>
                             </div>
-                            <div class="info-row">
+                            <div class="info-row" data-type="select" data-raw="Wanita">
                                 <span class="info-label">Jenis Kelamin</span>
                                 <span class="info-value">Wanita</span>
-                                <a href="#" class="link-pink">Ubah</a>
+                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
                             </div>
 
                             <h3 class="section-subtitle mt-24">Ubah Kontak</h3>
-                            <div class="info-row">
+                            <div class="info-row" data-type="email" data-raw="michelle@gmail.com">
                                 <span class="info-label">Email</span>
                                 <span class="info-value">michelle@gmail.com</span>
-                                <a href="#" class="link-pink">Ubah</a>
+                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
                             </div>
-                            <div class="info-row">
+                            <div class="info-row" data-type="tel" data-raw="6283146998877">
                                 <span class="info-label">Nomor HP</span>
                                 <span class="info-value">6283146998877</span>
-                                <a href="#" class="link-pink">Ubah</a>
+                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
                             </div>
                         </div>
                     </div>
@@ -531,6 +530,5 @@
     {{-- Footer --}}
     @include('footer')
 
-    <script src="{{ asset('js/profile.js') }}"></script>
 </body>
 </html>
