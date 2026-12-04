@@ -24,7 +24,12 @@ export default defineConfig({
                 'resources/css/custom-buket.css',
                 'resources/js/custom-buket.js',
                 'resources/css/pembayaran.css',
-                'resources/js/pembayaran.js'
+                'resources/js/pembayaran.js',
+
+                'resources/css/admin.css',
+                'resources/css/admin-dashboard.css',
+                'resources/css/admin-catalog.css',
+                
             ],
             refresh: true,
         }),
