@@ -412,6 +412,7 @@ main {
     font-weight: 700;
     color: #FFFFFF;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .primary-button:hover {

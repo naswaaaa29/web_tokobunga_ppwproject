@@ -20,12 +20,8 @@
 </head>
 
 <body>
-    @auth 
-        @include('navbarafter')
-    @else
-        @include('navbarbefore')
-    @endauth
-
+    @include('navbarafter')
+    
     <main class="pembayaran-main">
         <div class="pembayaran-container">
             <div class="pembayaran-header">

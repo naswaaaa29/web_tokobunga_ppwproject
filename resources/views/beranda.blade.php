@@ -36,8 +36,8 @@
                 <p>Pilih dari katalog atau rancang sendiri buketmu dengan preview langsung. Status pesanan bisa dicek kapan saja, tanpa menunggu balasan chat.</p>
 
                 <div class='hero-btn'>
-                    <a href='#' class='katalog-btn'>Lihat katalog</a>
-                    <a href='#' class='custom-btn'>Rancang Buket</a>
+                    <a href='{{ url("/catalogue") }}' class='katalog-btn'>Lihat katalog</a>
+                    <a href='{{ url("/custom-buket")}}' class='custom-btn'>Rancang Buket</a>
                 </div>
             </div>
 
@@ -53,7 +53,7 @@
                 <h2>KATALOG</h2>
                 <h3>Paling Banyak Dipesan</h3>
             </div>
-            <a href='#' class='lihat-semua'>Lihat Semua &rarr;</a>
+            <a href='{{ url("/catalogue") }}' class='lihat-semua'>Lihat Semua &rarr;</a>
         </div>
 
         @php
@@ -157,7 +157,7 @@
         </div>
     </section>
 
-    <section class='faq-section'>
+    <section class='faq-section' id='faq'>
         <div class='subheader'>
             <div class='subheading'>
                 <h2>FAQ</h2>

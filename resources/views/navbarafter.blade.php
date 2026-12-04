@@ -49,7 +49,7 @@
                     </button>
 
                     <div class="dropdown-menu" id='userDropdownMenu'>
-                    <a href="#" class="dropdown-item">
+                    <a href="{{ url('/profile') }}" class="dropdown-item">
                         <span class="material-symbols-outlined dropdown-icon">person</span>
                         <span>Profil</span>
                     </a>

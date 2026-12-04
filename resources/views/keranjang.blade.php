@@ -222,7 +222,7 @@
                     <strong class="summary-total">RP. 0</strong>
                 </div>
 
-                <button type="button" class="primary-button">Lanjut ke Pembayaran</button>
+                <a href="{{ url('/pembayaran') }}" class="primary-button">Lanjut ke Pembayaran</a>
 
                 <p class="summary-note">
                     <span class="material-symbols-outlined">lock</span>

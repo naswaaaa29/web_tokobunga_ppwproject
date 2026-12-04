@@ -40,10 +40,10 @@
         <div class="footer-col">
             <h3 class="footer-heading">Menu</h3>
             <ul class="footer-links">
-                <li><a href="{{ url('beranda') }}">Beranda</a></li>
-                <li><a href="#">Katalog</a></li>
-                <li><a href="#">Custom buket</a></li>
-                <li><a href="#">Cara pesan</a></li>
+                <li><a href="{{ url('/beranda') }}">Beranda</a></li>
+                <li><a href="{{ url('/catalogue') }}">Katalog</a></li>
+                <li><a href="{{ url('/custom-buket') }}">Custom buket</a></li>
+                <li><a href="{{ url('/beranda#cara-pesan') }}">Cara pesan</a></li>
             </ul>
         </div>
 
@@ -51,7 +51,7 @@
         <div class="footer-col">
             <h3 class="footer-heading">Bantuan</h3>
             <ul class="footer-links">
-                <li><a href="#">FAQ</a></li>
+                <li><a href="{{ url('/beranda#faq') }}">FAQ</a></li>
                 <li><a href="#">Cara pembayaran</a></li>
                 <li><a href="#">Pengiriman dan ambil di toko</a></li>
                 <li><a href="#">Syarat dan ketentuan</a></li>
