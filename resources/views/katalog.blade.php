@@ -130,6 +130,22 @@
             @endforeach
         </div>
 
+        <div class="empty-search-state" id="empty-state" style="display: none;">
+            <div class="empty-icon-circle">
+                <span class="material-symbols-outlined">search</span>
+            </div>
+
+            <h2 class="empty-title">Buket tidak ditemukan</h2>
+            <p class="empty-desc" id="empty-desc">
+                Tidak ada hasil untuk "<span id="empty-keyword"></span>". Coba kata kunci lain atau hapus filter yang aktif.
+            </p>
+
+            <div class="empty-actions">
+                <button type="button" class="btn-empty-outline" id="btn-clear-search">Hapus Pencarian</button>
+                <button type="button" class="btn-empty-text" id="btn-reset-all">Lihat semua buket</button>
+            </div>
+        </div>
+
         <nav class="pagination-bar" id="pagination-bar"></nav>
     </main>
 
