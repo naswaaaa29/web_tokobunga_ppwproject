@@ -56,75 +56,69 @@
             <a href='#' class='lihat-semua'>Lihat Semua &rarr;</a>
         </div>
 
-        <div class='produk-grid'>
-            <div class='produk-card'>
-                <div class='produk-img'>
-                    <span class='badge bestseller'>Best Seller</span>
-                    <img src='{{ asset ("images/Meadow Fresh.png")}}' alt='Meadow Fresh Bouquet'>
-                </div>
+        @php
+            $featuredProducts = [
+                [
+                    'name' => 'Meadow Fresh Bouquet',
+                    'price' => 185000,
+                    'desc' => 'Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan.',
+                    'badge' => 'Best Seller',
+                    'badge_class' => 'bestseller',
+                    'img' => 'Meadow Fresh.png',
+                    'is_out' => false,
+                ],
+                [
+                    'name' => 'Golden Sunshine Bouquet',
+                    'price' => 220000,
+                    'desc' => "Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari.",
+                    'badge' => 'Stok Terbatas',
+                    'badge_class' => 'stok-terbatas',
+                    'img' => 'Golden Sunshine.png',
+                    'is_out' => false,
+                ],
+                [
+                    'name' => 'Rustic Memories Bouquet',
+                    'price' => 150000,
+                    'desc' => "Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu.",
+                    'badge' => 'Stok Habis',
+                    'badge_class' => 'stok-habis',
+                    'img' => 'Rustic Memories.png',
+                    'is_out' => true,
+                ],
+            ];
+        @endphp
 
-                <div class='produk-detail'>
-                    <h3 class='nama-produk'>Meadow Fresh Bouquet</h3>
-                    <p class='harga-produk'>Rp 185.000</p>
-                    <p class='deskripsi-produk'>Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan.</p>
-                </div>
-
-                <div class='produk-btn'>
-                    <div class='qty-control'>
-                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
-                        <span class='qty-nilai'>1</span>
-                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
+        <div class="produk-grid">
+            @foreach ($featuredProducts as $item)
+                <div class="produk-card {{ $item['is_out'] ? 'stok-habis' : '' }}">
+                    <div class="produk-img">
+                        <span class="badge {{ $item['badge_class'] }}">{{ $item['badge'] }}</span>
+                        <img src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
                     </div>
 
-                    <button type='button' class='btn-tambah'>Tambah</button>
-                </div>
-            </div>
-
-            <div class='produk-card'>
-                <div class='produk-img'>
-                    <span class='badge stok-terbatas'>Stok Terbatas</span>
-                    <img src='{{ asset ("images/Golden Sunshine.png")}}' alt='Golden Sunshine Bouquet'>
-                </div>
-
-                <div class='produk-detail'>
-                    <h3 class='nama-produk'>Golden Sunshine Bouquet</h3>
-                    <p class='harga-produk'>Rp 220.000</p>
-                    <p class='deskripsi-produk'>Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari.</p>
-                </div>
-
-                <div class='produk-btn'>
-                    <div class='qty-control'>
-                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
-                        <span class='qty-nilai'>1</span>
-                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
+                    <div class="produk-detail">
+                        <h3 class="nama-produk">{{ $item['name'] }}</h3>
+                        <p class="harga-produk">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                        <p class="deskripsi-produk">{{ $item['desc'] }}</p>
                     </div>
 
-                    <button type='button' class='btn-tambah'>Tambah</button>
-                </div>
-            </div>
+                    <div class="produk-btn">
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" disabled>
+                                <span class="material-symbols-outlined">remove</span>
+                            </button>
+                            <span class="qty-nilai">1</span>
+                            <button type="button" class="qty-btn plus" {{ $item['is_out'] ? 'disabled' : '' }}>
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
 
-            <div class='produk-card stok-habis'>
-                <div class='produk-img'>
-                    <span class='badge stok-habis'>Stok Habis</span>
-                    <img src='{{ asset ("images/Rustic Memories.png")}}' alt='Rustic Memories Bouquet'>
-                </div>
-
-                <div class='produk-detail'>
-                    <h3 class='nama-produk'>Rustic Memories Bouquet</h3>
-                    <p class='harga-produk'>Rp 150.000</p>
-                    <p class='deskripsi-produk'>Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu.</p>
-                </div>
-
-                <div class='produk-btn'>
-                    <div class='qty-control'>
-                        <button type='button' class='qty-btn minus' disabled><span class="material-symbols-outlined">remove</span></button>
-                        <span class='qty-nilai'>1</span>
-                        <button type='button' class='qty-btn plus'><span class="material-symbols-outlined">add</span></button>
+                        <button type="button" class="btn-tambah" {{ $item['is_out'] ? 'disabled' : '' }}>
+                            <span class="material-symbols-outlined">add</span>
+                        </button>
                     </div>
-
-                    <button type='button' class='btn-tambah'>Tambah</button>
                 </div>
-            </div>
+            @endforeach
         </div>        
     </section>
 

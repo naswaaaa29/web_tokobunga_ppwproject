@@ -188,6 +188,7 @@ main{
 }
 
 .produk-card:hover{
+    transform: translateY(-4px);
     box-shadow: 5px -5px 20px rgba(154, 15, 61, 0.25);
 }
 
@@ -240,6 +241,11 @@ main{
 .badge.stok-habis{
     background-color: #5E4A54;
     color: #EBDDE3;
+}
+
+.badge-available {
+    background-color: #DCFCE7;
+    color: #166534;
 }
 
 .produk-detail{
@@ -323,7 +329,7 @@ main{
 
 .btn-tambah{
     flex: 1;
-    max-width: 120px;
+    max-width: 50px;
     height: 50px;
 
     border: none;

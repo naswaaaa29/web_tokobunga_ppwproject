@@ -110,12 +110,19 @@
 
                         <div class="card-actions">
                             <div class="qty-control">
-                                <button type="button" class="qty-btn minus" {{ $isOut ? 'disabled' : '' }}>&minus;</button>
-                                <span class="qty-nilai">1</span>
-                                <button type="button" class="qty-btn plus" {{ $isOut ? 'disabled' : '' }}>+</button>
+                                <button type="button" class="qty-btn minus" {{ $isOut ? 'disabled' : '' }}>
+                                    <span class="material-symbols-outlined">remove</span>
+                                </button>
+                                
+                                <span class='qty-nilai'>1</span>
+                                <button type="button" class="qty-btn plus" {{ $isOut ? 'disabled' : '' }}>
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
                             </div>
                             
-                            <button type="button" class="btn-add-cart" {{ $isOut ? 'disabled' : '' }}>Tambah</button>
+                            <button type="button" class="btn-add-cart" {{ $isOut ? 'disabled' : '' }}>
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
                         </div>
                         
                     </div>

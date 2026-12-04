@@ -28,7 +28,7 @@
 
             <!--Tombol-tombol-->
             <div class='tombol-navbar'>
-                <a href="#" class="cart-btn">
+                <a href="{{ url('/keranjang') }}" class="cart-btn {{ request()->is('keranjang*') ? 'active' : '' }}">
                     <span class="material-symbols-outlined cart-icon"> shopping_cart</span>
 
                 </a>
