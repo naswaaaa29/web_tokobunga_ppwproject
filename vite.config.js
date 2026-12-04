@@ -30,7 +30,14 @@ export default defineConfig({
                 'resources/css/admin.css',
                 'resources/css/admin-dashboard.css',
                 'resources/css/admin-catalog.css',
-                
+                'resources/css/admin-inventory.css',
+                'resources/js/admin-inventory.js',
+                'resources/css/admin-pricing.css',
+                'resources/js/admin-pricing.js',
+                'resources/css/admin-orders.css',
+                'resources/js/admin-orders.js',
+                'resources/css/admin-statistics.css',
+                'resources/js/admin-statistics.js'
             ],
             refresh: true,
         }),

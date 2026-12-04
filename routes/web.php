@@ -60,9 +60,9 @@ Route::get('/admin-pricing', function () {
     return view('admin-pricing');
 })->name('admin-pricing');
 
-Route::get('/admin-orders', function () {
-    return view('admin-orders');
-})->name('admin-orders');
+    Route::get('/admin-orders', function () {
+        return view('admin-orders');
+    })->name('admin-orders');
 
 Route::get('/admin-statistics', function () {
     return view('admin-statistics');
