@@ -24,7 +24,9 @@ export default defineConfig({
                 'resources/css/custom-buket.css',
                 'resources/js/custom-buket.js',
                 'resources/css/pembayaran.css',
-                'resources/js/pembayaran.js'
+                'resources/js/pembayaran.js',
+                'resources/css/kartu.css',
+                'resources/js/kartu.js'
             ],
             refresh: true,
         }),

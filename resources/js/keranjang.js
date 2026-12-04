@@ -1,16 +1,32 @@
-// Halaman Keranjang & Pemesanan
-// Hanya sisi tampilan: jumlah, hapus item, hitung total, pilihan delivery/pickup.
-// Semua angka berasal dari data dummy di HTML (atribut data-price).
-
 const GIFT_CARD_PRICE = 5000;
+const STORAGE_KEY = 'floreaKeranjang';
 
 function formatRupiah(angka) {
     return 'Rp. ' + angka.toLocaleString('id-ID');
 }
 
+function loadState() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function saveState(state) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    const cartPage = document.querySelector('.cart-page');
     const cartItems = document.querySelector('.cart-items');
-    if (!cartItems) return;
+    if (!cartPage || !cartItems) return;
+
+    const cardPageUrl = cartPage.dataset.cardPage;
+    const rowTemplate = document.getElementById('gift-card-row-template');
 
     const summaryItems = document.querySelector('.summary-items');
     const summarySubtotal = document.querySelector('.summary-subtotal');
@@ -19,18 +35,73 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryShipping = document.querySelector('.summary-shipping');
     const summaryTotal = document.querySelector('.summary-total');
 
-    // ---------- Hitung ulang semua angka ----------
-    function updateTotals() {
+    const state = loadState();
+
+    cartItems.querySelectorAll('.cart-item').forEach((item) => {
+        const id = item.dataset.id;
+        const saved = state[id] || {};
+        state[id] = {
+            qty: Number(saved.qty) || Number(item.dataset.qty),
+            sameCard: Boolean(saved.sameCard),
+            cards: Array.isArray(saved.cards)
+                ? saved.cards.filter((card) => card.message && card.message.trim() !== '')
+                : [],
+        };
+    });
+
+    function buildCardRow(card) {
+        const row = rowTemplate.content.firstElementChild.cloneNode(true);
+        row.dataset.cardId = card.id;
+        row.querySelector('.gift-card-thumbnail').style.backgroundColor = card.bg;
+        row.querySelector('.gift-card-message').textContent = card.message;
+        return row;
+    }
+
+    function renderItem(item) {
+        const data = state[item.dataset.id];
+        const price = Number(item.dataset.price);
+        const cardCount = data.cards.length;
+
+        item.querySelector('.quantity-number').textContent = data.qty;
+        item.querySelector('.item-total').textContent = formatRupiah(price * data.qty);
+
+        const minusButton = item.querySelector('.quantity-minus');
+        const blockedByCards = data.qty > 1 && data.qty - 1 < cardCount;
+        minusButton.disabled = data.qty <= 1 || blockedByCards;
+        minusButton.title = blockedByCards ? 'Hapus salah satu kartu dulu untuk mengurangi jumlah' : '';
+
+        if (data.qty < 2) data.sameCard = false;
+
+        const box = item.querySelector('.gift-card-box');
+        const canAddCard = cardCount < data.qty && !(data.sameCard && cardCount >= 1);
+
+        box.classList.toggle('is-compact', cardCount === 0);
+        box.querySelector('.gift-card-count').textContent = cardCount + '/' + data.qty;
+
+        const list = box.querySelector('.gift-card-list');
+        list.innerHTML = '';
+        data.cards.forEach((card) => list.append(buildCardRow(card)));
+
+        box.querySelector('.gift-card-slot').classList.toggle('is-hidden', !canAddCard);
+
+        const sameCardOption = box.querySelector('.same-card-option');
+        const sameCardCheckbox = box.querySelector('.same-card-checkbox');
+        const sameCardHint = box.querySelector('.same-card-hint');
+
+        sameCardOption.classList.toggle('is-hidden', data.qty < 2);
+        sameCardCheckbox.checked = data.sameCard;
+        sameCardCheckbox.disabled = cardCount > 1;
+        sameCardHint.classList.toggle('is-hidden', cardCount <= 1);
+    }
+
+    function updateSummary() {
         let subtotal = 0;
         summaryItems.innerHTML = '';
 
         cartItems.querySelectorAll('.cart-item').forEach((item) => {
-            const price = Number(item.dataset.price);
-            const quantity = Number(item.querySelector('.quantity-number').textContent);
-            const itemTotal = price * quantity;
+            const data = state[item.dataset.id];
+            const itemTotal = Number(item.dataset.price) * data.qty;
             subtotal += itemTotal;
-
-            item.querySelector('.item-total').textContent = formatRupiah(itemTotal);
 
             const name = item.querySelector('.item-name').textContent;
             const row = document.createElement('li');
@@ -39,14 +110,17 @@ document.addEventListener('DOMContentLoaded', () => {
             row.className = 'summary-row';
             label.className = 'summary-label';
             value.className = 'summary-value';
-            label.textContent = quantity > 1 ? name + ' × ' + quantity : name;
+            label.textContent = data.qty > 1 ? name + ' × ' + data.qty : name;
             value.textContent = formatRupiah(itemTotal);
             row.append(label, value);
             summaryItems.append(row);
         });
 
-        // Biaya kartu ucapan = jumlah kartu yang sudah terisi × harga kartu
-        const giftCardCount = cartItems.querySelectorAll('.gift-card-filled').length;
+        let giftCardCount = 0;
+        cartItems.querySelectorAll('.cart-item').forEach((item) => {
+            const writtenCards = state[item.dataset.id].cards.filter((card) => card.message.trim() !== '');
+            giftCardCount += writtenCards.length;
+        });
         const giftCardTotal = giftCardCount * GIFT_CARD_PRICE;
 
         summarySubtotal.textContent = formatRupiah(subtotal);
@@ -55,39 +129,71 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryTotal.textContent = formatRupiah(subtotal + giftCardTotal).toUpperCase();
     }
 
-    // ---------- Tombol tambah, kurang, dan hapus ----------
+    function renderAll() {
+        cartItems.querySelectorAll('.cart-item').forEach(renderItem);
+        updateSummary();
+        saveState(state);
+    }
+
+    function goToCardPage(productId, cardId) {
+        saveState(state);
+        let url = cardPageUrl + '?produk=' + encodeURIComponent(productId);
+        if (cardId) url += '&kartu=' + encodeURIComponent(cardId);
+        window.location.href = url;
+    }
+
     cartItems.addEventListener('click', (event) => {
         const item = event.target.closest('.cart-item');
         if (!item) return;
 
-        const quantityNumber = item.querySelector('.quantity-number');
-        let quantity = Number(quantityNumber.textContent);
+        const id = item.dataset.id;
+        const data = state[id];
 
         if (event.target.closest('.quantity-plus')) {
-            quantity += 1;
+            data.qty += 1;
         } else if (event.target.closest('.quantity-minus')) {
-            quantity = Math.max(1, quantity - 1);
+            if (data.qty <= 1 || data.qty - 1 < data.cards.length) return;
+            data.qty -= 1;
         } else if (event.target.closest('.delete-item')) {
-            // Ikut hapus garis pemisah supaya tidak tersisa dobel
-            const before = item.previousElementSibling;
-            const after = item.nextElementSibling;
-            if (before && before.classList.contains('item-divider')) {
-                before.remove();
-            } else if (after && after.classList.contains('item-divider')) {
-                after.remove();
-            }
             item.remove();
-            updateTotals();
+            delete state[id];
+            updateSummary();
+            saveState(state);
             return;
+        } else if (event.target.closest('.add-card-button')) {
+            goToCardPage(id);
+            return;
+        } else if (event.target.closest('.edit-card-button')) {
+            const row = event.target.closest('.gift-card-row');
+            goToCardPage(id, row.dataset.cardId);
+            return;
+        } else if (event.target.closest('.remove-card-button')) {
+            const row = event.target.closest('.gift-card-row');
+            data.cards = data.cards.filter((card) => card.id !== row.dataset.cardId);
         } else {
             return;
         }
 
-        quantityNumber.textContent = quantity;
-        updateTotals();
+        renderItem(item);
+        updateSummary();
+        saveState(state);
     });
 
-    // ---------- Pilihan delivery / pickup ----------
+    cartItems.addEventListener('change', (event) => {
+        if (!event.target.classList.contains('same-card-checkbox')) return;
+
+        const item = event.target.closest('.cart-item');
+        state[item.dataset.id].sameCard = event.target.checked;
+
+        renderItem(item);
+        updateSummary();
+        saveState(state);
+    });
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) window.location.reload();
+    });
+
     const deliveryOptions = document.querySelectorAll('.delivery-option');
     const deliveryOnlyFields = document.querySelectorAll('.delivery-only');
     const dateLabel = document.getElementById('delivery-date-label');
@@ -101,7 +207,6 @@ document.addEventListener('DOMContentLoaded', () => {
             option.classList.toggle('selected', radio.value === method);
         });
 
-        // Alamat dan catatan kurir hanya dibutuhkan untuk delivery
         deliveryOnlyFields.forEach((field) => {
             field.classList.toggle('is-hidden', !isDelivery);
         });
@@ -115,7 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
         radio.addEventListener('change', () => setDeliveryMethod(radio.value));
     });
 
-    // ---------- Tanggal paling awal adalah hari ini ----------
     const dateInput = document.getElementById('delivery-date');
     if (dateInput) {
         const today = new Date();
@@ -123,5 +227,5 @@ document.addEventListener('DOMContentLoaded', () => {
         dateInput.min = today.toISOString().split('T')[0];
     }
 
-    updateTotals();
+    renderAll();
 });

@@ -3,7 +3,7 @@ main {
     width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 120px 100px 80px;
+    padding: 80px 100px 80px;
     display: flex;
     flex-direction: column;
     gap: 56px;
@@ -71,7 +71,7 @@ main {
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 18px;
     font-weight: 600;
-    color: #1E1436;
+    color: #000000;
 }
 
 .cart-items {
@@ -86,9 +86,8 @@ main {
     gap: 24px;
 }
 
-hr {
-    width: 100%;
-    border: none;
+.cart-item + .cart-item {
+    padding-top: 24px;
     border-top: 1px solid #E4D9F7;
 }
 
@@ -200,8 +199,18 @@ hr {
     font-size: 18px;
 }
 
-.quantity-button:hover {
-    background-color: #EFE7FC;
+.quantity-button:hover:not(:disabled){
+    color: #C81D59;
+    background-color: #FBD9E7;
+}
+
+.quantity-button:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.quantity-button:disabled {
+    color: #B9B2CC;
+    cursor: default;
 }
 
 .quantity-number {
@@ -212,8 +221,8 @@ hr {
 .gift-card-box {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 16px;
+    gap: 16px;
+    padding: 8px;
     border-radius: 8px;
     background-color: #F8F5FE;
 }
@@ -221,13 +230,13 @@ hr {
 .gift-card-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
     padding: 0 16px 16px;
     border-bottom: 1px solid #5F5780;
 }
 
 .gift-card-label {
+    flex: 1;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -240,7 +249,23 @@ hr {
 .gift-card-note {
     font-size: 14px;
     font-weight: 400;
+    text-align: right;
     color: #5F5780;
+}
+
+.gift-card-count {
+    font-weight: 600;
+    color: #1E1436;
+}
+
+.gift-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.gift-card-list:empty {
+    display: none;
 }
 
 .gift-card-row {
@@ -265,6 +290,7 @@ hr {
     flex-shrink: 0;
     width: 70px;
     height: 40px;
+    border: 1px solid #FBD9E7;
     border-radius: 8px;
     background-color: #EFE7FC;
 }
@@ -291,22 +317,32 @@ hr {
     gap: 16px;
 }
 
-.gift-card-box-compact {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
+.compact-add-button {
+    display: none;
 }
 
-.gift-card-box-compact .gift-card-label {
-    flex: 1;
-    padding-left: 16px;
+.gift-card-box.is-compact .gift-card-header {
+    padding: 0 0 0 16px;
+    border-bottom: none;
 }
 
-.gift-card-box-compact .gift-card-note {
-    text-align: right;
+.gift-card-box.is-compact .compact-add-button {
+    display: inline-flex;
+}
+
+.gift-card-box.is-compact .gift-card-list,
+.gift-card-box.is-compact .gift-card-slot,
+.gift-card-box.is-compact .same-card-option {
+    display: none;
 }
 
 .same-card-option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.same-card-label {
     display: flex;
     align-items: center;
     gap: 13px;
@@ -319,8 +355,19 @@ hr {
     accent-color: #D91B5B;
 }
 
+.same-card-checkbox:disabled {
+    cursor: not-allowed;
+}
+
+.same-card-hint {
+    padding-left: 33px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #5F5780;
+}
+
 .outline-button {
-    min-width: 110px;
+    width: 38px;
     height: 38px;
     display: inline-flex;
     align-items: center;
@@ -338,8 +385,16 @@ hr {
 }
 
 .outline-button:hover {
-    background-color: #D91B5B;
-    color: #FFFFFF;
+    background-color: #FBD9E7;
+}
+
+.outline-button:active{
+    background-color: #EFBED3;
+}
+
+.outline-button:focus-visible{
+    border: 1px solid #E4D9F7;
+    outline: 2px solid #3C5BDA;
 }
 
 .primary-button {
@@ -392,7 +447,7 @@ hr {
 .quantity-button:focus-visible,
 .text-input:focus-visible,
 .same-card-checkbox:focus-visible {
-    outline: 2px solid #3C5BDA;
+    outline: 2px solid #D91B5B;
     outline-offset: 2px;
 }
 
@@ -427,14 +482,7 @@ hr {
 .text-input::placeholder {
     color: #5F5780;
     opacity: 1;
-}
-
-/* Isian yang sudah terisi otomatis (nama dan no. HP) */
-.text-input.prefilled {
-    border-color: #FBD9E7;
-    background-color: #F5EDF1;
-    color: #5F5780;
-}
+}   
 
 .input-with-icon {
     position: relative;
@@ -462,7 +510,6 @@ hr {
     padding-left: 50px;
 }
 
-/* Seluruh kolom tanggal bisa diklik untuk membuka kalender (Chrome/Edge) */
 .date-input::-webkit-calendar-picker-indicator {
     position: absolute;
     inset: 0;
@@ -478,11 +525,6 @@ hr {
     padding-right: 50px;
 }
 
-.is-hidden {
-    display: none;
-}
-
-/* ---------- Pilihan delivery / pickup ---------- */
 .delivery-option {
     position: relative;
     display: flex;
@@ -549,7 +591,6 @@ hr {
     font-weight: 800;
 }
 
-/* ---------- Ringkasan pesanan ---------- */
 .order-summary {
     position: sticky;
     top: 100px;
@@ -583,6 +624,10 @@ hr {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.summary-list:empty {
+    display: none;
 }
 
 .summary-row {
@@ -627,4 +672,8 @@ hr {
 
 .summary-note .material-symbols-outlined {
     font-size: 18px;
+}
+
+.is-hidden {
+    display: none;
 }

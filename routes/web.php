@@ -32,6 +32,15 @@ Route::get('/catalogue', function () {
 Route::get('/keranjang', function () {
     return view('keranjang');
 })->name('checkout');
+
 Route::get('/pembayaran', function () {
     return view('pembayaran');
+});
+
+Route::get('/keranjang', function () {
+    return view('keranjang');
+});
+
+Route::get('/kartu', function () {
+    return view('kartu');
 });

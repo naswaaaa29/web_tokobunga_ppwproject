@@ -19,10 +19,27 @@
     ])
 </head>
 <body>
-
     @include('navbarafter')
 
-    <main>
+    <main class="cart-page" data-card-page="/kartu">
+        @php
+            $cartItems = [
+                [
+                    'id' => 'meadow-fresh',
+                    'name' => 'Meadow Fresh Bouquet',
+                    'price' => 185000,
+                    'img' => 'Meadow Fresh.png',
+                    'qty' => 2,
+                ],
+                [
+                    'id' => 'golden-sunshine',
+                    'name' => 'Golden Sunshine Bouquet',
+                    'price' => 220000,
+                    'img' => 'Golden Sunshine.png',
+                    'qty' => 1,
+                ],
+            ];
+        @endphp
 
         <div class="page-heading">
             <h1 class="page-title">KERANJANG & PEMESANAN</h1>
@@ -30,9 +47,7 @@
         </div>
 
         <div class="checkout-layout">
-
             <div class="checkout-steps">
-
                 <section class="step-card">
                     <div class="step-header">
                         <span class="step-number">1</span>
@@ -40,120 +55,70 @@
                     </div>
 
                     <div class="cart-items">
-
-                        <div class="cart-item" data-price="185000">
-                            <div class="item-row">
-                                <div class="item-info">
-                                    <div class="item-photo"></div>
-                                    <div class="item-detail">
-                                        <div>
-                                            <h3 class="item-name">Buket Mawar Pink</h3>
-                                            <p class="item-price">Rp 185.000</p>
-                                        </div>
-                                        <div class="quantity-picker">
-                                            <button type="button" class="quantity-button quantity-minus">
-                                                <span class="material-symbols-outlined">remove</span>
-                                            </button>
-                                            <span class="quantity-number">2</span>
-                                            <button type="button" class="quantity-button quantity-plus">
-                                                <span class="material-symbols-outlined">add</span>
-                                            </button>
+                        @foreach ($cartItems as $item)
+                            <div class="cart-item" data-id="{{ $item['id'] }}" data-price="{{ $item['price'] }}" data-qty="{{ $item['qty'] }}">
+                                <div class="item-row">
+                                    <div class="item-info">
+                                        <img class="item-photo" src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
+                                        <div class="item-detail">
+                                            <div>
+                                                <h3 class="item-name">{{ $item['name'] }}</h3>
+                                                <p class="item-price">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                                            </div>
+                                            <div class="quantity-picker">
+                                                <button type="button" class="quantity-button quantity-minus">
+                                                    <span class="material-symbols-outlined">remove</span>
+                                                </button>
+                                                <span class="quantity-number">{{ $item['qty'] }}</span>
+                                                <button type="button" class="quantity-button quantity-plus">
+                                                    <span class="material-symbols-outlined">add</span>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="item-side">
-                                    <p class="item-total">Rp. 370.000</p>
-                                    <button type="button" class="delete-item">
-                                        <span class="material-symbols-outlined">delete</span>
-                                        Hapus
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="gift-card-box">
-                                <div class="gift-card-header">
-                                    <span class="gift-card-label">
-                                        <span class="material-symbols-outlined">redeem</span>
-                                        Kartu Ucapan
-                                    </span>
-                                    <span class="gift-card-note">Opsional · Rp 5.000 per kartu</span>
-                                </div>
-
-                                <div class="gift-card-row gift-card-filled">
-                                    <div class="gift-card-preview">
-                                        <div class="gift-card-thumbnail"></div>
-                                        <p class="gift-card-message">Selamat ulang tahun! Semoga sehat, bahagia selalu dan...</p>
-                                    </div>
-                                    <div class="gift-card-actions">
-                                        <button type="button" class="outline-button">Ubah</button>
-                                        <button type="button" class="icon-button">
+                                    <div class="item-side">
+                                        <p class="item-total">Rp. {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}</p>
+                                        <button type="button" class="delete-item">
                                             <span class="material-symbols-outlined">delete</span>
                                         </button>
                                     </div>
                                 </div>
 
-                                <div class="gift-card-row">
-                                    <div class="gift-card-preview">
-                                        <div class="gift-card-thumbnail"></div>
-                                        <p class="gift-card-message gift-card-empty">Belum ada kartu</p>
+                                <div class="gift-card-box">
+                                    <div class="gift-card-header">
+                                        <span class="gift-card-label">
+                                            <span class="material-symbols-outlined">redeem</span>
+                                            Kartu Ucapan
+                                        </span>
+                                        <span class="gift-card-note">Opsional · Rp 5.000 per kartu · <span class="gift-card-count">0/{{ $item['qty'] }}</span> terisi</span>
+                                        <button type="button" class="outline-button add-card-button compact-add-button"><span class="material-symbols-outlined">add</span></button>
                                     </div>
-                                    <div class="gift-card-actions">
-                                        <button type="button" class="outline-button">Tambah</button>
-                                    </div>
-                                </div>
 
-                                <label class="same-card-option">
-                                    <input type="checkbox" class="same-card-checkbox">
-                                    <span>Pakai kartu yang sama untuk semua buket</span>
-                                </label>
-                            </div>
-                        </div>
+                                    <div class="gift-card-list"></div>
 
-                        <hr>
-
-                        <div class="cart-item" data-price="220000">
-                            <div class="item-row">
-                                <div class="item-info">
-                                    <div class="item-photo"></div>
-                                    <div class="item-detail">
-                                        <div>
-                                            <h3 class="item-name">Buket Tulip Lilac</h3>
-                                            <p class="item-price">Rp 220.000</p>
+                                    <div class="gift-card-row gift-card-slot">
+                                        <div class="gift-card-preview">
+                                            <div class="gift-card-thumbnail"></div>
+                                            <p class="gift-card-message gift-card-empty">Belum ada kartu</p>
                                         </div>
-                                        <div class="quantity-picker">
-                                            <button type="button" class="quantity-button quantity-minus">
-                                                <span class="material-symbols-outlined">remove</span>
-                                            </button>
-                                            <span class="quantity-number">1</span>
-                                            <button type="button" class="quantity-button quantity-plus">
-                                                <span class="material-symbols-outlined">add</span>
-                                            </button>
+                                        <div class="gift-card-actions">
+                                            <button type="button" class="outline-button add-card-button"><span class="material-symbols-outlined">add</span></button>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="item-side">
-                                    <p class="item-total">Rp. 220.000</p>
-                                    <button type="button" class="delete-item">
-                                        <span class="material-symbols-outlined">delete</span>
-                                        Hapus
-                                    </button>
+
+                                    <div class="same-card-option">
+                                        <label class="same-card-label">
+                                            <input type="checkbox" class="same-card-checkbox">
+                                            <span>Pakai kartu yang sama untuk semua buket</span>
+                                        </label>
+                                        <p class="same-card-hint is-hidden">Sisakan satu kartu saja untuk memakai kartu yang sama.</p>
+                                    </div>
                                 </div>
                             </div>
-
-                            <div class="gift-card-box gift-card-box-compact">
-                                <span class="gift-card-label">
-                                    <span class="material-symbols-outlined">redeem</span>
-                                    Kartu Ucapan
-                                </span>
-                                <span class="gift-card-note">Opsional · Rp 5.000 per kartu</span>
-                                <button type="button" class="outline-button">Tambah</button>
-                            </div>
-                        </div>
-
+                        @endforeach
                     </div>
                 </section>
 
-                {{-- Langkah 2: Data penerima --}}
                 <section class="step-card">
                     <div class="step-header">
                         <span class="step-number">2</span>
@@ -172,7 +137,6 @@
                     </div>
                 </section>
 
-                {{-- Langkah 3: Antar atau ambil --}}
                 <section class="step-card">
                     <div class="step-header">
                         <span class="step-number">3</span>
@@ -239,27 +203,23 @@
 
             </div>
 
-            {{-- Ringkasan pesanan --}}
             <div class="order-summary">
                 <h2 class="summary-title">RINGKASAN PESANAN</h2>
                 <hr class="summary-divider">
 
-                <ul class="summary-list summary-items">
-                    <li class="summary-row"><span class="summary-label">Buket Mawar Pink × 2</span><strong class="summary-value">Rp. 370.000</strong></li>
-                    <li class="summary-row"><span class="summary-label">Buket Tulip Lilac</span><strong class="summary-value">Rp. 220.000</strong></li>
-                </ul>
+                <ul class="summary-list summary-items"></ul>
                 <hr class="summary-divider">
 
                 <ul class="summary-list">
-                    <li class="summary-row"><span class="summary-label">Subtotal</span><strong class="summary-value summary-subtotal">Rp. 590.000</strong></li>
-                    <li class="summary-row"><span class="summary-label summary-gift-label">Kartu Ucapan × 1</span><strong class="summary-value summary-gift-total">Rp. 5.000</strong></li>
+                    <li class="summary-row"><span class="summary-label">Subtotal</span><strong class="summary-value summary-subtotal">Rp. 0</strong></li>
+                    <li class="summary-row"><span class="summary-label summary-gift-label">Kartu Ucapan × 0</span><strong class="summary-value summary-gift-total">Rp. 0</strong></li>
                     <li class="summary-row"><span class="summary-label">Ongkos Kirim</span><span class="summary-label summary-shipping">Isi Alamat Dahulu</span></li>
                 </ul>
                 <hr class="summary-divider">
 
                 <div class="summary-total-row">
                     <span>Total</span>
-                    <strong class="summary-total">RP. 590.000</strong>
+                    <strong class="summary-total">RP. 0</strong>
                 </div>
 
                 <button type="button" class="primary-button">Lanjut ke Pembayaran</button>
@@ -272,6 +232,21 @@
 
         </div>
     </main>
+
+    <template id="gift-card-row-template">
+        <div class="gift-card-row gift-card-filled">
+            <div class="gift-card-preview">
+                <div class="gift-card-thumbnail"></div>
+                <p class="gift-card-message"></p>
+            </div>
+            <div class="gift-card-actions">
+                <button type="button" class="outline-button edit-card-button"><span class="material-symbols-outlined">edit</span></button>
+                <button type="button" class="icon-button remove-card-button">
+                    <span class="material-symbols-outlined">delete</span>
+                </button>
+            </div>
+        </div>
+    </template>
 
     @include('footer')
 
