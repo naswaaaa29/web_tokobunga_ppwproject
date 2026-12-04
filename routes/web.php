@@ -28,3 +28,7 @@ Route::get('/custom-buket', function () {
 Route::get('/catalogue', function () {
     return view('katalog');
 });
+
+Route::get('/keranjang', function () {
+    return view('keranjang');
+})->name('checkout');

@@ -15,7 +15,10 @@ export default defineConfig({
                 'resources/css/auth.css',
                 'resources/js/auth.js',
                 'resources/css/katalog.css',
-                'resources/js/katalog.js'
+                'resources/js/katalog.js',
+                'resources/css/pemesanan.css',
+                'resources/js/pemesanan.js',
+                'resources/css/404.css'
             ],
             refresh: true,
         }),

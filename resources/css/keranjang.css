@@ -1,0 +1,630 @@
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 120px 100px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+.page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.page-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: #D91B5B;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 766px) minmax(0, 410px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 40px;
+}
+
+.checkout-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #FBD9E7;
+    border-radius: 16px;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E4D9F7;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    background-color: #D91B5B;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.step-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1E1436;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #E4D9F7;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.item-photo {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    background-color: #EFE6FB;
+    object-fit: cover;
+}
+
+.item-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.item-name {
+    margin-bottom: 5px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.item-price {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5F5780;
+}
+
+.item-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.item-total {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: right;
+    color: #D91B5B;
+}
+
+.delete-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #5F5780;
+    cursor: pointer;
+}
+
+.delete-item .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.delete-item:hover {
+    color: #D91B5B;
+}
+
+.quantity-picker {
+    width: 107px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    border: 1px solid #D91B5B;
+    border-radius: 100px;
+    background-color: #FFFFFF;
+}
+
+.quantity-button {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 100px;
+    background: none;
+    color: #1E1436;
+    cursor: pointer;
+}
+
+.quantity-button .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.quantity-button:hover {
+    background-color: #EFE7FC;
+}
+
+.quantity-number {
+    min-width: 16px;
+    text-align: center;
+}
+
+.gift-card-box {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #F8F5FE;
+}
+
+.gift-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 16px 16px;
+    border-bottom: 1px solid #5F5780;
+}
+
+.gift-card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gift-card-label .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.gift-card-note {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5F5780;
+}
+
+.gift-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+.gift-card-preview {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gift-card-thumbnail {
+    flex-shrink: 0;
+    width: 70px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: #EFE7FC;
+}
+
+.gift-card-message {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.gift-card-message.gift-card-empty {
+    color: #5F5780;
+}
+
+.gift-card-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.gift-card-box-compact {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+}
+
+.gift-card-box-compact .gift-card-label {
+    flex: 1;
+    padding-left: 16px;
+}
+
+.gift-card-box-compact .gift-card-note {
+    text-align: right;
+}
+
+.same-card-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+}
+
+.same-card-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #D91B5B;
+}
+
+.outline-button {
+    min-width: 110px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border: 1px solid #D91B5B;
+    border-radius: 2000px;
+    background-color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #D91B5B;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.outline-button:hover {
+    background-color: #D91B5B;
+    color: #FFFFFF;
+}
+
+.primary-button {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 2000px;
+    background-color: #D91B5B;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: #B8134C;
+}
+
+.primary-button:active {
+    background-color: #9A0F40;
+}
+
+.icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: #5F5780;
+    cursor: pointer;
+}
+
+.icon-button .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.icon-button:hover {
+    color: #D91B5B;
+}
+
+.outline-button:focus-visible,
+.primary-button:focus-visible,
+.icon-button:focus-visible,
+.delete-item:focus-visible,
+.quantity-button:focus-visible,
+.text-input:focus-visible,
+.same-card-checkbox:focus-visible {
+    outline: 2px solid #3C5BDA;
+    outline-offset: 2px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.optional-label {
+    color: #5F5780;
+}
+
+.text-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #5F5780;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #1E1436;
+}
+
+.text-input::placeholder {
+    color: #5F5780;
+    opacity: 1;
+}
+
+/* Isian yang sudah terisi otomatis (nama dan no. HP) */
+.text-input.prefilled {
+    border-color: #FBD9E7;
+    background-color: #F5EDF1;
+    color: #5F5780;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-icon-left,
+.input-icon-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: #1E1436;
+    pointer-events: none;
+}
+
+.input-icon-left {
+    left: 20px;
+}
+
+.input-icon-right {
+    right: 20px;
+}
+
+.date-input {
+    padding-left: 50px;
+}
+
+/* Seluruh kolom tanggal bisa diklik untuk membuka kalender (Chrome/Edge) */
+.date-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.select-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 50px;
+}
+
+.is-hidden {
+    display: none;
+}
+
+/* ---------- Pilihan delivery / pickup ---------- */
+.delivery-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 20px;
+    border: 1px solid #E4D9F7;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+}
+
+.delivery-option.selected {
+    border-color: #D91B5B;
+}
+
+.delivery-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.delivery-option:focus-within {
+    outline: 2px solid #3C5BDA;
+    outline-offset: 2px;
+}
+
+.option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.option-icon {
+    font-size: 34px;
+    color: #1E1436;
+}
+
+.option-checked {
+    display: none;
+    font-size: 28px;
+    color: #D91B5B;
+}
+
+.option-unchecked {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 100px;
+    background-color: #D9D9D9;
+}
+
+.delivery-option.selected .option-checked {
+    display: block;
+}
+
+.delivery-option.selected .option-unchecked {
+    display: none;
+}
+
+.option-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* ---------- Ringkasan pesanan ---------- */
+.order-summary {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 25px;
+    border: 1px solid #FBD9E7;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+}
+
+.summary-title {
+    align-self: stretch;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #D91B5B;
+}
+
+.summary-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #E4D9F7;
+}
+
+.summary-list {
+    width: 100%;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.summary-label {
+    color: #5F5780;
+}
+
+.summary-value {
+    font-weight: 700;
+    color: #1E1436;
+}
+
+.summary-total-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    font-weight: 700;
+}
+
+.summary-total {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #D91B5B;
+}
+
+.summary-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #5F5780;
+}
+
+.summary-note .material-symbols-outlined {
+    font-size: 18px;
+}
