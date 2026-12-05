@@ -866,3 +866,265 @@ main {
 .is-hidden {
     display: none;
 }
+
+/* ================= RESPONSIVE KERANJANG ================= */
+
+/* Sembunyikan di Desktop */
+.mobile-checkout-bar {
+    display: none;
+}
+
+/* Di dalam @media (max-width: 1024px) */
+@media (max-width: 1024px) {
+    main {
+        padding: 48px 40px 110px;
+        gap: 40px;
+    }
+
+    .mobile-checkout-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 950;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px;
+        background-color: #FFFFFF;
+        border-top: 1px solid #FBD9E7;
+        box-shadow: 0 -6px 20px rgba(30, 21, 54, 0.08);
+    }
+
+    .mobile-checkout-bar.is-hidden {
+        display: none;
+    }
+
+    .mobile-total-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .mobile-total-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        color: #5F5780;
+    }
+
+    .mobile-summary-total {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: #D91B5B;
+    }
+
+    .mobile-pay-button {
+        width: auto;
+        min-width: 190px;
+        height: 46px;
+        padding: 0 22px;
+        font-size: 14.5px;
+    }
+}
+
+/* Laptop Kecil & Tablet (<= 1024px): Ringkasan Pesanan turun ke bawah */
+@media (max-width: 1024px) {
+    main {
+        padding: 48px 40px 64px;
+        gap: 40px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .order-summary {
+        position: static;
+    }
+}
+
+/* Tablet Kecil (<= 768px): Form 1 kolom */
+@media (max-width: 768px) {
+    main {
+        padding: 36px 24px 56px;
+        gap: 32px;
+    }
+
+    .page-title {
+        font-size: 34px;
+    }
+
+    .checkout-steps {
+        gap: 28px;
+    }
+
+    .step-card {
+        padding: 20px;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .gift-card-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .gift-card-box:not(.is-compact) .gift-card-note {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+/* Mobile (<= 540px): Kartu item & summary lebih ringkas */
+@media (max-width: 540px) {
+    main {
+        padding: 24px 16px 48px;
+        gap: 24px;
+    }
+
+    .page-title {
+        font-size: 26px;
+        line-height: 1.25;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+    }
+
+    .step-card {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .step-title {
+        font-size: 16px;
+    }
+
+    /* Baris Produk */
+    .item-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .item-info {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .item-photo-box {
+        width: 88px;
+        height: 88px;
+    }
+
+    .item-detail {
+        flex: 1;
+        gap: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+    }
+
+    .quantity-picker {
+        width: 96px;
+        height: 40px;
+        padding: 6px;
+    }
+
+    .item-side {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px dashed #E4D9F7;
+    }
+
+    .item-total {
+        font-size: 16px;
+    }
+
+    /* Kartu Ucapan */
+    .gift-card-box.is-compact .gift-card-header {
+        padding: 4px 4px 4px 10px;
+    }
+
+    .gift-card-note {
+        font-size: 12.5px;
+    }
+
+    .gift-card-row {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .gift-card-thumbnail {
+        width: 52px;
+        height: 34px;
+    }
+
+    .same-card-label {
+        font-size: 14px;
+        align-items: flex-start;
+    }
+
+    /* Pilihan Delivery / Pickup */
+    .delivery-option {
+        padding: 14px 16px;
+    }
+
+    .option-icon {
+        font-size: 28px;
+    }
+
+    .option-name {
+        font-size: 20px;
+    }
+
+    .option-description {
+        font-size: 13.5px;
+    }
+
+    /* Ringkasan Pesanan */
+    .order-summary {
+        padding: 20px 16px;
+        gap: 18px;
+    }
+
+    .summary-row {
+        font-size: 14px;
+    }
+
+    .summary-total {
+        font-size: 20px;
+    }
+
+    /* Empty State Keranjang Kosong */
+    .empty-cart-title {
+        font-size: 24px;
+    }
+
+    .empty-cart-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-empty-primary,
+    .btn-empty-secondary {
+        width: 100%;
+    }
+}

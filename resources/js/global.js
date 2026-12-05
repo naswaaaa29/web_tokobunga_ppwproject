@@ -67,6 +67,7 @@ function syncNavByScroll() {
 window.addEventListener('scroll', syncNavByScroll, { passive: true });
 window.addEventListener('DOMContentLoaded', syncNavByScroll);
 window.addEventListener('hashchange', syncNavByScroll);
+window.addEventListener('hashchange', syncNavByScroll);
 
 // ===== FLOREA GLOBAL TOAST SYSTEM =====
 document.addEventListener('DOMContentLoaded', () => {
@@ -290,6 +291,48 @@ document.addEventListener('click', (e) => {
             } else {
                 window.location.href = '/beranda';
             }
+        }
+    });
+});
+
+// ===== MOBILE NAVBAR HAMBURGER TOGGLE =====
+document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navDrawer = document.getElementById('navDrawer');
+
+    if (!mobileMenuBtn || !navDrawer) return;
+
+    const btnIcon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+
+    function closeMobileMenu() {
+        navDrawer.classList.remove('open');
+        if (btnIcon) btnIcon.textContent = 'menu';
+    }
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navDrawer.classList.toggle('open');
+        if (btnIcon) {
+            btnIcon.textContent = isOpen ? 'close' : 'menu';
+        }
+    });
+
+    // Tutup drawer saat klik link navigasi di dalam menu mobile
+    navDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Tutup drawer saat klik di luar navbar
+    document.addEventListener('click', (e) => {
+        if (navDrawer.classList.contains('open') && !e.target.closest('.navbar')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Pastikan drawer tertutup kembali jika layar diperbesar ke desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+            closeMobileMenu();
         }
     });
 });

@@ -467,9 +467,78 @@
     background-color: #B8134C;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE ADMIN ORDERS ================= */
+.orders-panel,
+.order-detail-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.orders-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 1024px) {
     .orders-layout {
         grid-template-columns: 1fr;
+    }
+
+    /* Panel detail pesanan pindah ke atas tabel saat di tablet/HP agar langsung terlihat saat baris diklik */
+    .order-detail-card {
+        order: -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-main .user-dropdown {
+        display: inline-block;
+    }
+
+    .admin-main .dropdown-menu {
+        width: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-body {
+        overflow-x: hidden;
+    }
+
+    .admin-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .greeting-box h1 {
+        font-size: 22px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .filter-pills {
+        width: 100%;
+        flex-wrap: wrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+
+    .filter-pill {
+        flex-shrink: 0;
+    }
+
+    .orders-panel,
+    .order-detail-card {
+        padding: 16px;
+        border-radius: 14px;
     }
 }

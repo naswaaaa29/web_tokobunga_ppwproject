@@ -116,7 +116,6 @@
                 {{-- Alamat Batal sekaligus dipakai sebagai tujuan setelah simpan, sesuaikan dengan route keranjang --}}
                 <a href="/keranjang" class="ghost-button cancel-card-link">Batal</a>
             </div>
-
         </div>
     </main>
 

@@ -167,7 +167,7 @@
 
                     <div class="sales-chart-wrapper">
                         <div class="sales-svg-container">
-                            <svg viewBox="0 0 600 140" class="sales-svg" id="salesSvg" preserveAspectRatio="none">
+                            <svg viewBox="0 0 600 140" class="sales-svg" id="salesSvg">
                                 <polyline
                                     id="salesLine"
                                     fill="none"
