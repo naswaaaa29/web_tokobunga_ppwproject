@@ -9,9 +9,9 @@ class OrdersSeeder extends Seeder
 {
     public function run(): void
     {
-        Order::create([
+        Orders::create([
             'id_order'           => 'ORD001',
-            'id_user'            => 'USR003',
+            'id_user'            => 'USR002',
             'order_type'         => 'catalog',
             'fulfillment_method' => 'delivery',
             'delivery_address'   => 'Jl. Melati No. 12, Jakarta',
@@ -21,9 +21,9 @@ class OrdersSeeder extends Seeder
             'order_date'         => '2026-11-29 08:30:00',
         ]);
 
-        Order::create([
+        Orders::create([
             'id_order'           => 'ORD002',
-            'id_user'            => 'USR003',
+            'id_user'            => 'USR002',
             'order_type'         => 'custom',
             'fulfillment_method' => 'pickup',
             'delivery_address'   => null,

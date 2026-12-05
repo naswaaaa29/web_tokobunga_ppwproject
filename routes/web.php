@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,13 +11,14 @@ Route::get('/beranda', function () {
     return view('beranda');
 });
 
-Route::get('/login', function () {
-    return view('login');
-});
+Route::get('/signup', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/signup', [AuthController::class, 'register']);
 
-Route::get('/signup', function () {
-    return view('daftar');
-});
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 Route::get('/profile', function () {
     return view('profile');
 })->name('profile');

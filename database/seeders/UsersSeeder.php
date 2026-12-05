@@ -22,22 +22,12 @@ class UsersSeeder extends Seeder
 
         Users::create([
             'id_user'   => 'USR002',
-            'name'      => 'Rani Putri',
-            'email'     => 'rani@gmail.com',
-            'password'  => Hash::make('rani123'),
+            'name'      => 'Zhafirah Naswa',
+            'email'     => 'zhafirah@gmail.com',
+            'password'  => Hash::make('zhafirah123'),
             'role'      => 'customer',
             'no_phone'  => '081200000002',
             'address'   => 'Jl. Anggrek No. 5, Depok',
-        ]);
-
-        Users::create([
-            'id_user'   => 'USR003',
-            'name'      => 'Budi Santoso',
-            'email'     => 'budi@gmail.com',
-            'password'  => Hash::make('budi123'),
-            'role'      => 'customer',
-            'no_phone'  => '081200000003',
-            'address'   => null,
         ]);
     }
 }

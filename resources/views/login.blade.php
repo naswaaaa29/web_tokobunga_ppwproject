@@ -47,8 +47,18 @@
 
                 <hr>
 
-                <form action="{{ url('/login') }}" method="POST" class="auth-form">
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
+                <form action="{{ url('/login') }}" method="POST" class="auth-form">
+                    @csrf
                     <div class="form-group">
                         <label for="email" class="form-label">EMAIL</label>
                         <input

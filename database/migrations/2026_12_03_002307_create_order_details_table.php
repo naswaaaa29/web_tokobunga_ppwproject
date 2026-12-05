@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('custom_notes')->nullable();
             $table->string('greeting_template', 100)->nullable();
             $table->text('greeting_message')->nullable();
+            $table->timestamps();
 
             $table->foreign('id_order')
                   ->references('id_order')

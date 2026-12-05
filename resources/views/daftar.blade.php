@@ -32,32 +32,43 @@
 
     <main>
         <div class="auth-container">
-            <!-- Sisi Kiri: Buket Mawar Merah -->
             <div class="auth-visual">
                 <img src="{{ asset('images/scarlet romance.png') }}" alt="Buket Mawar Merah Florea">
             </div>
 
-            <!-- Sisi Kanan: Form Masuk -->
             <div class="auth-card">
                 <div class="auth-card-header">
                     <h1 class="auth-heading">DAFTAR</h1>
-                    <p class="auth-deskripsi">Sudah memiliki akun? <a href="{{ url('/login') }}" class="auth-link">Masuk</a>
+                    <p class="auth-deskripsi">Sudah memiliki akun?
+                        <a href="{{ url('/login') }}" class="auth-link">Masuk</a>
                     </p>
                 </div>
 
                 <hr>
 
-                <form action="{{ url('/login') }}" method="POST" class="auth-form">
+                {{-- Tampilkan error validasi --}}
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ url('/signup') }}" method="POST" class="auth-form">
+                    @csrf
 
                     <div class="form-group">
                         <label for="name" class="form-label">NAMA</label>
                         <input
-                            type="tex"
+                            type="text"
                             id="name"
                             name="name"
                             class="form-input"
                             placeholder="Masukkan namamu disini"
-                            value="{{ old('nama') }}"
+                            value="{{ old('name') }}"
                             required
                         >
                     </div>
@@ -99,12 +110,12 @@
                         </span>
                     </label>
 
-                    <button type="submit" class="btn-submit">Masuk</button>
+                    <button type="submit" class="btn-submit">Daftar</button>
                 </form>
             </div>
         </div>
     </main>
-
+    
     @include('footer')
 </body>
 </html>

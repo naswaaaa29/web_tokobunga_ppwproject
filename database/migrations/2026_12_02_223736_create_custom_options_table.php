@@ -15,6 +15,7 @@ return new class extends Migration
             $table->integer('custom_price');
             $table->string('img_option', 255)->nullable();
             $table->boolean('is_available')->default(true);
+            $table->timestamps();
         });
     }
 
