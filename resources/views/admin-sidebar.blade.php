@@ -1,16 +1,12 @@
 <aside class="florist-sidebar">
-    {{-- Header Profil Toko --}}
     <div class="sidebar-store-header">
-        <div class="store-avatar">
-            {{-- Ganti dengan <img src="{{ asset('images/Florea-logo.png') }}" alt="Florea"> jika ingin pakai logo --}}
-        </div>
+        <div class="store-avatar"></div>
         <div class="store-info">
             <h2 class="store-name">Nama Toko</h2>
             <p class="store-perf">Performa: <strong>100/100</strong></p>
         </div>
     </div>
 
-    {{-- Navigasi Menu Utama --}}
     <nav class="sidebar-nav">
         <a href="{{ route('admin-dashboard') }}" class="sidebar-link {{ request()->routeIs('admin-dashboard') ? 'active' : '' }}">
             <span class="material-symbols-outlined sidebar-icon">home</span>
@@ -43,3 +39,7 @@
         </a>
     </nav>
 </aside>
+
+<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+    @csrf
+</form>

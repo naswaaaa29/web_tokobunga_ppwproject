@@ -49,14 +49,18 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect('/beranda')->with('success', 'Selamat datang kembali!');
+
+            if (Auth::user()->role === 'florist') {
+                return redirect('/admin-dashboard');
+            }
+            return redirect('/beranda');
         }
 
         return back()->withErrors([
             'email' => 'Email atau kata sandi salah.',
         ])->onlyInput('email');
     }
-
+    
     public function logout(Request $request)
     {
         Auth::logout();

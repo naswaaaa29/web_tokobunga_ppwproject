@@ -3,15 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Products extends Model
 {
     protected $table = 'products';
-
     protected $primaryKey = 'id_product';
-
     public $incrementing = false;
-    
     protected $keyType = 'string';
 
     protected $fillable = [
@@ -20,6 +18,8 @@ class Products extends Model
         'description',
         'product_price',
         'img_product',
+        'category',
+        'status',
         'is_available',
     ];
 

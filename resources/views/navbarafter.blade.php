@@ -5,7 +5,6 @@
             <span>Florea</span>
         </a>
 
-        <!--Menu Navigasi-->
         <ul class='menu-navbar'>
             <li><a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a></li>
             <li><a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a></li>
@@ -33,8 +32,7 @@
                         <span>Profil</span>
                     </a>
 
-                    <a href="{{ route('logout') }}" class="dropdown-item logout"
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    <a href="{{ route('logout') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Logout</span>
                     </a>
