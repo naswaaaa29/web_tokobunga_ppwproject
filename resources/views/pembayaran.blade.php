@@ -231,6 +231,14 @@
                         <button type="submit" class="btn-bayar">Bayar</button>
                     </div>
                 </div>
+
+                <div class="mobile-sticky-pay">
+                    <div class="sticky-pay-info">
+                        <span>Total Pembayaran</span>
+                        <strong class="sticky-pay-amount">RP. 590.000</strong>
+                    </div>
+                    <button type="submit" class="btn-bayar-sticky">Bayar</button>
+                </div>
             </form>
         </div>
     </main>

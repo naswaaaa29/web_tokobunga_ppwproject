@@ -286,10 +286,21 @@
     color: #1E1536;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE ADMIN STATISTICS ================= */
+.stats-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.stats-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 1024px) {
     .stats-summary-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 
     .stats-charts-grid {
@@ -297,8 +308,56 @@
     }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 900px) {
+    .admin-main .user-dropdown {
+        display: inline-block;
+    }
+
+    .admin-main .dropdown-menu {
+        width: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-body {
+        overflow-x: hidden;
+    }
+
+    .admin-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .greeting-box h1 {
+        font-size: 22px;
+    }
+
     .stats-summary-grid {
-        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stats-summary-card {
+        padding: 14px 16px;
+    }
+
+    .stats-card-value {
+        font-size: 19px;
+    }
+
+    .stats-panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .stats-table thead th,
+    .stats-table tbody td {
+        padding: 10px 12px;
+        white-space: nowrap;
     }
 }

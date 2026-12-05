@@ -231,6 +231,15 @@
             </div>
 
         </div>
+
+        <!-- Sticky Bottom Bar Khusus Tablet & Mobile -->
+        <div class="mobile-checkout-bar" id="mobile-checkout-bar">
+            <div class="mobile-total-info">
+                <span class="mobile-total-label">TOTAL PEMBAYARAN</span>
+                <strong class="mobile-summary-total">RP. 0</strong>
+            </div>
+            <a href="{{ url('/pembayaran') }}" class="primary-button mobile-pay-button">Lanjut ke Pembayaran</a>
+        </div>
     </main>
 
     <template id="gift-card-row-template">

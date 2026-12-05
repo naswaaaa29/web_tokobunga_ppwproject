@@ -319,3 +319,115 @@
 .is-hidden {
     display: none;
 }
+
+.mobile-card-bar {
+    display: none;
+}
+
+/* ================= RESPONSIVE KARTU UCAPAN ================= */
+
+/* Laptop Kecil & Tablet (<= 1024px): Kotak Pratinjau pindah ke atas form */
+@media (max-width: 1024px) {
+    .card-page {
+        padding: 48px 40px 64px;
+        gap: 40px;
+    }
+
+    .card-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .preview-card {
+        position: static;
+        order: -1;
+    }
+}
+
+/* Tablet Kecil (<= 700px): Template 2x2 */
+@media (max-width: 700px) {
+    .card-page {
+        padding: 36px 24px 56px;
+        gap: 32px;
+    }
+
+    .card-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 32px;
+    }
+    
+    .card-steps,
+    .step-card,
+    .preview-card {
+        width: 100%;
+    }
+    
+    .page-title {
+        font-size: 34px;
+    }
+
+    .card-steps {
+        gap: 28px;
+    }
+
+    .template-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* Mobile (<= 540px) */
+@media (max-width: 540px) {
+    .card-page {
+        padding: 24px 16px 48px;
+        gap: 24px;
+    }
+
+    .page-title {
+        font-size: 26px;
+        line-height: 1.25;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+    }
+
+    .step-card {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .step-title {
+        font-size: 16px;
+    }
+
+    .template-option {
+        font-size: 14px;
+    }
+
+    .message-meta {
+        font-size: 12.5px;
+        gap: 8px;
+    }
+
+    .preview-card {
+        padding: 20px 16px;
+        gap: 18px;
+    }
+
+    .card-preview {
+        height: 210px;
+        padding: 18px;
+        font-size: 14px;
+    }
+}

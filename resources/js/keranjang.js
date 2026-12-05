@@ -34,6 +34,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryGiftTotal = document.querySelector('.summary-gift-total');
     const summaryShipping = document.querySelector('.summary-shipping');
     const summaryTotal = document.querySelector('.summary-total');
+    const payButton = document.querySelector('.order-summary .primary-button');
+
+    // Elemen Sticky Bar Khusus Tablet & Mobile
+    const mobileCheckoutBar = document.getElementById('mobile-checkout-bar');
+    const mobileSummaryTotal = document.querySelector('.mobile-summary-total');
+    const mobilePayButton = document.querySelector('.mobile-pay-button');
+
+    const pageHeading = document.querySelector('.page-heading');
+    const checkoutLayout = document.querySelector('.checkout-layout');
+    const emptyCartState = document.getElementById('empty-cart-state');
+
+    function toggleEmptyCartState() {
+        const isEmpty = cartItems.querySelectorAll('.cart-item').length === 0;
+        if (pageHeading) pageHeading.classList.toggle('is-hidden', isEmpty);
+        if (checkoutLayout) checkoutLayout.classList.toggle('is-hidden', isEmpty);
+        if (emptyCartState) emptyCartState.classList.toggle('is-hidden', !isEmpty);
+        if (mobileCheckoutBar) mobileCheckoutBar.classList.toggle('is-hidden', isEmpty);
+    }
 
     const state = loadState();
 
@@ -122,11 +140,20 @@ document.addEventListener('DOMContentLoaded', () => {
             giftCardCount += writtenCards.length;
         });
         const giftCardTotal = giftCardCount * GIFT_CARD_PRICE;
+        const formattedGrandTotal = formatRupiah(subtotal + giftCardTotal).toUpperCase();
 
         summarySubtotal.textContent = formatRupiah(subtotal);
         summaryGiftLabel.textContent = 'Kartu Ucapan × ' + giftCardCount;
         summaryGiftTotal.textContent = formatRupiah(giftCardTotal);
-        summaryTotal.textContent = formatRupiah(subtotal + giftCardTotal).toUpperCase();
+        summaryTotal.textContent = formattedGrandTotal;
+
+        if (mobileSummaryTotal) {
+            mobileSummaryTotal.textContent = formattedGrandTotal;
+        }
+
+        const isButtonDisabled = hasStockIssue || subtotal === 0;
+        if (payButton) payButton.classList.toggle('is-disabled', isButtonDisabled);
+        if (mobilePayButton) mobilePayButton.classList.toggle('is-disabled', isButtonDisabled);
     }
 
     function renderAll() {

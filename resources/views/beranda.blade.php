@@ -19,7 +19,7 @@
     ])
 </head>
 
-<body>
+<body data-logged-in="{{ auth()->check() ? 'true' : 'false' }}">
     @auth 
         @include('navbarafter')
     @else

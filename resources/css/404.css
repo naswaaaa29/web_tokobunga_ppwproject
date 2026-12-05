@@ -111,3 +111,75 @@ main {
     border: 1px solid #E4D9F7;
     outline: 2px solid #3C5BDA;
 }
+
+/* ================= RESPONSIVE 404 ================= */
+@media (max-width: 768px) {
+    main {
+        padding: 96px 24px 64px;
+    }
+
+    .error404-visual {
+        gap: 12px;
+    }
+
+    .error404-digit {
+        font-size: 130px;
+    }
+
+    .error404-flower {
+        width: 130px;
+        height: 130px;
+    }
+
+    .error404-title {
+        font-size: 26px;
+    }
+
+    .error404-desc {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 84px 16px 48px;
+    }
+
+    .error404-visual {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .error404-digit {
+        font-size: 92px;
+    }
+
+    .error404-flower {
+        width: 92px;
+        height: 92px;
+    }
+
+    .error404-title {
+        font-size: 22px;
+    }
+
+    .error404-desc {
+        font-size: 14.5px;
+        margin-bottom: 24px;
+    }
+
+    .error404-desc br {
+        display: none;
+    }
+
+    .error404-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .btn-404-primary,
+    .btn-404-secondary {
+        width: 100%;
+    }
+}
