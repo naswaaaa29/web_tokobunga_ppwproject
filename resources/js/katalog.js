@@ -209,3 +209,38 @@ document.addEventListener('click', (e) => {
 });
 
 renderKatalog();
+
+// Munculkan toast saat tombol tambah ke keranjang di kartu buket diklik
+document.addEventListener('click', (e) => {
+    const card = e.target.closest('.bouquet-card, .produk-card');
+    if (!card) return;
+
+    // Abaikan jika yang diklik adalah tombol + atau -
+    if (e.target.closest('.plus, .minus')) return;
+
+    // Deteksi tombol keranjang di dalam kartu (sesuaikan class-nya jika berbeda)
+    const addBtn = e.target.closest('.btn-keranjang, .add-to-cart, .btn-cart, button');
+    if (!addBtn || addBtn.disabled) return;
+
+    // Ambil nama buket dari elemen judul di kartu
+    const titleEl = card.querySelector('h3, h4, .bouquet-name, .produk-nama');
+    const namaBuket = titleEl ? titleEl.textContent.trim() : 'Buket';
+
+    // Ambil jumlah yang dipilih & tambah angka badge keranjang di navbar
+    const qtyEl = card.querySelector('.qty-nilai');
+    const qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
+    const cartBadge = document.querySelector('.cart-badge');
+    if (cartBadge) {
+        cartBadge.textContent = (parseInt(cartBadge.textContent, 10) || 0) + qty;
+    }
+
+    if (typeof window.showToast === 'function') {
+        window.showToast({
+            type: 'success',
+            title: 'Masuk ke Keranjang',
+            message: `${namaBuket} berhasil ditambahkan.`,
+            actionText: 'Lihat keranjang',
+            actionHref: '/keranjang'
+        });
+    }
+});

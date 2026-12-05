@@ -67,3 +67,85 @@ function syncNavByScroll() {
 window.addEventListener('scroll', syncNavByScroll, { passive: true });
 window.addEventListener('DOMContentLoaded', syncNavByScroll);
 window.addEventListener('hashchange', syncNavByScroll);
+
+// ===== FLOREA GLOBAL TOAST SYSTEM =====
+document.addEventListener('DOMContentLoaded', () => {
+    let container = document.querySelector('.florea-toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'florea-toast-container';
+        document.body.appendChild(container);
+    }
+
+    window.showToast = function ({
+        type = 'success',      // 'success' atau 'error'
+        title = '',
+        message = '',
+        actionText = '',       // contoh: 'Lihat keranjang' atau 'Coba lagi'
+        actionHref = '',       // isi URL jika berupa link (misal '/keranjang')
+        onAction = null,       // isi fungsi jika berupa tombol aksi (misal coba lagi)
+        duration = 4500        // otomatis hilang dalam 4.5 detik (0 = tidak hilang otomatis)
+    }) {
+        const toast = document.createElement('div');
+        toast.className = 'florea-toast';
+
+        const iconSvg = type === 'success'
+            ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+            : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="17" r="1" fill="#FFFFFF"></circle></svg>`;
+
+        let actionHtml = '';
+        if (actionText) {
+            if (actionHref) {
+                actionHtml = `<a href="${actionHref}" class="toast-action">${actionText}</a>`;
+            } else {
+                actionHtml = `<button type="button" class="toast-action">${actionText}</button>`;
+            }
+        }
+
+        toast.innerHTML = `
+            <div class="toast-icon ${type}">${iconSvg}</div>
+            <div class="toast-body">
+                <h4 class="toast-title">${title}</h4>
+                <p class="toast-message">${message}</p>
+                ${actionHtml}
+            </div>
+            <button type="button" class="toast-close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        `;
+
+        const closeToast = () => {
+            if (toast.classList.contains('hiding')) return;
+            toast.classList.add('hiding');
+            setTimeout(() => toast.remove(), 250);
+        };
+
+        toast.querySelector('.toast-close').addEventListener('click', closeToast);
+
+        if (actionText && !actionHref && typeof onAction === 'function') {
+            toast.querySelector('.toast-action').addEventListener('click', () => {
+                closeToast();
+                onAction();
+            });
+        }
+
+        container.appendChild(toast);
+
+        if (duration > 0) {
+            setTimeout(closeToast, duration);
+        }
+    };
+
+    // Otomatis muncul saat koneksi internet terputus
+    window.addEventListener('offline', () => {
+        showToast({
+            type: 'error',
+            title: 'Tidak ada koneksi',
+            message: 'Periksa internetmu lalu coba lagi.',
+            duration: 0
+        });
+    });
+});
