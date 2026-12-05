@@ -170,72 +170,36 @@
                 <div class="tab-panel" id="tab-alamat">
                     <div class="address-toolbar">
                         <input type="text" id="addressSearchInput" class="address-search" placeholder="Tulis nama alamat / kota / tujuan pengiriman">
-                        <button type="button" class="btn-solid-pink">+ Tambah alamat baru</button>
+                        <button type="button" class="btn-solid-pink" id="btnAddAddress">+ Tambah alamat baru</button>
                     </div>
 
                     <div class="address-list" id="addressList">
-                        <div class="address-card">
+                        <div class="address-card" data-id="1" data-utama="true">
                             <span class="status-badge badge-success">Utama</span>
                             <h4 class="address-title">Michelle Rumah</h4>
                             <p class="address-phone">6283146998877</p>
                             <div class="address-bottom-row">
                                 <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <a href="#" class="link-pink">Ubah alamat</a>
+                                <div class="address-actions">
+                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                    <span class="action-sep">|</span>
+                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="address-card">
-                            <span class="status-badge badge-success">Utama</span>
-                            <h4 class="address-title">Michelle Rumah</h4>
+                        <div class="address-card" data-id="2" data-utama="false">
+                            <h4 class="address-title">Kampus UNJ</h4>
                             <p class="address-phone">6283146998877</p>
                             <div class="address-bottom-row">
-                                <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <a href="#" class="link-pink">Ubah alamat</a>
+                                <p class="address-detail">Jl. Rawamangun Muka Raya No.11, RT.11/RW.14, Rawamangun, Kec. Pulo Gadung, Kota Jakarta Timur</p>
+                                <div class="address-actions">
+                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                    <span class="action-sep">|</span>
+                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- ================= TAB 4: KEAMANAN ================= -->
-                <div class="tab-panel" id="tab-keamanan">
-                    <h3 class="section-subtitle">Aktivitas Login</h3>
-                    <div class="security-notice">
-                        <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                            <path d="M9 18h6"></path>
-                            <path d="M10 22h4"></path>
-                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-                        </svg>
-                        <p>Bila terdapat aktivitas tidak dikenal, segera klik "Keluar" dan ubah kata sandi.</p>
-                    </div>
-
-                    <div class="device-list">
-                        <div class="device-row">
-                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                            </svg>
-                            <div class="device-info">
-                                <h4>Redmi 9 di Chrome</h4>
-                                <p class="device-ip">111.95.80.100</p>
-                                <span class="status-badge badge-muted">Sesi berakhir</span>
-                            </div>
-                        </div>
-
-                        <div class="device-row">
-                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="2" y1="20" x2="22" y2="20"></line>
-                            </svg>
-                            <div class="device-info">
-                                <h4>Chrome di Windows 10</h4>
-                                <p class="device-ip">111.95.80.100</p>
-                                <span class="status-badge badge-success">Sedang aktif</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="security-footer">
-                        <a href="#" class="link-pink">Keluar dari semua perangkat</a>
                     </div>
                 </div>
             </section>
@@ -469,6 +433,47 @@
                         <strong>Rp. 65.000</strong>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: TAMBAH / UBAH ALAMAT ================= -->
+    <div class="modal-overlay" id="modalAlamat">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalAlamatTitle">Tambah Alamat Baru</h3>
+                <button type="button" class="modal-close" data-close-modal>&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formAlamat" class="address-form">
+                    <input type="hidden" id="alamatId">
+
+                    <div class="form-group">
+                        <label for="alamatLabel">Label Alamat & Nama Penerima</label>
+                        <input type="text" id="alamatLabel" class="form-control" placeholder="Contoh: Michelle Rumah / Kantor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamatPhone">Nomor HP</label>
+                        <input type="tel" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamatDetail">Alamat Lengkap</label>
+                        <textarea id="alamatDetail" class="form-control" rows="3" placeholder="Nama jalan, blok, nomor rumah, kecamatan, kota, kode pos" required></textarea>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="alamatUtama">
+                        <label for="alamatUtama">Jadikan sebagai alamat utama</label>
+                    </div>
+
+                    <div class="modal-footer-actions">
+                        <button type="button" class="btn-outline-pink" data-close-modal>Batal</button>
+                        <button type="submit" class="btn-solid-pink">Simpan Alamat</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

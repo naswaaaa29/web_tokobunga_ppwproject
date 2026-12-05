@@ -61,12 +61,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const searchInput = document.getElementById('addressSearchInput');
-    const addressCards = document.querySelectorAll('.address-card');
 
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             const keyword = e.target.value.toLowerCase();
-            addressCards.forEach((card) => {
+            document.querySelectorAll('#addressList .address-card').forEach((card) => {
                 const text = card.textContent.toLowerCase();
                 card.style.display = text.includes(keyword) ? 'block' : 'none';
             });
@@ -206,4 +205,135 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+    // ================= CRUD DAFTAR ALAMAT =================
+    const modalAlamat = document.getElementById('modalAlamat');
+    const modalAlamatTitle = document.getElementById('modalAlamatTitle');
+    const formAlamat = document.getElementById('formAlamat');
+    const btnAddAddress = document.getElementById('btnAddAddress');
+    const addressList = document.getElementById('addressList');
+
+    const inputAlamatId = document.getElementById('alamatId');
+    const inputAlamatLabel = document.getElementById('alamatLabel');
+    const inputAlamatPhone = document.getElementById('alamatPhone');
+    const inputAlamatDetail = document.getElementById('alamatDetail');
+    const inputAlamatUtama = document.getElementById('alamatUtama');
+
+    function openAlamatModal(mode, card = null) {
+        formAlamat.reset();
+        if (mode === 'add') {
+            modalAlamatTitle.textContent = 'Tambah Alamat Baru';
+            inputAlamatId.value = '';
+            inputAlamatUtama.checked = addressList.children.length === 0;
+        } else if (mode === 'edit' && card) {
+            modalAlamatTitle.textContent = 'Ubah Alamat';
+            inputAlamatId.value = card.dataset.id;
+            inputAlamatLabel.value = card.querySelector('.address-title').textContent.trim();
+            inputAlamatPhone.value = card.querySelector('.address-phone').textContent.trim();
+            inputAlamatDetail.value = card.querySelector('.address-detail').textContent.trim();
+            inputAlamatUtama.checked = card.dataset.utama === 'true';
+        }
+        modalAlamat.classList.add('show');
+    }
+
+    // Buka modal tambah
+    if (btnAddAddress) {
+        btnAddAddress.addEventListener('click', () => openAlamatModal('add'));
+    }
+
+    // Event delegation untuk Ubah & Hapus pada card alamat
+    if (addressList) {
+        addressList.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.btn-edit-address');
+            const deleteBtn = e.target.closest('.btn-delete-address');
+
+            if (editBtn) {
+                e.preventDefault();
+                const card = editBtn.closest('.address-card');
+                openAlamatModal('edit', card);
+            }
+
+            if (deleteBtn) {
+                e.preventDefault();
+                const card = deleteBtn.closest('.address-card');
+                const title = card.querySelector('.address-title').textContent;
+                if (confirm(`Hapus alamat "${title}"?`)) {
+                    card.remove();
+                }
+            }
+        });
+    }
+
+    // Simpan alamat baru atau hasil edit
+    if (formAlamat) {
+        formAlamat.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const id = inputAlamatId.value;
+            const label = inputAlamatLabel.value.trim();
+            const phone = inputAlamatPhone.value.trim();
+            const detail = inputAlamatDetail.value.trim();
+            const isUtama = inputAlamatUtama.checked;
+
+            // Jika dijadikan utama, hapus badge "Utama" dari card lain
+            if (isUtama) {
+                addressList.querySelectorAll('.address-card').forEach((c) => {
+                    c.dataset.utama = 'false';
+                    const badge = c.querySelector('.badge-success');
+                    if (badge) badge.remove();
+                });
+            }
+
+            const badgeHTML = isUtama ? `<span class="status-badge badge-success">Utama</span>` : '';
+
+            if (id) {
+                // Update card yang sudah ada
+                const existingCard = addressList.querySelector(`.address-card[data-id="${id}"]`);
+                if (existingCard) {
+                    existingCard.dataset.utama = isUtama ? 'true' : 'false';
+                    existingCard.innerHTML = `
+                        ${badgeHTML}
+                        <h4 class="address-title">${label}</h4>
+                        <p class="address-phone">${phone}</p>
+                        <div class="address-bottom-row">
+                            <p class="address-detail">${detail}</p>
+                            <div class="address-actions">
+                                <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                <span class="action-sep">|</span>
+                                <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                            </div>
+                        </div>
+                    `;
+                    if (isUtama) addressList.prepend(existingCard);
+                }
+            } else {
+                // Tambah card baru
+                const newId = Date.now().toString();
+                const newCard = document.createElement('div');
+                newCard.className = 'address-card';
+                newCard.dataset.id = newId;
+                newCard.dataset.utama = isUtama ? 'true' : 'false';
+                newCard.innerHTML = `
+                    ${badgeHTML}
+                    <h4 class="address-title">${label}</h4>
+                    <p class="address-phone">${phone}</p>
+                    <div class="address-bottom-row">
+                        <p class="address-detail">${detail}</p>
+                        <div class="address-actions">
+                            <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                            <span class="action-sep">|</span>
+                            <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                        </div>
+                    </div>
+                `;
+
+                if (isUtama) {
+                    addressList.prepend(newCard);
+                } else {
+                    addressList.appendChild(newCard);
+                }
+            }
+
+            modalAlamat.classList.remove('show');
+        });
+    }
 });

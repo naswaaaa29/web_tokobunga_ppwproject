@@ -401,6 +401,86 @@
     margin: 0;
 }
 
+/* Aksi Ubah & Hapus pada Card Alamat */
+.address-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.action-sep {
+    color: #CBD5E1;
+    font-size: 13px;
+}
+
+.link-danger {
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.link-danger:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* Form Modal Alamat */
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.address-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.address-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.address-form .form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.address-form .form-control:focus {
+    border-color: #D81B60;
+}
+
+.address-form .form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.address-form .form-check input[type="checkbox"] {
+    accent-color: #D81B60;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.address-form .form-check label {
+    font-weight: 500;
+    cursor: pointer;
+}
+
 /* ===== TAB 4: KEAMANAN ===== */
 .security-notice {
     display: flex;
