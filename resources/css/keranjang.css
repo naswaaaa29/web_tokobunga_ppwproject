@@ -104,13 +104,22 @@ main {
     gap: 24px;
 }
 
-.item-photo {
+.item-photo-box {
     flex-shrink: 0;
     width: 120px;
     height: 120px;
     border-radius: 8px;
     background-color: #EFE6FB;
-    object-fit: cover;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-photo {
+    width: 150%;
+    margin-bottom: -50px;
+    object-fit: contain;
 }
 
 .item-detail {
@@ -673,6 +682,185 @@ main {
 
 .summary-note .material-symbols-outlined {
     font-size: 18px;
+}
+
+/* ---------- State Keranjang Kosong ---------- */
+.empty-cart-state {
+    flex: 1;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-cart-circle {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background-color: #EFE6FB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.empty-cart-circle .material-symbols-outlined {
+    font-size: 52px;
+    color: #4B2F8F;
+}
+
+.empty-cart-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #1E1436;
+    margin-bottom: 10px;
+}
+
+.empty-cart-desc {
+    max-width: 380px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #5F5780;
+    margin-bottom: 28px;
+}
+
+.empty-cart-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-empty-primary,
+.btn-empty-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 175px;
+    height: 46px;
+    padding: 0 28px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-empty-primary{
+    color: #FFFFFF;
+    background-color: #D91B5B;
+}
+
+.btn-empty-primary:hover{
+    background-color: #B8134C;
+}
+
+.btn-empty-primary:active{
+    background-color: #9A0F40;
+}
+
+.btn-empty-primary:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+.btn-empty-secondary{
+    color: #1E1436;
+    background-color: #CDB8F5;
+}
+
+.btn-empty-secondary:hover{
+    background-color: #B097E2;
+}
+
+.btn-empty-secondary:active{
+    background-color: #9878D9;
+}
+
+.btn-empty-secondary:focus-visible{
+    outline: 2px solid #3C5BDA;
+}
+
+/* ---------- Error State Stok & Buket Tidak Tersedia ---------- */
+.stock-error-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background-color: #FBD9E7;
+    color: #D92D20;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.stock-error-banner .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #D92D20;
+}
+
+/* Kondisi Buket Tidak Tersedia (Stok 0) */
+.cart-item.is-unavailable {
+    padding: 20px;
+    border-radius: 14px;
+    background-color: #EAE2EC;
+}
+
+.cart-item.is-unavailable + .cart-item {
+    border-top: none;
+    padding-top: 0;
+}
+
+.cart-item.is-unavailable .item-photo,
+.cart-item.is-unavailable .item-photo-box {
+    background-color: #CDBBC5;
+}
+
+.cart-item.is-unavailable .item-photo {
+    filter: grayscale(50%);
+    opacity: 0.5;
+}
+
+.cart-item.is-unavailable .item-name,
+.cart-item.is-unavailable .item-price {
+    color: #6E667A;
+}
+
+.cart-item.is-unavailable .quantity-picker,
+.cart-item.is-unavailable .item-total,
+.cart-item.is-unavailable .gift-card-box {
+    display: none;
+}
+
+.cart-item.is-unavailable .item-side {
+    justify-content: center;
+}
+
+.cart-item.is-unavailable .delete-item {
+    color: #D92D1F;
+    font-weight: 500;
+}
+
+.cart-item.is-unavailable .delete-item:hover {
+    color: #B42318;
+}
+
+.cart-item.is-unavailable .stock-error-banner {
+    background-color: #FCE9E9;
+}
+
+.primary-button.is-disabled {
+    background-color: #EBDDE3;
+    color: #A08C97;
+    pointer-events: none;
+    cursor: default;
 }
 
 .is-hidden {

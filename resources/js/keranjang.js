@@ -34,6 +34,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryGiftTotal = document.querySelector('.summary-gift-total');
     const summaryShipping = document.querySelector('.summary-shipping');
     const summaryTotal = document.querySelector('.summary-total');
+    const payButton = document.querySelector('.order-summary .primary-button');
+
+    const pageHeading = document.querySelector('.page-heading');
+    const checkoutLayout = document.querySelector('.checkout-layout');
+    const emptyCartState = document.getElementById('empty-cart-state');
+
+    function toggleEmptyCartState() {
+        const isEmpty = cartItems.querySelectorAll('.cart-item').length === 0;
+        if (pageHeading) pageHeading.classList.toggle('is-hidden', isEmpty);
+        if (checkoutLayout) checkoutLayout.classList.toggle('is-hidden', isEmpty);
+        if (emptyCartState) emptyCartState.classList.toggle('is-hidden', !isEmpty);
+    }
 
     const state = loadState();
 
@@ -42,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const saved = state[id] || {};
         state[id] = {
             qty: Number(saved.qty) || Number(item.dataset.qty),
+            stock: Number(item.dataset.stock ?? 99),
             sameCard: Boolean(saved.sameCard),
             cards: Array.isArray(saved.cards)
                 ? saved.cards.filter((card) => card.message && card.message.trim() !== '')
@@ -61,6 +74,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = state[item.dataset.id];
         const price = Number(item.dataset.price);
         const cardCount = data.cards.length;
+        const isUnavailable = data.stock <= 0;
+        const isOverStock = !isUnavailable && data.qty > data.stock;
+
+        item.classList.toggle('is-unavailable', isUnavailable);
+
+        const errorBanner = item.querySelector('.stock-error-banner');
+        const errorText = item.querySelector('.stock-error-text');
+
+        if (isUnavailable) {
+            errorBanner.classList.remove('is-hidden');
+            errorText.textContent = 'Buket ini sudah tidak tersedia.';
+            return;
+        }
+
+        if (isOverStock) {
+            errorBanner.classList.remove('is-hidden');
+            errorText.textContent = `Stok buket ini tidak mencukupi, kurangi jumlahnya. Stok tersisa ${data.stock}.`;
+        } else {
+            errorBanner.classList.add('is-hidden');
+            errorText.textContent = '';
+        }
 
         item.querySelector('.quantity-number').textContent = data.qty;
         item.querySelector('.item-total').textContent = formatRupiah(price * data.qty);
@@ -96,10 +130,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateSummary() {
         let subtotal = 0;
+        let giftCardCount = 0;
+        let hasStockIssue = false;
+
         summaryItems.innerHTML = '';
 
         cartItems.querySelectorAll('.cart-item').forEach((item) => {
             const data = state[item.dataset.id];
+
+            if (data.stock <= 0 || data.qty > data.stock) {
+                hasStockIssue = true;
+            }
+
+            // Item yang sudah tidak tersedia tidak dihitung ke total pembayaran
+            if (data.stock <= 0) return;
+
             const itemTotal = Number(item.dataset.price) * data.qty;
             subtotal += itemTotal;
 
@@ -114,25 +159,28 @@ document.addEventListener('DOMContentLoaded', () => {
             value.textContent = formatRupiah(itemTotal);
             row.append(label, value);
             summaryItems.append(row);
-        });
 
-        let giftCardCount = 0;
-        cartItems.querySelectorAll('.cart-item').forEach((item) => {
-            const writtenCards = state[item.dataset.id].cards.filter((card) => card.message.trim() !== '');
+            const writtenCards = data.cards.filter((card) => card.message.trim() !== '');
             giftCardCount += writtenCards.length;
         });
+
         const giftCardTotal = giftCardCount * GIFT_CARD_PRICE;
 
         summarySubtotal.textContent = formatRupiah(subtotal);
         summaryGiftLabel.textContent = 'Kartu Ucapan × ' + giftCardCount;
         summaryGiftTotal.textContent = formatRupiah(giftCardTotal);
         summaryTotal.textContent = formatRupiah(subtotal + giftCardTotal).toUpperCase();
+
+        if (payButton) {
+            payButton.classList.toggle('is-disabled', hasStockIssue || subtotal === 0);
+        }
     }
 
     function renderAll() {
         cartItems.querySelectorAll('.cart-item').forEach(renderItem);
         updateSummary();
         saveState(state);
+        toggleEmptyCartState();
     }
 
     function goToCardPage(productId, cardId) {
@@ -159,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
             delete state[id];
             updateSummary();
             saveState(state);
+            toggleEmptyCartState();
             return;
         } else if (event.target.closest('.add-card-button')) {
             goToCardPage(id);

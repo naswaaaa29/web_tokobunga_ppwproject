@@ -30,6 +30,7 @@
                     'price' => 185000,
                     'img' => 'Meadow Fresh.png',
                     'qty' => 2,
+                    'stock' => 2,
                 ],
                 [
                     'id' => 'golden-sunshine',
@@ -37,6 +38,15 @@
                     'price' => 220000,
                     'img' => 'Golden Sunshine.png',
                     'qty' => 1,
+                    'stock' => 5,
+                ],
+                [
+                    'id' => 'scarlet-romance',
+                    'name' => 'Scarlet Romance Bouquet',
+                    'price' => 220000,
+                    'img' => 'scarlet romance.png',
+                    'qty' => 1,
+                    'stock' => 0,
                 ],
             ];
         @endphp
@@ -56,10 +66,18 @@
 
                     <div class="cart-items">
                         @foreach ($cartItems as $item)
-                            <div class="cart-item" data-id="{{ $item['id'] }}" data-price="{{ $item['price'] }}" data-qty="{{ $item['qty'] }}">
+                            <div
+                                class="cart-item {{ $item['stock'] <= 0 ? 'is-unavailable' : '' }}"
+                                data-id="{{ $item['id'] }}"
+                                data-price="{{ $item['price'] }}"
+                                data-qty="{{ $item['qty'] }}"
+                                data-stock="{{ $item['stock'] }}"
+                            >
                                 <div class="item-row">
                                     <div class="item-info">
-                                        <img class="item-photo" src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
+                                        <div class="item-photo-box">
+                                            <img class="item-photo" src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
+                                        </div>
                                         <div class="item-detail">
                                             <div>
                                                 <h3 class="item-name">{{ $item['name'] }}</h3>
@@ -80,8 +98,14 @@
                                         <p class="item-total">Rp. {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}</p>
                                         <button type="button" class="delete-item">
                                             <span class="material-symbols-outlined">delete</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </div>
+                                </div>
+
+                                <div class="stock-error-banner is-hidden">
+                                    <span class="material-symbols-outlined">error</span>
+                                    <p class="stock-error-text"></p>
                                 </div>
 
                                 <div class="gift-card-box">
@@ -229,7 +253,22 @@
                     Pesanan baru dibuat setelah pembayaran
                 </p>
             </div>
+        </div>
 
+        <div class="empty-cart-state is-hidden" id="empty-cart-state">
+            <div class="empty-cart-circle">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </div>
+
+            <h2 class="empty-cart-title">Keranjangmu masih kosong</h2>
+            <p class="empty-cart-desc">
+                Yuk, pilih buket dari katalog atau rancang sendiri buket impianmu.
+            </p>
+
+            <div class="empty-cart-actions">
+                <a href="{{ url('/catalogue') }}" class="btn-empty-primary">Lihat Katalog</a>
+                <a href="{{ url('/custom-buket') }}" class="btn-empty-secondary">Order Custom</a>
+            </div>
         </div>
     </main>
 
