@@ -57,36 +57,56 @@
                     </div>
                 @endif
 
-                <form action="{{ url('/signup') }}" method="POST" class="auth-form">
+                <form action="{{ url('/signup') }}" method="POST" class="auth-form" id="signupForm" novalidate>
                     @csrf
 
-                    <div class="form-group">
+                    <div class="form-group {{ $errors->has('name') ? 'has-error' : '' }}" id="nameGroup">
                         <label for="name" class="form-label">NAMA</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            class="form-input"
-                            placeholder="Masukkan namamu disini"
-                            value="{{ old('name') }}"
-                            required
-                        >
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-input"
+                                placeholder="Masukkan namamu disini"
+                                value="{{ old('name') }}"
+                                required
+                            >
+                            <span class="material-symbols-outlined input-error-icon">error</span>
+                        </div>
+                        <p class="field-error-msg" id="nameError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">{{ $errors->first('name') }}</span>
+                        </p>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group {{ $errors->has('email') ? 'has-error' : '' }}" id="emailGroup">
                         <label for="email" class="form-label">EMAIL</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            class="form-input"
-                            placeholder="email@email.com"
-                            value="{{ old('email') }}"
-                            required
-                        >
+                        <div class="input-wrapper">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-input"
+                                placeholder="email@email.com"
+                                value="{{ old('email') }}"
+                                required
+                            >
+                            <span class="material-symbols-outlined input-error-icon">error</span>
+                        </div>
+                        <p class="field-error-msg" id="emailError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">
+                                @if ($errors->has('email') && str_contains(strtolower($errors->first('email')), 'terdaftar'))
+                                    Email ini sudah terdaftar, silakan <a href="{{ url('/login') }}" class="error-login-link">login</a>
+                                @else
+                                    {{ $errors->first('email') }}
+                                @endif
+                            </span>
+                        </p>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group {{ $errors->has('password') ? 'has-error' : '' }}" id="passwordGroup">
                         <label for="password" class="form-label">KATA SANDI</label>
                         <div class="password-wrapper">
                             <input
@@ -97,25 +117,36 @@
                                 placeholder="Masukkan kata sandi"
                                 required
                             >
+                            <span class="material-symbols-outlined input-error-icon">error</span>
                             <button type="button" class="toggle-password" data-target="password">
                                 <span class="material-symbols-outlined">visibility_off</span>
                             </button>
                         </div>
+                        <p class="field-error-msg" id="passwordError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">{{ $errors->first('password') }}</span>
+                        </p>
                     </div>
 
-                    <label class="checkbox-group">
-                        <input type="checkbox" name="terms" required>
-                        <span>
-                            Saya setuju dengan <a href="#" class="auth-link">syarat dan ketentuan</a> yang berlaku
-                        </span>
-                    </label>
+                    <div class="form-group {{ $errors->has('terms') ? 'has-error' : '' }}" id="termsGroup">
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <span>
+                                Saya setuju dengan <a href="#" class="auth-link">syarat dan ketentuan</a> yang berlaku
+                            </span>
+                        </label>
+                        <p class="field-error-msg" id="termsError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">{{ $errors->first('terms') }}</span>
+                        </p>
+                    </div>
 
                     <button type="submit" class="btn-submit">Daftar</button>
                 </form>
             </div>
         </div>
     </main>
-    
+
     @include('footer')
 </body>
 </html>

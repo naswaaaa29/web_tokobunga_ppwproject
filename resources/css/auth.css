@@ -1,5 +1,5 @@
 main{
-    padding: 120px 100px 0;
+    padding: 20px 100px;
 }
 
 .auth-header {
@@ -220,4 +220,111 @@ hr{
     flex-shrink: 0;
     accent-color: #D91B5B;
     cursor: pointer;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+/* Banner Alert Merah Muda di Atas Form */
+.auth-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: #FBF0F4;
+    color: #D92D20;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.auth-alert .material-symbols-outlined {
+    font-size: 20px;
+    color: #D92D20;
+    flex-shrink: 0;
+}
+
+/* Wrapper Input & Ikon Error di Dalam Input */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-error-icon {
+    position: absolute;
+    right: 14px;
+    font-size: 20px;
+    color: #D92D20;
+    pointer-events: none;
+    display: none;
+}
+
+/* Geser ikon error ke kiri ikon mata khusus pada kolom password */
+.password-wrapper .input-error-icon {
+    right: 42px;
+}
+
+/* Pesan Error di Bawah Input */
+.field-error-msg {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #D92D20;
+}
+
+.field-error-msg .material-symbols-outlined {
+    font-size: 18px;
+    color: #D92D20;
+    flex-shrink: 0;
+}
+
+/* Kondisi Aktif Saat Form Group Error */
+.form-group.has-error .form-input {
+    border-color: #D92D20;
+    padding-right: 44px;
+}
+
+.form-group.has-error .password-wrapper .form-input {
+    padding-right: 72px;
+}
+
+.form-group.has-error .form-input:focus {
+    border-color: #D92D20;
+    box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.14);
+}
+
+.form-group.has-error .input-error-icon {
+    display: block;
+}
+
+.form-group.has-error .field-error-msg {
+    display: flex;
+}
+
+.error-login-link {
+    color: #D92D20;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.error-login-link:hover {
+    color: #B42318;
+}
+
+.auth-visual {
+    pointer-events: none;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+}
+
+.checkbox-group input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
 }

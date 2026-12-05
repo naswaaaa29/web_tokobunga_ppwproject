@@ -27,8 +27,9 @@
                 </li>
 
                 <!--Tambahan tampilan kalau sudah login-->
+                
                 <li>
-                    <a href="#" class='nav-link'>Pesananku</a>
+                    <a href="{{ url('/profile') }}#tab-riwayat" class="nav-link" id="navPesananku">Pesananku</a>
                 </li>
             </ul>
 

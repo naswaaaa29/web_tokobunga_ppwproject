@@ -19,7 +19,7 @@
     ])
 </head>
 
-<body>
+<body data-logged-in="{{ auth()->check() ? 'true' : 'false' }}">
     @auth
         @include('navbarafter')
     @else
@@ -516,21 +516,7 @@
 
         </div>
     </main>
-    
-    <!-- Toast Notifikasi Masuk ke Keranjang -->
-    <div class="cb-toast" id="cbCartToast" role="status" aria-live="polite">
-        <div class="cb-toast-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24161D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-        </div>
-        <div class="cb-toast-body">
-            <h4 class="cb-toast-title">Masuk ke Keranjang</h4>
-            <p class="cb-toast-desc" id="cbToastMessage">Buket Custom berhasil ditambahkan.</p>
-            <a href="{{ url('/keranjang') }}" class="cb-toast-link">Lihat keranjang</a>
-        </div>
-        <button type="button" class="cb-toast-close" id="cbToastClose" aria-label="Tutup">&times;</button>
-    </div>
+
     @include('footer')
 </body>
 </html>
