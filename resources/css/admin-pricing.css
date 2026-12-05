@@ -563,3 +563,96 @@
 .btn-modal-save:hover {
     background-color: #B8134C;
 }
+
+/* ================= RESPONSIVE ADMIN PRICING ================= */
+.pricing-panel,
+.pricing-side,
+.pricing-side-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.pricing-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+    .pricing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-side {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-main .user-dropdown {
+        display: inline-block;
+    }
+
+    .admin-main .dropdown-menu {
+        width: 220px;
+    }
+}
+
+@media (max-width: 700px) {
+    .pricing-side {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-body {
+        overflow-x: hidden;
+    }
+
+    .admin-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .greeting-box h1 {
+        font-size: 22px;
+    }
+
+    .pricing-panel,
+    .pricing-side-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .btn-apply-bulk {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 440px) {
+    .admin-modal-box {
+        padding: 18px 16px;
+    }
+
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-actions-right {
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+}

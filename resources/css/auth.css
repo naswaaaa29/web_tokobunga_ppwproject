@@ -328,3 +328,87 @@ hr{
     appearance: auto;
     -webkit-appearance: checkbox;
 }
+
+/* ================= RESPONSIVE AUTH (MASUK & DAFTAR) ================= */
+
+/* Laptop Kecil (<= 1150px) */
+@media (max-width: 1150px) {
+    main {
+        padding: 20px 48px;
+    }
+
+    .auth-card {
+        width: 45%;
+        padding: 36px;
+    }
+}
+
+/* Tablet & Mobile (<= 960px): Sembunyikan bunga, tampilkan form di tengah */
+@media (max-width: 960px) {
+    .auth-header {
+        padding: 12px 28px;
+    }
+
+    main {
+        padding: 32px 24px 48px;
+    }
+
+    .auth-container {
+        justify-content: center;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 36px 32px;
+    }
+}
+
+/* Mobile (<= 540px) */
+@media (max-width: 540px) {
+    .auth-header {
+        padding: 10px 16px;
+    }
+
+    .back-link {
+        font-size: 13.5px;
+    }
+
+    main {
+        padding: 24px 16px 40px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .auth-card-header {
+        padding-bottom: 18px;
+    }
+
+    .auth-heading {
+        font-size: 26px;
+    }
+
+    .auth-deskripsi {
+        font-size: 14px;
+    }
+
+    hr {
+        margin-bottom: 20px;
+    }
+
+    .auth-form {
+        gap: 18px;
+    }
+
+    .checkbox-group {
+        gap: 12px;
+        font-size: 14px;
+    }
+}
