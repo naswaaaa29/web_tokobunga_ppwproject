@@ -225,6 +225,16 @@
     min-width: 190px;
 }
 
+.alert-success {
+    background: #e6f7ec; color: #1e7e46; border: 1px solid #b7e3c6;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+}
+.alert-error {
+    background: #fdecef; color: #b01548; border: 1px solid #f5c2cf;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+}
+.alert-error ul { margin: 0; padding-left: 18px; }
+
 /* ===== TAB 2: RIWAYAT PEMESANAN ===== */
 .status-filter-bar {
     display: flex;

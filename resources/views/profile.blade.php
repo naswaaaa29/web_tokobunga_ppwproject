@@ -26,9 +26,7 @@
     <main class="profile-wrapper">
         <div class="profile-container">
 
-            <!-- KONTEN UTAMA -->
             <section class="profile-main-card">
-                <!-- Navigasi Tab Utama -->
                 <nav class="profile-tabs" role="tablist">
                     <button type="button" class="tab-btn active" data-tab="biodata">Biodata Diri</button>
                     <button type="button" class="tab-btn" data-tab="riwayat">Riwayat Pemesanan</button>
@@ -38,51 +36,157 @@
 
                 <!-- ================= TAB 1: BIODATA DIRI ================= -->
                 <div class="tab-panel active" id="tab-biodata">
-                    <div class="biodata-layout">
-                        <!-- Kolom Foto -->
-                        <div class="biodata-photo-box">
-                            <div class="photo-preview" id="photoPreview"></div>
-                            <input type="file" id="photoInput" accept=".jpg,.jpeg,.png" hidden>
-                            <button type="button" class="btn-outline-gray" onclick="document.getElementById('photoInput').click()">
-                                Pilih Foto
-                            </button>
-                            <p class="photo-hint">
-                                Besar file: maksimum 10.000.000 bytes (10 Megabytes). Ekstensi file yang diperbolehkan: .JPG .JPEG .PNG
-                            </p>
-                        </div>
+                    @php $u = Auth::user(); @endphp
 
-                        <!-- Kolom Detail Biodata -->
-                        <div class="biodata-info-box">
-                            <h3 class="section-subtitle">Ubah Biodata Diri</h3>
-                            <div class="info-row" data-type="text" data-raw="Michelle Kezia">
-                                <span class="info-label">Nama</span>
-                                <span class="info-value">Michelle Kezia</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
-                            </div>
-                            <div class="info-row" data-type="date" data-raw="2007-07-21">
-                                <span class="info-label">Tanggal Lahir</span>
-                                <span class="info-value">21 Juli 2007</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah Tanggal Lahir</a>
-                            </div>
-                            <div class="info-row" data-type="select" data-raw="Wanita">
-                                <span class="info-label">Jenis Kelamin</span>
-                                <span class="info-value">Wanita</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                    <form id="biodataForm" action="{{ route('profile.biodata') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
+
+                        <input type="hidden" name="birth_date" id="input_birth_date" value="{{ $u->birth_date }}">
+                        <input type="hidden" name="gender" id="input_gender" value="{{ $u->gender }}">
+                        <input type="hidden" name="no_phone" id="input_no_phone" value="{{ $u->no_phone }}">
+
+                        <div class="biodata-layout">
+                            <div class="biodata-photo-box">
+                                <div class="photo-preview" id="photoPreview"
+                                    @if ($u->photo) style="background-image:url('{{ asset('images/' . $u->photo) }}');" @endif>
+                                </div>
+                                <input type="file" name="photo" id="photoInput" accept=".jpg,.jpeg,.png" hidden>
+                                <button type="button" class="btn-outline-gray" onclick="document.getElementById('photoInput').click()">
+                                    Pilih Foto
+                                </button>
+                                <p class="photo-hint">
+                                    Besar file: maksimum 10.000.000 bytes (10 Megabytes). Ekstensi file yang diperbolehkan: .JPG .JPEG .PNG
+                                </p>
                             </div>
 
-                            <h3 class="section-subtitle mt-24">Ubah Kontak</h3>
-                            <div class="info-row" data-type="email" data-raw="michelle@gmail.com">
-                                <span class="info-label">Email</span>
-                                <span class="info-value">michelle@gmail.com</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
-                            </div>
-                            <div class="info-row" data-type="tel" data-raw="6283146998877">
-                                <span class="info-label">Nomor HP</span>
-                                <span class="info-value">6283146998877</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                            <div class="biodata-info-box">
+                                <h3 class="section-subtitle">Ubah Biodata Diri</h3>
+
+                                <div class="info-row" data-type="text" data-raw="{{ $u->name }}">
+                                    <span class="info-label">Nama</span>
+                                    <span class="info-value">{{ $u->name }}</span>
+                                    <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                                </div>
+
+                                <div class="info-row" data-type="date" data-field="birth_date" data-raw="{{ $u->birth_date }}">
+                                    <span class="info-label">Tanggal Lahir</span>
+                                    <span class="info-value">
+                                        {{ $u->birth_date ? \Carbon\Carbon::parse($u->birth_date)->locale('id')->translatedFormat('d F Y') : 'Belum diisi' }}
+                                    </span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->birth_date ? 'Ubah' : 'Tambah Tanggal Lahir' }}</a>
+                                </div>
+
+                                <div class="info-row" data-type="select" data-field="gender" data-raw="{{ $u->gender }}">
+                                    <span class="info-label">Jenis Kelamin</span>
+                                    <span class="info-value">{{ $u->gender ?? 'Belum diisi' }}</span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->gender ? 'Ubah' : 'Tambah' }}</a>
+                                </div>
+
+                                <h3 class="section-subtitle mt-24">Ubah Kontak</h3>
+
+                                <div class="info-row" data-type="email" data-raw="{{ $u->email }}">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value">{{ $u->email }}</span>
+                                    <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                                </div>
+
+                                <div class="info-row" data-type="tel" data-field="no_phone" data-raw="{{ $u->no_phone }}">
+                                    <span class="info-label">Nomor HP</span>
+                                    <span class="info-value">{{ $u->no_phone ?? 'Belum diisi' }}</span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->no_phone ? 'Ubah' : 'Tambah' }}</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </form>
+
+                    @if (session('success'))
+                        <script>document.addEventListener('DOMContentLoaded', () => window.showToast && showToast({type:'success', title:'Berhasil', message: @json(session('success'))}));</script>
+                    @endif
+                    @if ($errors->any())
+                        <script>document.addEventListener('DOMContentLoaded', () => window.showToast && showToast({type:'error', title:'Gagal', message: @json($errors->first())}));</script>
+                    @endif
+
+                    <script>
+                    (function () {
+                        const form = document.getElementById('biodataForm');
+                        const panel = document.getElementById('tab-biodata');
+
+                        function makeEditor(row) {
+                            if (row.querySelector('.inline-edit-input')) return; 
+
+                            const type = row.dataset.type;        
+                            const field = row.dataset.field;       
+                            const raw = row.dataset.raw || '';
+                            const valueSpan = row.querySelector('.info-value');
+                            const originalText = valueSpan.textContent;
+                            const editLink = row.querySelector('.bio-edit');
+                            const editLabel = editLink.textContent;
+                            const hidden = document.getElementById('input_' + field);
+
+                            let input;
+                            if (type === 'select') {
+                                input = document.createElement('select');
+                                input.className = 'inline-edit-input';
+                                input.innerHTML = '<option value="">- Pilih -</option>'
+                                                + '<option value="Wanita">Wanita</option>'
+                                                + '<option value="Pria">Pria</option>';
+                                input.value = raw;
+                            } else {
+                                input = document.createElement('input');
+                                input.className = 'inline-edit-input';
+                                input.type = (type === 'date') ? 'date' : (type === 'tel' ? 'tel' : 'text');
+                                input.value = raw;
+                            }
+                            valueSpan.replaceWith(input);
+
+                            const actions = document.createElement('span');
+                            actions.className = 'bio-edit-actions';
+                            actions.innerHTML = '<a href="#" class="link-pink bio-save">Simpan</a>'
+                                            + '<a href="#" class="link-pink bio-cancel" style="margin-left:12px;">Batal</a>';
+                            editLink.replaceWith(actions);
+                            input.focus();
+
+                            function doSave() {
+                                hidden.value = input.value;  
+                                form.submit();               
+                            }
+
+                            function doCancel() {
+                                const span = document.createElement('span');
+                                span.className = 'info-value';
+                                span.textContent = originalText;
+                                input.replaceWith(span);
+
+                                const link = document.createElement('a');
+                                link.href = '#';
+                                link.className = 'link-pink bio-edit';
+                                link.textContent = editLabel;
+                                actions.replaceWith(link);
+                            }
+
+                            actions.querySelector('.bio-save').addEventListener('click', (e) => { e.preventDefault(); doSave(); });
+                            actions.querySelector('.bio-cancel').addEventListener('click', (e) => { e.preventDefault(); doCancel(); });
+
+                            input.addEventListener('keydown', (e) => {
+                                if (e.key === 'Enter')  { e.preventDefault(); doSave(); }
+                                if (e.key === 'Escape') { e.preventDefault(); doCancel(); }
+                            });
+                        }
+
+                        panel.addEventListener('click', (e) => {
+                            const link = e.target.closest('.bio-edit');
+                            if (link) { e.preventDefault(); makeEditor(link.closest('.info-row')); }
+                        });
+
+                        const photoInput = document.getElementById('photoInput');
+                        if (photoInput) {
+                            photoInput.addEventListener('change', () => {
+                                if (photoInput.files.length) form.submit();
+                            });
+                        }
+                    })();
+                    </script>
                 </div>
 
                 <!-- ================= TAB 2: RIWAYAT PEMESANAN ================= -->

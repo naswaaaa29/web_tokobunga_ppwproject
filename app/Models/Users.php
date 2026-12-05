@@ -13,14 +13,22 @@ class Users extends Authenticatable
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id_user', 'name', 'email', 'password',
-        'role', 'no_phone', 'address',
+        'id_user',
+        'name',
+        'email',
+        'password',
+        'role',
+        'no_phone',
+        'address',
+        'birth_date',
+        'gender',
+        'photo',
     ];
 
     protected $hidden = ['password'];
 
     public function orders(): HasMany
     {
-        return $this->hasMany(Order::class, 'id_user', 'id_user');
+        return $this->hasMany(Orders::class, 'id_user', 'id_user');
     }
 }
