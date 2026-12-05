@@ -32,13 +32,10 @@
 
     <main>
         <div class="auth-container">
-            <!-- Sisi Kiri: Buket Mawar Merah -->
             <div class="auth-visual">
                 <img src="{{ asset('images/scarlet romance.png') }}" alt="Buket Mawar Merah Florea">
             </div>
 
-            <!-- Sisi Kanan: Form Masuk -->
-            <!-- Sisi Kanan: Form Masuk -->
             <div class="auth-card">
                 <div class="auth-card-header">
                     <h1 class="auth-heading">MASUK</h1>
@@ -58,12 +55,9 @@
                     </div>
                 @endif
 
-                <form action="{{ url('/login') }}" method="POST" class="auth-form">
-                    @csrf
-                    <div class="form-group">
-
                 <form action="{{ url('/login') }}" method="POST" class="auth-form" id="loginForm" novalidate>
                     @csrf
+                    <div class="form-group">
 
                     <div class="form-group {{ $errors->has('email') ? 'has-error' : '' }}" id="emailGroup">
                         <label for="email" class="form-label">EMAIL</label>
