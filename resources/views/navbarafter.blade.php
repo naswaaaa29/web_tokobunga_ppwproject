@@ -5,13 +5,6 @@
                 <span class="material-symbols-outlined">menu</span>
             </button>
 
-        <ul class='menu-navbar'>
-            <li><a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a></li>
-            <li><a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a></li>
-            <li><a href="{{ url('/custom-buket') }}" class="nav-link {{ request()->is('custom-buket*') ? 'active' : '' }}">Custom Buket</a></li>
-            <li><a href='{{ url("/beranda#cara-pesan") }}' class='nav-link'>Cara Pesan</a></li>
-            <li><a href="#" class='nav-link'>Pesananku</a></li>
-        </ul>
             <a href="{{ url('/beranda') }}" class="navbar-brand">
                 <img src="{{ asset('images/Florea-logo.png') }}" alt="Florea">
                 <span>Florea</span>
@@ -30,7 +23,7 @@
                 </div>
             </div>
 
-            <!--Menu Navigasi-->
+            <!-- Menu Navigasi (satu-satunya menu, dipakai desktop & mobile) -->
             <ul class="menu-navbar">
                 <li>
                     <a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a>
@@ -51,7 +44,7 @@
                     <a href="#" class="nav-link">Pesananku</a>
                 </li>
                 <li class="mobile-only-item">
-                    <a href="{{ route('logout') }}" class="nav-link mobile-logout-link dropdown-item logout"
+                    <a href="{{ route('logout') }}" class="nav-link mobile-logout-link"
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         Keluar
                     </a>
