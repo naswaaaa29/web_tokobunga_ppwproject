@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
+    const navPesananku = document.getElementById('navPesananku');
 
     tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -11,8 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             btn.classList.add('active');
             document.getElementById(`tab-${target}`).classList.add('active');
+
+            if (navPesananku) {
+                navPesananku.classList.toggle('active', target === 'riwayat');
+            }
         });
     });
+
+    function activateTabFromHash() {
+        const hash = window.location.hash;
+        if (!hash) return;
+
+        const tabName = hash.replace('#tab-', '');
+        const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+
+        if (targetBtn) {
+            targetBtn.click();
+        }
+    }
+
+    activateTabFromHash();
+    window.addEventListener('hashchange', activateTabFromHash);
 
     document.querySelectorAll('[data-accordion]').forEach((header) => {
         header.addEventListener('click', () => {

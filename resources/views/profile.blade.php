@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Florea - Rangkai Buket Impianmu</title>
+    <title>Florea - Profilemu</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
-    
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_down,logout,person,shopping_cart"/>
 
     @vite([
@@ -27,60 +26,7 @@
     <main class="profile-wrapper">
         <div class="profile-container">
 
-            <!-- SIDEBAR KIRI -->
-            <aside class="profile-sidebar">
-                <div class="sidebar-user">
-                    <div class="user-avatar-circle"></div>
-                    <h2 class="user-display-name">Nazwa Ismi Z.</h2>
-                </div>
-
-                <!-- Accordion: Kotak Masuk -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Kotak Masuk</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Chat</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Ulasan</span></a></li>
-                        <li><a href="#"><span>Pesan Bantuan</span></a></li>
-                        <li><a href="#"><span>Pesanan Dikomplain</span></a></li>
-                    </ul>
-                </div>
-
-                <!-- Accordion: Pembelian -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Pembelian</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Menunggu Pembayaran</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Daftar Transaksi</span></a></li>
-                    </ul>
-                </div>
-
-                <!-- Accordion: Profil Saya -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Profil Saya</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Wishlist</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Toko Favorit</span></a></li>
-                        <li><a href="#"><span>Pengaturan</span></a></li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- KONTEN UTAMA KANAN -->
+            <!-- KONTEN UTAMA -->
             <section class="profile-main-card">
                 <!-- Navigasi Tab Utama -->
                 <nav class="profile-tabs" role="tablist">
