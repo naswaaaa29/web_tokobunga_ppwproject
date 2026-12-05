@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('summarySizeName').textContent = state.sizeName;
             document.getElementById('summaryFlowerCount').textContent = `${state.totalFlowers} bunga`;
             document.getElementById('summaryBasePrice').textContent = 'Rp.' + state.basePrice.toLocaleString('id-ID');
-            updateOrderSummary(); // Hitung ulang wrapper, warna, add-ons, & subtotal
+            updateOrderSummary();
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -227,51 +227,53 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('zoomInWrapBtn').addEventListener('click', () => applyZoom('wrapperPreviewStage', 0.1));
     document.getElementById('zoomOutWrapBtn').addEventListener('click', () => applyZoom('wrapperPreviewStage', -0.1));
 
-    const toast = document.getElementById('cbCartToast');
-    const toastMessage = document.getElementById('cbToastMessage');
-    const toastClose = document.getElementById('cbToastClose');
-    let toastTimeout;
+    const btnAddToCart = document.getElementById('btnAddToCart');
+    if (btnAddToCart) {
+        btnAddToCart.addEventListener('click', () => {
+            // 1. Cek login dulu di step terakhir; kalau belum login munculkan modal & tahan state wizard
+            if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) {
+                return;
+            }
 
-    function showCartToast(bouquetTitle) {
-        if (!toast) return;
-        toastMessage.textContent = `${bouquetTitle} berhasil ditambahkan.`;
-        toast.classList.add('show');
+            const orderedSizeName = state.sizeName;
 
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 5000);
-    }
+            // 2. Reset wizard ke kondisi awal
+            resetAllFlowers();
+            if (btnResetWrapper) btnResetWrapper.click();
 
-    if (toastClose) {
-        toastClose.addEventListener('click', () => {
-            toast.classList.remove('show');
-            clearTimeout(toastTimeout);
+            const noteInput = document.getElementById('floristNote');
+            if (noteInput) noteInput.value = '';
+
+            const sizeCards = document.querySelectorAll('.size-card');
+            sizeCards.forEach((c, idx) => c.classList.toggle('selected', idx === 1));
+            state.sizeName = 'Medium Bouquet';
+            state.maxFlowers = 15;
+            state.basePrice = 150000;
+            document.getElementById('maxFlowerCount').textContent = 15;
+
+            goToStep(1);
+
+            cbWizardView.style.display = 'none';
+            cbHeroView.style.display = '';
+
+            // 3. Update angka badge keranjang di navbar
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = (parseInt(cartBadge.textContent, 10) || 0) + 1;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 4. Munculkan toast global "Masuk ke Keranjang"
+            if (typeof window.showToast === 'function') {
+                window.showToast({
+                    type: 'success',
+                    title: 'Masuk ke Keranjang',
+                    message: `Custom ${orderedSizeName} berhasil ditambahkan.`,
+                    actionText: 'Lihat keranjang',
+                    actionHref: '/keranjang'
+                });
+            }
         });
     }
-
-    document.getElementById('btnAddToCart').addEventListener('click', () => {
-        const orderedSizeName = state.sizeName;
-
-        resetAllFlowers();
-        if (btnResetWrapper) btnResetWrapper.click();
-
-        const noteInput = document.getElementById('floristNote');
-        if (noteInput) noteInput.value = '';
-
-        const sizeCards = document.querySelectorAll('.size-card');
-        sizeCards.forEach((c, idx) => c.classList.toggle('selected', idx === 1));
-        state.sizeName = 'Medium Bouquet';
-        state.maxFlowers = 15;
-        state.basePrice = 150000;
-        document.getElementById('maxFlowerCount').textContent = 15;
-
-        goToStep(1);
-
-        cbWizardView.style.display = 'none';
-        cbHeroView.style.display = '';
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showCartToast(`Custom ${orderedSizeName}`);
-    });
 });

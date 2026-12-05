@@ -149,3 +149,147 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// ===== FLOREA GLOBAL CONFIRMATION MODAL =====
+window.showConfirmModal = function ({
+    iconType = 'danger',
+    iconName = 'logout',
+    title = '',
+    message = '',
+    primaryText = 'Ya',
+    primaryVariant = 'danger',
+    primaryHref = '',
+    onPrimary = null,
+    secondaryText = 'Batal',
+    secondaryHref = '',
+    onSecondary = null,
+    tertiaryText = ''
+}) {
+    const existing = document.querySelector('.florea-confirm-overlay');
+    if (existing) existing.remove();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'florea-confirm-overlay';
+
+    const primaryBtnClass = primaryVariant === 'primary'
+        ? 'confirm-btn confirm-btn-primary'
+        : 'confirm-btn confirm-btn-danger';
+
+    const primaryHtml = primaryHref
+        ? `<a href="${primaryHref}" class="${primaryBtnClass}" id="confirmPrimaryBtn">${primaryText}</a>`
+        : `<button type="button" class="${primaryBtnClass}" id="confirmPrimaryBtn">${primaryText}</button>`;
+
+    const secondaryHtml = secondaryText
+        ? (secondaryHref
+            ? `<a href="${secondaryHref}" class="confirm-btn confirm-btn-outline" id="confirmSecondaryBtn">${secondaryText}</a>`
+            : `<button type="button" class="confirm-btn confirm-btn-outline" id="confirmSecondaryBtn">${secondaryText}</button>`)
+        : '';
+
+    const tertiaryHtml = tertiaryText
+        ? `<button type="button" class="confirm-btn-text" id="confirmTertiaryBtn">${tertiaryText}</button>`
+        : '';
+
+    overlay.innerHTML = `
+        <div class="florea-confirm-box">
+            <button type="button" class="confirm-close-btn" id="confirmCloseBtn">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <div class="confirm-icon-circle ${iconType}">
+                <span class="material-symbols-outlined">${iconName}</span>
+            </div>
+
+            <h3 class="confirm-title">${title}</h3>
+            <p class="confirm-desc">${message}</p>
+
+            <hr class="confirm-divider">
+
+            <div class="confirm-actions">
+                ${primaryHtml}
+                ${secondaryHtml}
+                ${tertiaryHtml}
+            </div>
+        </div>
+    `;
+
+    const closeModal = () => overlay.remove();
+
+    overlay.querySelector('#confirmCloseBtn').addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+    });
+
+    const primaryBtn = overlay.querySelector('#confirmPrimaryBtn');
+    if (primaryBtn && !primaryHref) {
+        primaryBtn.addEventListener('click', () => {
+            closeModal();
+            if (typeof onPrimary === 'function') onPrimary();
+        });
+    }
+
+    const secondaryBtn = overlay.querySelector('#confirmSecondaryBtn');
+    if (secondaryBtn && !secondaryHref) {
+        secondaryBtn.addEventListener('click', () => {
+            closeModal();
+            if (typeof onSecondary === 'function') onSecondary();
+        });
+    }
+
+    const tertiaryBtn = overlay.querySelector('#confirmTertiaryBtn');
+    if (tertiaryBtn) {
+        tertiaryBtn.addEventListener('click', closeModal);
+    }
+
+    document.body.appendChild(overlay);
+};
+
+// 1. Pengecekan Login Sebelum Membeli (untuk Katalog & Custom Buket)
+window.checkLoginBeforeOrder = function () {
+    const isLoggedIn = Boolean(document.getElementById('userDropdown'));
+    if (isLoggedIn) return true;
+
+    window.showConfirmModal({
+        iconType: 'lavender',
+        iconName: 'lock',
+        title: 'Masuk untuk melanjutkan',
+        message: 'Kamu perlu masuk atau daftar sebelum membeli buket.',
+        primaryText: 'Masuk',
+        primaryVariant: 'primary',
+        primaryHref: '/login',
+        secondaryText: 'Daftar',
+        secondaryHref: '/signup',
+        tertiaryText: 'Nanti Saja'
+    });
+
+    return false;
+};
+
+// 2. Konfirmasi Logout dari Dropdown Navbar
+document.addEventListener('click', (e) => {
+    const logoutBtn = e.target.closest('.dropdown-item.logout');
+    if (!logoutBtn) return;
+
+    e.preventDefault();
+
+    // Tutup dropdown profil di navbar jika sedang terbuka
+    const dropdownMenu = document.getElementById('userDropdownMenu');
+    if (dropdownMenu) dropdownMenu.classList.remove('show', 'active');
+
+    window.showConfirmModal({
+        iconType: 'danger',
+        iconName: 'logout',
+        title: 'Keluar dari Akun?',
+        message: 'Kamu perlu masuk lagi untuk memesan dan melihat progres pesanan.',
+        primaryText: 'Keluar',
+        primaryVariant: 'danger',
+        secondaryText: 'Batal',
+        onPrimary: () => {
+            const logoutForm = document.getElementById('logout-form');
+            if (logoutForm) {
+                logoutForm.submit();
+            } else {
+                window.location.href = '/beranda';
+            }
+        }
+    });
+});

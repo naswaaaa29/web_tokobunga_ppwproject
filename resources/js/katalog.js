@@ -210,23 +210,24 @@ document.addEventListener('click', (e) => {
 
 renderKatalog();
 
-// Munculkan toast saat tombol tambah ke keranjang di kartu buket diklik
+// Cek login & munculkan toast saat tombol tambah ke keranjang (.btn-add-cart) diklik
 document.addEventListener('click', (e) => {
-    const card = e.target.closest('.bouquet-card, .produk-card');
-    if (!card) return;
-
-    // Abaikan jika yang diklik adalah tombol + atau -
-    if (e.target.closest('.plus, .minus')) return;
-
-    // Deteksi tombol keranjang di dalam kartu (sesuaikan class-nya jika berbeda)
-    const addBtn = e.target.closest('.btn-keranjang, .add-to-cart, .btn-cart, button');
+    const addBtn = e.target.closest('.btn-add-cart');
     if (!addBtn || addBtn.disabled) return;
 
-    // Ambil nama buket dari elemen judul di kartu
-    const titleEl = card.querySelector('h3, h4, .bouquet-name, .produk-nama');
+    const card = addBtn.closest('.bouquet-card');
+    if (!card) return;
+
+    // Jika belum login (@else -> navbarbefore), munculkan modal "Masuk untuk melanjutkan"
+    if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) {
+        return;
+    }
+
+    // Ambil nama buket dari .card-title
+    const titleEl = card.querySelector('.card-title');
     const namaBuket = titleEl ? titleEl.textContent.trim() : 'Buket';
 
-    // Ambil jumlah yang dipilih & tambah angka badge keranjang di navbar
+    // Ambil jumlah dari .qty-nilai & update badge keranjang di navbar
     const qtyEl = card.querySelector('.qty-nilai');
     const qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
     const cartBadge = document.querySelector('.cart-badge');
@@ -234,6 +235,7 @@ document.addEventListener('click', (e) => {
         cartBadge.textContent = (parseInt(cartBadge.textContent, 10) || 0) + qty;
     }
 
+    // Munculkan toast "Masuk ke Keranjang"
     if (typeof window.showToast === 'function') {
         window.showToast({
             type: 'success',
