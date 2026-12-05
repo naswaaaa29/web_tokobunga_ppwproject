@@ -5,22 +5,13 @@
             <span>Florea</span>
         </a>
 
+        <!--Menu Navigasi-->
         <ul class='menu-navbar'>
-            <li>
-                <a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a>
-            </li>
-            <li>
-                <a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a>
-            </li>
-            <li>
-                <a href="{{ url('/custom-buket') }}" class="nav-link {{ request()->is('custom-buket*') ? 'active' : '' }}">Custom Buket</a>
-            </li>
-            <li>
-                <a href='{{ url("/beranda#cara-pesan") }}' class='nav-link'>Cara Pesan</a>
-            </li>
-            <li>
-                <a href="#" class='nav-link'>Pesananku</a>
-            </li>
+            <li><a href="{{ url('/beranda') }}" class="nav-link {{ request()->is('beranda*') ? 'active' : '' }}">Beranda</a></li>
+            <li><a href="{{ url('/catalogue') }}" class="nav-link {{ request()->is('catalogue*') ? 'active' : '' }}">Katalog</a></li>
+            <li><a href="{{ url('/custom-buket') }}" class="nav-link {{ request()->is('custom-buket*') ? 'active' : '' }}">Custom Buket</a></li>
+            <li><a href='{{ url("/beranda#cara-pesan") }}' class='nav-link'>Cara Pesan</a></li>
+            <li><a href="#" class='nav-link'>Pesananku</a></li>
         </ul>
 
         <div class='tombol-navbar'>
@@ -42,15 +33,17 @@
                         <span>Profil</span>
                     </a>
 
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="dropdown-item logout">
-                            <span class="material-symbols-outlined dropdown-icon">logout</span>
-                            <span>Logout</span>
-                        </button>
-                    </form>
+                    <a href="{{ route('logout') }}" class="dropdown-item logout"
+                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        <span class="material-symbols-outlined dropdown-icon">logout</span>
+                        <span>Logout</span>
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+        @csrf
+    </form>
 </header>
