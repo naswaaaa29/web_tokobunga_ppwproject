@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,39 +24,31 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-    Route::put('/profile/biodata', [ProfileController::class, 'updateBiodata'])->name('profile.biodata');
-});
-
 Route::get('/custom-buket', function () {
     return view('custom-buket');
 })->name('custom-buket');
 
-Route::get('/catalogue', function () {
-    return view('katalog');
-});
-
-Route::get('/keranjang', function () {
-    return view('keranjang');
-})->name('checkout');
-
-// Route::get('/pembayaran', function () {
-//     return view('pembayaran');
-// });
-
-Route::middleware('auth')->group(function () {
-    Route::get('/pembayaran', [PaymentController::class, 'index'])->name('pembayaran');
-    Route::post('/pembayaran', [PaymentController::class, 'store'])->name('pembayaran.store');
-    Route::get('/pembayaran/berhasil/{id}', [PaymentController::class, 'success'])->name('pembayaran.success');
-});
-
-Route::get('/keranjang', function () {
-    return view('keranjang');
-});
+Route::get('/catalogue', [CatalogController::class, 'index'])->name('catalogue');
 
 Route::get('/kartu', function () {
     return view('kartu');
+});
+
+Route::middleware('auth')->group(function () {
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+    Route::put('/profile/biodata', [ProfileController::class, 'updateBiodata'])->name('profile.biodata');
+
+    // Keranjang
+    Route::get('/keranjang', [CartController::class, 'index'])->name('keranjang');
+    Route::post('/keranjang/add-custom', [CartController::class, 'addCustom'])->name('cart.addCustom');
+    Route::post('/keranjang/add/{id_product}', [CartController::class, 'add'])->name('cart.add');
+    Route::post('/keranjang/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+
+    // Pembayaran
+    Route::get('/pembayaran', [PaymentController::class, 'index'])->name('pembayaran');
+    Route::post('/pembayaran', [PaymentController::class, 'store'])->name('pembayaran.store');
+    Route::get('/pembayaran/berhasil/{id}', [PaymentController::class, 'success'])->name('pembayaran.success');
 });
 
 Route::middleware('admin')->group(function () {
