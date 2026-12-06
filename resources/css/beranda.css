@@ -442,6 +442,8 @@ main{
 .faq-section{
     padding: 56px 64px 80px;
     background-color: #F8F5FE;
+    margin-bottom: 48px;
+    border-radius: 0 0 24px 24px;
 }
 .faq-list{
     display: flex;
@@ -633,6 +635,8 @@ main{
 
     .faq-section {
         padding: 36px 20px 56px;
+        margin-bottom: 32px;
+        border-radius: 0 0 20px 20px;
     }
 
     .faq-list {

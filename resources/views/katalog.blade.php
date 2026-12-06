@@ -121,7 +121,7 @@
                             </div>
                             
                             <button type="button" class="btn-add-cart" {{ $isOut ? 'disabled' : '' }}>
-                                <span class="material-symbols-outlined">add</span>
+                                <span class="material-symbols-outlined">shopping_cart</span>
                             </button>
                         </div>
                         

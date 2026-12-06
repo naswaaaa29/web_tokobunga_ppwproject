@@ -49,6 +49,24 @@
                     'stock' => 0,
                 ],
             ];
+            $savedAddresses = [
+                [
+                    'id' => 'addr-1',
+                    'label' => 'Rumah Utama',
+                    'recipient' => 'Nazwa Ismi',
+                    'phone' => '081234567890',
+                    'address' => 'Jl. Melati Indah No. 12, RT 04/RW 02, Rawamangun, Pulo Gadung, Jakarta Timur',
+                    'shipping' => 15000,
+                ],
+                [
+                    'id' => 'addr-2',
+                    'label' => 'Kantor / Kampus',
+                    'recipient' => 'Nazwa Ismi',
+                    'phone' => '081234567890',
+                    'address' => 'Jl. Pemuda No. 45, Rawamangun, Jakarta Timur',
+                    'shipping' => 12000,
+                ],
+            ];
         @endphp
 
         <div class="page-heading">
@@ -192,8 +210,47 @@
                     </div>
 
                     <div class="field delivery-only">
-                        <label for="recipient-address">ALAMAT PENERIMA</label>
-                        <input type="text" id="recipient-address" class="text-input" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota......">
+                        <div class="address-header-row">
+                            <label for="recipient-address">ALAMAT PENERIMA</label>
+                            <div class="address-mode-tabs">
+                                <button type="button" class="address-tab-btn active" data-mode="saved">Alamat Tersimpan</button>
+                                <button type="button" class="address-tab-btn" data-mode="manual">Isi Manual</button>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Alamat dari Profile -->
+                        <div class="saved-address-list" id="saved-address-list">
+                            @foreach ($savedAddresses as $index => $addr)
+                                <label class="saved-address-card {{ $index === 0 ? 'selected' : '' }}">
+                                    <input
+                                        type="radio"
+                                        name="saved-address"
+                                        value="{{ $addr['id'] }}"
+                                        data-recipient="{{ $addr['recipient'] }}"
+                                        data-phone="{{ $addr['phone'] }}"
+                                        data-address="{{ $addr['address'] }}"
+                                        data-shipping="{{ $addr['shipping'] }}"
+                                        {{ $index === 0 ? 'checked' : '' }}
+                                    >
+                                    <div class="saved-address-top">
+                                        <span class="saved-address-badge">{{ $addr['label'] }}</span>
+                                        <span class="saved-address-shipping">Ongkir {{ 'Rp. ' . number_format($addr['shipping'], 0, ',', '.') }}</span>
+                                    </div>
+                                    <p class="saved-address-text">{{ $addr['address'] }}</p>
+                                </label>
+                            @endforeach
+                        </div>
+
+                        <!-- Input Alamat Manual -->
+                        <div class="manual-address-box is-hidden" id="manual-address-box">
+                            <input
+                                type="text"
+                                id="recipient-address"
+                                class="text-input"
+                                placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota..."
+                            >
+                            <small class="shipping-estimate-note">Estimasi ongkir flat area Jabodetabek: <strong>Rp. 20.000</strong></small>
+                        </div>
                     </div>
 
                     <div class="field-row">
@@ -221,7 +278,7 @@
 
                     <div class="field delivery-only">
                         <label for="courier-note">CATATAN UNTUK KURIR <span class="optional-label">(OPSIONAL)</span></label>
-                        <input type="text" id="courier-note" class="text-input" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota......">
+                        <input type="text" id="courier-note" class="text-input" placeholder="Contoh: Titip di satpam, pagar warna putih...">
                     </div>
                 </section>
 

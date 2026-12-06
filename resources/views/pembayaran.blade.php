@@ -223,7 +223,7 @@
 
                     <!-- Tombol Aksi -->
                     <div class="action-buttons">
-                        <a href="#" class="btn-kembali">&lt; Kembali ke keranjang</a>
+                        <a href="{{ url('/keranjang') }}" class="btn-kembali">&lt; Kembali ke keranjang</a>
                         <button type="submit" class="btn-bayar">Bayar</button>
                     </div>
                 </div>
