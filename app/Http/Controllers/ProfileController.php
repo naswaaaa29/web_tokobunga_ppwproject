@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Orders;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -9,7 +10,12 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        return view('profile');
+        $orders = Orders::with('details.product')
+            ->where('id_user', Auth::id())
+            ->orderByDesc('order_date')
+            ->get();
+
+        return view('profile', compact('orders'));
     }
 
     public function updateBiodata(Request $request)
@@ -20,7 +26,7 @@ class ProfileController extends Controller
             'birth_date' => 'nullable|date',
             'gender'     => 'nullable|in:Pria,Wanita',
             'no_phone'   => 'nullable|string|max:20',
-            'photo'      => 'nullable|image|mimes:jpg,jpeg,png|max:10240', // maks 10MB
+            'photo'      => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ]);
 
         $user->birth_date = $validated['birth_date'] ?? null;
@@ -28,7 +34,6 @@ class ProfileController extends Controller
         $user->no_phone   = $validated['no_phone'] ?? null;
 
         if ($request->hasFile('photo')) {
-            // hapus foto lama kalau ada
             if ($user->photo && file_exists(public_path('images/' . $user->photo))) {
                 @unlink(public_path('images/' . $user->photo));
             }

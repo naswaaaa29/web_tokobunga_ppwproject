@@ -199,74 +199,58 @@
                     </div>
 
                     <div class="order-list">
-                        <!-- Card Pesanan 1: Sedang Berlangsung -->
-                        <div class="order-card" data-status="berlangsung">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-warning">Sedang berlangsung</span>
-                                    <span class="order-date">25 Des 2026</span>
-                                </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink" data-open-modal="modalLacak">Lacak Pesanan</button>
-                            </div>
-                        </div>
+                        @forelse ($orders as $order)
+                            @php
+                                $isDone = $order->status === 'selesai';
+                                $statusLabel = $isDone ? 'Berhasil' : 'Sedang berlangsung';
+                                $statusClass = $isDone ? 'badge-success' : 'badge-warning';
+                                $filterKey   = $isDone ? 'berhasil' : 'berlangsung';
+                            @endphp
 
-                        <!-- Card Pesanan 2: Berhasil -->
-                        <div class="order-card" data-status="berhasil">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-success">Berhasil</span>
-                                    <span class="order-date">25 Des 2026</span>
+                            <div class="order-card" data-status="{{ $filterKey }}">
+                                <div class="order-card-top">
+                                    <div class="order-meta">
+                                        <span class="status-badge {{ $statusClass }}">{{ $statusLabel }}</span>
+                                        <span class="order-date">
+                                            {{ \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d M Y') }}
+                                        </span>
+                                    </div>
+                                    <span class="order-invoice">{{ $order->id_order }}</span>
                                 </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
 
-                        <!-- Card Pesanan 3: Gagal -->
-                        <div class="order-card" data-status="gagal">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-danger">Gagal</span>
-                                    <span class="order-date">25 Des 2026</span>
+                                @foreach ($order->details as $d)
+                                    <div class="order-card-body">
+                                        <div class="order-thumb"
+                                            @if ($d->product && $d->product->img_product)
+                                                style="background-image:url('{{ asset('images/' . $d->product->img_product) }}');background-size:cover;background-position:center;"
+                                            @endif>
+                                        </div>
+                                        <div class="order-product-info">
+                                            <h4>{{ $d->product->name_product ?? 'Custom Buket' }}</h4>
+                                            <p>{{ $d->item_qty }} barang x Rp. {{ number_format($d->item_price, 0, ',', '.') }}</p>
+                                            @if ($d->custom_notes)
+                                                <p style="font-size:11.5px;color:#9a8a91;">{{ $d->custom_notes }}</p>
+                                            @endif
+                                        </div>
+                                        <div class="order-price">Rp. {{ number_format($d->item_price * $d->item_qty, 0, ',', '.') }}</div>
+                                    </div>
+                                @endforeach
+
+                                <div class="order-card-actions" style="justify-content: space-between; align-items: center;">
+                                    <span style="font-size:12.5px; color:#6E5D65;">
+                                        {{ strtoupper($order->payment_method) }} ·
+                                        {{ $order->payment_status === 'paid' ? 'Lunas' : 'Belum bayar' }}
+                                    </span>
+                                    <span style="font-size:14px; font-weight:700; color:#2B1922;">
+                                        Total: Rp. {{ number_format($order->total_price, 0, ',', '.') }}
+                                    </span>
                                 </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
                             </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="text-align:center; color:#6E5D65; padding:40px 0;">
+                                Belum ada pesanan. Yuk mulai pilih buket di katalog!
+                            </p>
+                        @endforelse
                     </div>
                 </div>
 
