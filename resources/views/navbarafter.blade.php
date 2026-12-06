@@ -41,7 +41,7 @@
                     <a href="{{ url('/profile') }}" class="nav-link {{ request()->is('profile') ? 'active' : '' }}">Profil</a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link">Pesananku</a>
+                    <a href="{{ url('/profile?tab=riwayat') }}" class="nav-link {{ request()->is('/profile?tab=riwayat') ? 'active' : '' }}">Pesananku</a>
                 </li>
                 <li class="mobile-only-item">
                     <a href="{{ route('logout') }}" class="nav-link mobile-logout-link"

@@ -58,7 +58,6 @@
                 <form action="{{ url('/login') }}" method="POST" class="auth-form" id="loginForm" novalidate>
                     @csrf
                     <div class="form-group">
-
                     <div class="form-group {{ $errors->has('email') ? 'has-error' : '' }}" id="emailGroup">
                         <label for="email" class="form-label">EMAIL</label>
                         <div class="input-wrapper">

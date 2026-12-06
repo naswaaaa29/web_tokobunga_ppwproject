@@ -336,4 +336,21 @@ document.addEventListener('DOMContentLoaded', () => {
             modalAlamat.classList.remove('show');
         });
     }
+
+    // Otomatis buka tab sesuai query parameter di URL (misal: /profile?tab=riwayat)
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeTabParam = urlParams.get('tab');
+
+    if (activeTabParam) {
+        const targetBtn = document.querySelector(`.tab-btn[data-tab="${activeTabParam}"]`);
+        const targetPanel = document.getElementById(`tab-${activeTabParam}`);
+
+        if (targetBtn && targetPanel) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+            targetBtn.classList.add('active');
+            targetPanel.classList.add('active');
+        }
+    }
 });

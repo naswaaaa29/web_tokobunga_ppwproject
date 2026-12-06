@@ -306,8 +306,46 @@
                         </div>
                     </div>
                 </div>
-            </section>
 
+                <!-- ================= TAB 4: KEAMANAN ================= -->
+                <div class="tab-panel" id="tab-keamanan">
+                    <h3 class="section-subtitle">Aktivitas Login</h3>
+
+                    <div class="security-notice">
+                        <span class="material-symbols-outlined notice-icon">lightbulb</span>
+                        <span>Bila terdapat aktivitas tidak dikenal, segera klik "Keluar" dan ubah kata sandi.</span>
+                    </div>
+
+                    <div class="device-row">
+                        <span class="material-symbols-outlined device-icon">smartphone</span>
+                        <div class="device-info">
+                            <h4>Redmi 9 di Chrome</h4>
+                            <p class="device-ip">111.95.80.100</p>
+                            <span class="status-badge badge-muted">Sesi berakhir</span>
+                        </div>
+                    </div>
+
+                    <div class="device-row">
+                        <span class="material-symbols-outlined device-icon">laptop_mac</span>
+                        <div class="device-info">
+                            <h4>Chrome di Windows 10</h4>
+                            <p class="device-ip">111.95.80.100</p>
+                            <span class="status-badge badge-success">Sedang aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="security-footer">
+                        <form action="{{ url('/logout') }}" method="POST" style="margin: 0;">
+                            @csrf
+                            <button type="submit" class="link-pink" style="background: none; border: none; padding: 0; font-family: inherit; cursor: pointer;">
+                                Keluar dari semua perangkat
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+            </section>
+            
         </div>
     </main>
 

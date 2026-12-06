@@ -40,6 +40,24 @@
     font-size: 18px;
 }
 
+.admin-main .dropdown-menu {
+    width: auto;           
+    min-width: 140px;      
+    padding: 6px;          
+    border-radius: 12px;
+}
+
+.admin-main .dropdown-item {
+    padding: 8px 12px;     
+    font-size: 13px;       
+    gap: 8px;              
+    border-radius: 8px;
+}
+
+.admin-main .dropdown-icon {
+    font-size: 18px;      
+}
+
 /* ================= 4 STAT CARDS ATAS ================= */
 .stats-grid {
     display: grid;
@@ -49,7 +67,7 @@
 }
 
 .stat-card {
-    background-color: #F8F5FE;
+    background-color: #ffffff;
     border: 1px solid #FBD9E7;
     border-radius: 14px;
     padding: 14px 16px;
@@ -139,7 +157,7 @@
 
 /* Card Umum */
 .dash-card {
-    background-color: #F8F5FE;
+    background-color: #ffffff;
     border: 1px solid #FBD9E7;
     border-radius: 14px;
     padding: 18px 20px;
