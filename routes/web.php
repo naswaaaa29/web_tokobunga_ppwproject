@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -38,8 +39,14 @@ Route::get('/keranjang', function () {
     return view('keranjang');
 })->name('checkout');
 
-Route::get('/pembayaran', function () {
-    return view('pembayaran');
+// Route::get('/pembayaran', function () {
+//     return view('pembayaran');
+// });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/pembayaran', [PaymentController::class, 'index'])->name('pembayaran');
+    Route::post('/pembayaran', [PaymentController::class, 'store'])->name('pembayaran.store');
+    Route::get('/pembayaran/berhasil/{id}', [PaymentController::class, 'success'])->name('pembayaran.success');
 });
 
 Route::get('/keranjang', function () {

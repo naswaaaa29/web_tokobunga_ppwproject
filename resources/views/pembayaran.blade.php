@@ -29,9 +29,11 @@
                 <p>Pilih metode pembayaran yang paling nyaman untuk kamu!</p>
             </div>
 
-            <form action="#" method="POST" class="pembayaran-grid">
+            <form action="{{ route('pembayaran.store') }}" method="POST" class="pembayaran-grid">
                 @csrf
-                <!-- KOLOM KIRI -->
+                    <input type="hidden" name="total_price" value="590000">
+                    <input type="hidden" name="order_type" value="catalog">
+                    <input type="hidden" name="fulfillment_method" value="delivery">
                 <div class="pembayaran-left">
                     <!-- Card Detail Pesanan -->
                     <div class="card-box">
