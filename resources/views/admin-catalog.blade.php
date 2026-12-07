@@ -25,10 +25,10 @@
     @php
         $categories = [
             ['key' => 'all', 'label' => 'Semua'],
-            ['key' => 'anniversary', 'label' => 'Anniversary'],
-            ['key' => 'ulang-tahun', 'label' => 'Ulang Tahun'],
-            ['key' => 'wisuda', 'label' => 'Wisuda'],
-            ['key' => 'terimakasih', 'label' => 'Terima Kasih'],
+            ['key' => 'buket', 'label' => 'Buket'],
+            ['key' => 'bunga-satuan', 'label' => 'Bunga Satuan'],
+            ['key' => 'wrapper', 'label' => 'Wrapper'],
+            ['key' => 'accessory', 'label' => 'Accessory'],
         ];
     @endphp
 
@@ -36,7 +36,7 @@
         <div class="dashboard-topbar">
             <div class="greeting-box">
                 <h1>Catalog</h1>
-                <p>Kelola semua produk bunga di tokomu.</p>
+                <p>Kelola semua produk, bunga, wrapper, dan aksesoris di tokomu.</p>
             </div>
 
             <div class="user-dropdown">
@@ -155,15 +155,14 @@
                 </button>
             </div>
 
-            {{-- enctype WAJIB untuk upload file --}}
             <form id="productModalForm" class="admin-modal-form" method="POST"
                   action="{{ route('products.store') }}" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="_method" id="formMethod" value="POST">
 
                 <div class="form-group">
-                    <label for="prodName">Nama Buket</label>
-                    <input type="text" name="name_product" id="prodName" placeholder="Contoh: Scarlet Romance Bouquet" required>
+                    <label for="prodName">Nama Produk</label>
+                    <input type="text" name="name_product" id="prodName" placeholder="Contoh: Scarlet Romance Bouquet / Korean Matte Wrap" required>
                 </div>
 
                 <div class="form-row-2">
@@ -175,10 +174,10 @@
                     <div class="form-group">
                         <label for="prodCategory">Kategori</label>
                         <select name="category" id="prodCategory">
-                            <option value="anniversary">Anniversary</option>
-                            <option value="ulang-tahun">Ulang Tahun</option>
-                            <option value="wisuda">Wisuda</option>
-                            <option value="terimakasih">Terima Kasih</option>
+                            <option value="buket">Buket</option>
+                            <option value="bunga-satuan">Bunga Satuan</option>
+                            <option value="wrapper">Wrapper</option>
+                            <option value="accessory">Accessory</option>
                         </select>
                     </div>
                 </div>
@@ -194,8 +193,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="prodDesc">Deskripsi Buket</label>
-                    <textarea name="description" id="prodDesc" rows="3" placeholder="Tuliskan detail bunga dan wrapping..."></textarea>
+                    <label for="prodDesc">Deskripsi Produk</label>
+                    <textarea name="description" id="prodDesc" rows="3" placeholder="Tuliskan detail bunga, ukuran, bahan wrapper, atau aksesoris..."></textarea>
                 </div>
 
                 <div class="form-group">
