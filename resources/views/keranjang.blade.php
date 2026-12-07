@@ -35,24 +35,17 @@
                     'stock'   => 99,
                 ];
             }
-            $savedAddresses = [
-                [
-                    'id' => 'addr-1',
-                    'label' => 'Rumah Utama',
-                    'recipient' => 'Nazwa Ismi',
-                    'phone' => '081234567890',
-                    'address' => 'Jl. Melati Indah No. 12, RT 04/RW 02, Rawamangun, Pulo Gadung, Jakarta Timur',
-                    'shipping' => 15000,
-                ],
-                [
-                    'id' => 'addr-2',
-                    'label' => 'Kantor / Kampus',
-                    'recipient' => 'Nazwa Ismi',
-                    'phone' => '081234567890',
-                    'address' => 'Jl. Pemuda No. 45, Rawamangun, Jakarta Timur',
-                    'shipping' => 12000,
-                ],
-            ];
+            $savedAddresses = [];
+            foreach ($addresses as $a) {
+                $savedAddresses[] = [
+                    'id'        => $a->id,
+                    'label'     => $a->label,
+                    'recipient' => $a->recipient,
+                    'phone'     => $a->phone,
+                    'address'   => $a->address,
+                    'shipping'  => $a->shipping,
+                ];
+            }
         @endphp
 
         <div class="page-heading">

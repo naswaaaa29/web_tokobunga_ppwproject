@@ -262,32 +262,35 @@
                     </div>
 
                     <div class="address-list" id="addressList">
-                        <div class="address-card" data-id="1" data-utama="true">
-                            <span class="status-badge badge-success">Utama</span>
-                            <h4 class="address-title">Michelle Rumah</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <div class="address-actions">
-                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                                    <span class="action-sep">|</span>
-                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                        @forelse ($addresses as $addr)
+                            <div class="address-card"
+                                data-id="{{ $addr->id }}"
+                                data-utama="{{ $addr->is_primary ? 'true' : 'false' }}"
+                                data-label="{{ $addr->label }}"
+                                data-phone="{{ $addr->phone }}"
+                                data-detail="{{ $addr->address }}">
+                                @if ($addr->is_primary)
+                                    <span class="status-badge badge-success">Utama</span>
+                                @endif
+                                <h4 class="address-title">{{ $addr->label }}</h4>
+                                <p class="address-phone">{{ $addr->phone }}</p>
+                                <div class="address-bottom-row">
+                                    <p class="address-detail">{{ $addr->address }}</p>
+                                    <div class="address-actions">
+                                        <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                        <span class="action-sep">|</span>
+                                        <form action="{{ route('address.destroy', $addr->id) }}" method="POST" style="display:inline"
+                                            onsubmit="return confirm('Hapus alamat ini?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="link-danger btn-delete-address"
+                                                    style="background:none;border:none;padding:0;cursor:pointer;font:inherit;">Hapus</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="address-card" data-id="2" data-utama="false">
-                            <h4 class="address-title">Kampus UNJ</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Jl. Rawamangun Muka Raya No.11, RT.11/RW.14, Rawamangun, Kec. Pulo Gadung, Kota Jakarta Timur</p>
-                                <div class="address-actions">
-                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                                    <span class="action-sep">|</span>
-                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
-                                </div>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="color:#6E5D65; padding:20px 0;">Belum ada alamat tersimpan. Klik "Tambah alamat baru".</p>
+                        @endforelse
                     </div>
                 </div>
 
@@ -572,29 +575,26 @@
             </div>
 
             <div class="modal-body">
-                <form id="formAlamat" class="address-form">
-                    <input type="hidden" id="alamatId">
+                <form id="formAlamat" class="address-form" method="POST" action="{{ route('address.store') }}">
+                    @csrf
+                    <input type="hidden" name="_method" id="formAlamatMethod" value="POST">
 
                     <div class="form-group">
                         <label for="alamatLabel">Label Alamat & Nama Penerima</label>
-                        <input type="text" id="alamatLabel" class="form-control" placeholder="Contoh: Michelle Rumah / Kantor" required>
+                        <input type="text" name="label" id="alamatLabel" class="form-control" placeholder="Contoh: Rumah / Kantor" required>
                     </div>
-
                     <div class="form-group">
                         <label for="alamatPhone">Nomor HP</label>
-                        <input type="tel" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
+                        <input type="tel" name="phone" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
                     </div>
-
                     <div class="form-group">
                         <label for="alamatDetail">Alamat Lengkap</label>
-                        <textarea id="alamatDetail" class="form-control" rows="3" placeholder="Nama jalan, blok, nomor rumah, kecamatan, kota, kode pos" required></textarea>
+                        <textarea name="address" id="alamatDetail" class="form-control" rows="3" required></textarea>
                     </div>
-
                     <div class="form-check">
-                        <input type="checkbox" id="alamatUtama">
+                        <input type="checkbox" name="is_primary" value="1" id="alamatUtama">
                         <label for="alamatUtama">Jadikan sebagai alamat utama</label>
                     </div>
-
                     <div class="modal-footer-actions">
                         <button type="button" class="btn-outline-pink" data-close-modal>Batal</button>
                         <button type="submit" class="btn-solid-pink">Simpan Alamat</button>
@@ -604,7 +604,46 @@
         </div>
     </div>
 
-    {{-- Footer --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modalAlamat');
+            const title = document.getElementById('modalAlamatTitle');
+            const form = document.getElementById('formAlamat');
+            const methodInput = document.getElementById('formAlamatMethod');
+            const addressList = document.getElementById('addressList');
+            if (!modal || !form) return;
+
+            const storeUrl = "{{ route('address.store') }}";
+            const updateBase = "{{ url('/profile/alamat') }}";
+
+            function openModal(mode, card = null) {
+                form.reset();
+                if (mode === 'edit' && card) {
+                    title.textContent = 'Ubah Alamat';
+                    document.getElementById('alamatLabel').value = card.dataset.label || '';
+                    document.getElementById('alamatPhone').value = card.dataset.phone || '';
+                    document.getElementById('alamatDetail').value = card.dataset.detail || '';
+                    document.getElementById('alamatUtama').checked = card.dataset.utama === 'true';
+                    form.action = `${updateBase}/${card.dataset.id}`;
+                    methodInput.value = 'PUT';
+                } else {
+                    title.textContent = 'Tambah Alamat Baru';
+                    form.action = storeUrl;
+                    methodInput.value = 'POST';
+                    document.getElementById('alamatUtama').checked =
+                        addressList && addressList.querySelectorAll('.address-card').length === 0;
+                }
+                modal.classList.add('show');
+            }
+
+            document.getElementById('btnAddAddress')?.addEventListener('click', () => openModal('add'));
+            addressList?.addEventListener('click', (e) => {
+                const editBtn = e.target.closest('.btn-edit-address');
+                if (editBtn) { e.preventDefault(); openModal('edit', editBtn.closest('.address-card')); }
+            });
+        });
+    </script>
+
     @include('footer')
 
 </body>

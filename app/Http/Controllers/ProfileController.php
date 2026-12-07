@@ -5,17 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Orders;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Address;
 
 class ProfileController extends Controller
 {
     public function index()
     {
-        $orders = Orders::with('details.product')
-            ->where('id_user', Auth::id())
-            ->orderByDesc('order_date')
-            ->get();
-
-        return view('profile', compact('orders'));
+        $uid = Auth::id();
+        $orders = Orders::with('details.product')->where('id_user', $uid)->orderByDesc('order_date')->get();
+        $addresses = Address::where('id_user', $uid)->orderByDesc('is_primary')->get();
+        return view('profile', compact('orders', 'addresses'));
     }
 
     public function updateBiodata(Request $request)

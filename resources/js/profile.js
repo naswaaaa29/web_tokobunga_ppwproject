@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     // ================= CRUD DAFTAR ALAMAT =================
-    const modalAlamat = document.getElementById('modalAlamat');
+    // const modalAlamat = document.getElementById('modalAlamat');
     const modalAlamatTitle = document.getElementById('modalAlamatTitle');
     const formAlamat = document.getElementById('formAlamat');
     const btnAddAddress = document.getElementById('btnAddAddress');
@@ -264,78 +264,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Simpan alamat baru atau hasil edit
-    if (formAlamat) {
-        formAlamat.addEventListener('submit', (e) => {
-            e.preventDefault();
+    // if (formAlamat) {
+    //     formAlamat.addEventListener('submit', (e) => {
+    //         e.preventDefault();
 
-            const id = inputAlamatId.value;
-            const label = inputAlamatLabel.value.trim();
-            const phone = inputAlamatPhone.value.trim();
-            const detail = inputAlamatDetail.value.trim();
-            const isUtama = inputAlamatUtama.checked;
+    //         const id = inputAlamatId.value;
+    //         const label = inputAlamatLabel.value.trim();
+    //         const phone = inputAlamatPhone.value.trim();
+    //         const detail = inputAlamatDetail.value.trim();
+    //         const isUtama = inputAlamatUtama.checked;
 
-            // Jika dijadikan utama, hapus badge "Utama" dari card lain
-            if (isUtama) {
-                addressList.querySelectorAll('.address-card').forEach((c) => {
-                    c.dataset.utama = 'false';
-                    const badge = c.querySelector('.badge-success');
-                    if (badge) badge.remove();
-                });
-            }
+    //         // Jika dijadikan utama, hapus badge "Utama" dari card lain
+    //         if (isUtama) {
+    //             addressList.querySelectorAll('.address-card').forEach((c) => {
+    //                 c.dataset.utama = 'false';
+    //                 const badge = c.querySelector('.badge-success');
+    //                 if (badge) badge.remove();
+    //             });
+    //         }
 
-            const badgeHTML = isUtama ? `<span class="status-badge badge-success">Utama</span>` : '';
+    //         const badgeHTML = isUtama ? `<span class="status-badge badge-success">Utama</span>` : '';
 
-            if (id) {
-                // Update card yang sudah ada
-                const existingCard = addressList.querySelector(`.address-card[data-id="${id}"]`);
-                if (existingCard) {
-                    existingCard.dataset.utama = isUtama ? 'true' : 'false';
-                    existingCard.innerHTML = `
-                        ${badgeHTML}
-                        <h4 class="address-title">${label}</h4>
-                        <p class="address-phone">${phone}</p>
-                        <div class="address-bottom-row">
-                            <p class="address-detail">${detail}</p>
-                            <div class="address-actions">
-                                <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                                <span class="action-sep">|</span>
-                                <a href="#" class="link-danger btn-delete-address">Hapus</a>
-                            </div>
-                        </div>
-                    `;
-                    if (isUtama) addressList.prepend(existingCard);
-                }
-            } else {
-                // Tambah card baru
-                const newId = Date.now().toString();
-                const newCard = document.createElement('div');
-                newCard.className = 'address-card';
-                newCard.dataset.id = newId;
-                newCard.dataset.utama = isUtama ? 'true' : 'false';
-                newCard.innerHTML = `
-                    ${badgeHTML}
-                    <h4 class="address-title">${label}</h4>
-                    <p class="address-phone">${phone}</p>
-                    <div class="address-bottom-row">
-                        <p class="address-detail">${detail}</p>
-                        <div class="address-actions">
-                            <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                            <span class="action-sep">|</span>
-                            <a href="#" class="link-danger btn-delete-address">Hapus</a>
-                        </div>
-                    </div>
-                `;
+    //         if (id) {
+    //             // Update card yang sudah ada
+    //             const existingCard = addressList.querySelector(`.address-card[data-id="${id}"]`);
+    //             if (existingCard) {
+    //                 existingCard.dataset.utama = isUtama ? 'true' : 'false';
+    //                 existingCard.innerHTML = `
+    //                     ${badgeHTML}
+    //                     <h4 class="address-title">${label}</h4>
+    //                     <p class="address-phone">${phone}</p>
+    //                     <div class="address-bottom-row">
+    //                         <p class="address-detail">${detail}</p>
+    //                         <div class="address-actions">
+    //                             <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+    //                             <span class="action-sep">|</span>
+    //                             <a href="#" class="link-danger btn-delete-address">Hapus</a>
+    //                         </div>
+    //                     </div>
+    //                 `;
+    //                 if (isUtama) addressList.prepend(existingCard);
+    //             }
+    //         } else {
+    //             // Tambah card baru
+    //             const newId = Date.now().toString();
+    //             const newCard = document.createElement('div');
+    //             newCard.className = 'address-card';
+    //             newCard.dataset.id = newId;
+    //             newCard.dataset.utama = isUtama ? 'true' : 'false';
+    //             newCard.innerHTML = `
+    //                 ${badgeHTML}
+    //                 <h4 class="address-title">${label}</h4>
+    //                 <p class="address-phone">${phone}</p>
+    //                 <div class="address-bottom-row">
+    //                     <p class="address-detail">${detail}</p>
+    //                     <div class="address-actions">
+    //                         <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+    //                         <span class="action-sep">|</span>
+    //                         <a href="#" class="link-danger btn-delete-address">Hapus</a>
+    //                     </div>
+    //                 </div>
+    //             `;
 
-                if (isUtama) {
-                    addressList.prepend(newCard);
-                } else {
-                    addressList.appendChild(newCard);
-                }
-            }
+    //             if (isUtama) {
+    //                 addressList.prepend(newCard);
+    //             } else {
+    //                 addressList.appendChild(newCard);
+    //             }
+    //         }
 
-            modalAlamat.classList.remove('show');
-        });
-    }
+    //         modalAlamat.classList.remove('show');
+    //     });
+    // }
 
     // Otomatis buka tab sesuai query parameter di URL (misal: /profile?tab=riwayat)
     const urlParams = new URLSearchParams(window.location.search);

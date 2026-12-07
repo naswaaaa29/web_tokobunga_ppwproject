@@ -5,14 +5,17 @@ use App\Models\Cart;
 use App\Models\Products;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Address;
 
 class CartController extends Controller
 {
     public function index()
     {
-        $cart = Cart::where('id_user', Auth::id())->get();
+        $uid = Auth::id();
+        $cart = Cart::where('id_user', $uid)->get();
         $subtotal = $cart->sum(fn($i) => $i->price * $i->qty);
-        return view('keranjang', compact('cart', 'subtotal'));
+        $addresses = Address::where('id_user', $uid)->orderByDesc('is_primary')->get();
+        return view('keranjang', compact('cart', 'subtotal', 'addresses'));
     }
 
     public function add(Request $request, string $id_product)

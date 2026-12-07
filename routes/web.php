@@ -7,6 +7,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\AddressController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -38,6 +39,9 @@ Route::middleware('auth')->group(function () {
     // Profile
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::put('/profile/biodata', [ProfileController::class, 'updateBiodata'])->name('profile.biodata');
+    Route::post('/profile/alamat', [AddressController::class, 'store'])->name('address.store');
+    Route::put('/profile/alamat/{id}', [AddressController::class, 'update'])->name('address.update');
+    Route::delete('/profile/alamat/{id}', [AddressController::class, 'destroy'])->name('address.destroy');
 
     // Keranjang
     Route::get('/keranjang', [CartController::class, 'index'])->name('keranjang');
