@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryEmptyEl = document.getElementById('summaryEmpty');
     const summaryRestockEl = document.getElementById('summaryRestock');
 
-    const baseExtraProducts = 40; 
     
     function getStatusInfo(stock, minStock) {
         if (stock === 0) return { cls: 'out', text: 'Habis' };
@@ -27,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rows.forEach((row) => {
             const stock = Number(row.dataset.stock);
             const min = Number(row.dataset.min);
+
             if (stock === 0) {
                 emptyCount++;
             } else if (stock <= min) {
@@ -34,10 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        summaryTotalEl.textContent = baseExtraProducts + rows.length;
-        summaryLowEl.textContent = lowCount + 1;
+        summaryTotalEl.textContent = rows.length;
+        summaryLowEl.textContent = lowCount;
         summaryEmptyEl.textContent = emptyCount;
-        summaryRestockEl.textContent = lowCount + emptyCount + 1;
+        summaryRestockEl.textContent = lowCount + emptyCount;
     }
 
     // Tutup modal lewat tombol batal/X atau klik area gelap
@@ -60,7 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!restockBtn) return;
 
         const row = restockBtn.closest('tr');
-        document.getElementById('restockRowIndex').value = row.dataset.index;
+
+        document.getElementById('restockItemId').value = row.dataset.id;
+        document.getElementById('restockItemType').value = row.dataset.type;
         document.getElementById('restockProductName').value = row.dataset.name;
         document.getElementById('restockCurrentQty').value = row.dataset.stock;
         document.getElementById('restockAddQty').value = 10;
@@ -68,29 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
         restockOverlay.classList.add('open');
     });
 
-    // Simpan hasil Restock
+    // Simpan hasil Restock ke database
     restockForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const idx = document.getElementById('restockRowIndex').value;
-        const addQty = Number(document.getElementById('restockAddQty').value) || 0;
-        const row = tableBody.querySelector(`tr[data-index="${idx}"]`);
+        const addQty = Number(document.getElementById('restockAddQty').value);
 
-        if (row && addQty > 0) {
-            const newStock = Number(row.dataset.stock) + addQty;
-            const minStock = Number(row.dataset.min);
-            const status = getStatusInfo(newStock, minStock);
-
-            row.dataset.stock = newStock;
-            row.querySelector('.col-stock').textContent = newStock;
-
-            const badge = row.querySelector('.stock-pill');
-            badge.className = `stock-pill ${status.cls}`;
-            badge.textContent = status.text;
-
-            recalculateSummary();
+        if (addQty < 1 || !Number.isInteger(addQty)) {
+            e.preventDefault();
+            alert('Jumlah restock minimal 1.');
         }
-
-        restockOverlay.classList.remove('open');
     });
 
     // Klik tombol "+ Tambah stok"

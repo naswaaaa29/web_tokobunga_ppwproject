@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\InventoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -60,9 +61,10 @@ Route::middleware('admin')->group(function () {
     Route::put('/admin-catalog/{id}', [ProductsController::class, 'update'])->name('products.update');
     Route::delete('/admin-catalog/{id}', [ProductsController::class, 'destroy'])->name('products.destroy');
 
-    Route::get('/admin-inventory', function () {
-        return view('admin-inventory');
-    })->name('admin-inventory');
+    Route::get('/admin-inventory', [InventoryController::class, 'index'])
+    ->name('admin-inventory');
+    Route::post('/admin-inventory/restock', [InventoryController::class, 'restock'])
+    ->name('admin-inventory.restock');
 
     Route::get('/admin-pricing', function () {
         return view('admin-pricing');
