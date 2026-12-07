@@ -539,16 +539,18 @@ main {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 15px 20px;
+    gap: 6px;
+    padding: 12px 16px;
     border: 1px solid #E4D9F7;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: #FFFFFF;
     cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .delivery-option.selected {
     border-color: #D91B5B;
+    background-color: #FFF8FB;
 }
 
 .delivery-option input {
@@ -569,20 +571,20 @@ main {
 }
 
 .option-icon {
-    font-size: 34px;
+    font-size: 24px;
     color: #1E1436;
 }
 
 .option-checked {
     display: none;
-    font-size: 28px;
+    font-size: 22px;
     color: #D91B5B;
 }
 
 .option-unchecked {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     border-radius: 100px;
     background-color: #D9D9D9;
 }
@@ -597,8 +599,15 @@ main {
 
 .option-name {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 26px;
-    font-weight: 800;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E1436;
+}
+
+.option-description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #5F5780;
 }
 
 .order-summary {
@@ -1127,4 +1136,124 @@ main {
     .btn-empty-secondary {
         width: 100%;
     }
+}
+
+/* ---------- Pilihan Alamat Tersimpan vs Manual ---------- */
+.address-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.address-mode-tabs {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 100px;
+    background-color: #F8F5FE;
+    border: 1px solid #E4D9F7;
+    gap: 4px;
+}
+
+.address-tab-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5F5780;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.address-tab-btn.active {
+    background-color: #D91B5B;
+    color: #FFFFFF;
+}
+
+.saved-address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.saved-address-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid #E4D9F7;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.saved-address-card:hover {
+    border-color: #D91B5B;
+}
+
+.saved-address-card.selected {
+    border-color: #D91B5B;
+    background-color: #FFF8FB;
+}
+
+.saved-address-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.saved-address-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.saved-address-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background-color: #FBD9E7;
+    color: #D91B5B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.saved-address-shipping {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E1436;
+}
+
+.saved-address-text {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #5F5780;
+}
+
+.manual-address-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shipping-estimate-note {
+    font-size: 12.5px;
+    color: #5F5780;
+}
+
+.shipping-estimate-note strong {
+    color: #D91B5B;
+}
+
+.saved-address-list.is-hidden,
+.manual-address-box.is-hidden {
+    display: none;
 }

@@ -134,10 +134,63 @@ document.addEventListener('DOMContentLoaded', () => {
         sameCardHint.classList.toggle('is-hidden', cardCount <= 1);
     }
 
+    // Elemen Alamat & Pengiriman
+    const recipientNameInput = document.getElementById('recipient-name');
+    const recipientPhoneInput = document.getElementById('recipient-phone');
+    const addressTabBtns = document.querySelectorAll('.address-tab-btn');
+    const savedAddressList = document.getElementById('saved-address-list');
+    const manualAddressBox = document.getElementById('manual-address-box');
+    const manualAddressInput = document.getElementById('recipient-address');
+    const dateInput = document.getElementById('delivery-date');
+    const timeSelect = document.getElementById('delivery-time');
+    const courierNoteInput = document.getElementById('courier-note');
+
+    let deliveryMethod = 'delivery'; // 'delivery' | 'pickup'
+    let addressMode = 'saved';       // 'saved' | 'manual'
+    const MANUAL_SHIPPING_FEE = 20000;
+
+    function getShippingDetails() {
+        if (deliveryMethod === 'pickup') {
+            return {
+                isValidAddress: true,
+                cost: 0,
+                label: 'Gratis',
+                addressText: 'Ambil di Toko Florea',
+            };
+        }
+
+        if (addressMode === 'saved') {
+            const checkedRadio = document.querySelector('input[name="saved-address"]:checked');
+            if (checkedRadio) {
+                const cost = Number(checkedRadio.dataset.shipping || 0);
+                return {
+                    isValidAddress: true,
+                    cost,
+                    label: formatRupiah(cost),
+                    addressText: checkedRadio.dataset.address,
+                };
+            }
+            return { isValidAddress: false, cost: 0, label: 'Pilih Alamat Dahulu', addressText: '' };
+        }
+
+        // Mode manual
+        const manualVal = manualAddressInput ? manualAddressInput.value.trim() : '';
+        if (manualVal.length >= 10) {
+            return {
+                isValidAddress: true,
+                cost: MANUAL_SHIPPING_FEE,
+                label: formatRupiah(MANUAL_SHIPPING_FEE),
+                addressText: manualVal,
+            };
+        }
+        return { isValidAddress: false, cost: 0, label: 'Isi Alamat Dahulu', addressText: '' };
+    }
+
     function updateSummary() {
         let subtotal = 0;
         let giftCardCount = 0;
         let hasStockIssue = false;
+        const summaryOrderItems = [];
 
         summaryItems.innerHTML = '';
 
@@ -148,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 hasStockIssue = true;
             }
 
-            // Item yang sudah tidak tersedia tidak dihitung ke total pembayaran
             if (data.stock <= 0) return;
 
             const itemTotal = Number(item.dataset.price) * data.qty;
@@ -168,23 +220,135 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const writtenCards = data.cards.filter((card) => card.message.trim() !== '');
             giftCardCount += writtenCards.length;
+
+            summaryOrderItems.push({
+                id: item.dataset.id,
+                name,
+                qty: data.qty,
+                price: Number(item.dataset.price),
+                total: itemTotal,
+                cards: writtenCards,
+            });
         });
 
         const giftCardTotal = giftCardCount * GIFT_CARD_PRICE;
-        const formattedGrandTotal = formatRupiah(subtotal + giftCardTotal).toUpperCase();
+        const shippingInfo = getShippingDetails();
+        const grandTotal = subtotal + giftCardTotal + shippingInfo.cost;
+        const formattedGrandTotal = formatRupiah(grandTotal).toUpperCase();
 
         summarySubtotal.textContent = formatRupiah(subtotal);
         summaryGiftLabel.textContent = 'Kartu Ucapan × ' + giftCardCount;
         summaryGiftTotal.textContent = formatRupiah(giftCardTotal);
+        summaryShipping.textContent = shippingInfo.label;
         summaryTotal.textContent = formattedGrandTotal;
 
         if (mobileSummaryTotal) {
             mobileSummaryTotal.textContent = formattedGrandTotal;
         }
 
-        const isButtonDisabled = hasStockIssue || subtotal === 0;
+        // Validasi kelengkapan form penerima & jadwal
+        const hasRecipient = recipientNameInput?.value.trim() !== '' && recipientPhoneInput?.value.trim() !== '';
+        const hasSchedule = dateInput?.value !== '' && timeSelect?.value !== '';
+
+        const isButtonDisabled =
+            hasStockIssue ||
+            subtotal === 0 ||
+            !shippingInfo.isValidAddress ||
+            !hasRecipient ||
+            !hasSchedule;
+
         if (payButton) payButton.classList.toggle('is-disabled', isButtonDisabled);
         if (mobilePayButton) mobilePayButton.classList.toggle('is-disabled', isButtonDisabled);
+
+        // Simpan snapshot checkout agar bisa dibaca di halaman /pembayaran
+        localStorage.setItem('floreaCheckoutData', JSON.stringify({
+            items: summaryOrderItems,
+            subtotal,
+            giftCardCount,
+            giftCardTotal,
+            shippingCost: shippingInfo.cost,
+            grandTotal,
+            deliveryMethod,
+            address: shippingInfo.addressText,
+            recipientName: recipientNameInput?.value.trim() || '',
+            recipientPhone: recipientPhoneInput?.value.trim() || '',
+            date: dateInput?.value || '',
+            time: timeSelect?.value || '',
+            courierNote: courierNoteInput?.value.trim() || '',
+        }));
+    }
+
+    // Event Tab Alamat Tersimpan vs Manual
+    addressTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            addressMode = btn.dataset.mode;
+            addressTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+            if (savedAddressList) savedAddressList.classList.toggle('is-hidden', addressMode !== 'saved');
+            if (manualAddressBox) manualAddressBox.classList.toggle('is-hidden', addressMode !== 'manual');
+
+            updateSummary();
+        });
+    });
+
+    // Event pilih salah satu card alamat tersimpan
+    document.querySelectorAll('input[name="saved-address"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+            document.querySelectorAll('.saved-address-card').forEach((card) => {
+                card.classList.toggle('selected', card.contains(radio));
+            });
+
+            // Isi otomatis nama & no HP sesuai alamat tersimpan
+            if (recipientNameInput && radio.dataset.recipient) {
+                recipientNameInput.value = radio.dataset.recipient;
+            }
+            if (recipientPhoneInput && radio.dataset.phone) {
+                recipientPhoneInput.value = radio.dataset.phone;
+            }
+
+            updateSummary();
+        });
+    });
+
+    // Event input manual, nama, no hp, tanggal, dan jam
+    [manualAddressInput, recipientNameInput, recipientPhoneInput, dateInput, timeSelect, courierNoteInput].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', updateSummary);
+        el.addEventListener('change', updateSummary);
+    });
+
+    // Update fungsi setDeliveryMethod yang lama dengan versi ini:
+    const deliveryOptions = document.querySelectorAll('.delivery-option');
+    const deliveryOnlyFields = document.querySelectorAll('.delivery-only');
+    const dateLabel = document.getElementById('delivery-date-label');
+    const timeLabel = document.getElementById('delivery-time-label');
+
+    function setDeliveryMethod(method) {
+        deliveryMethod = method;
+        const isDelivery = method === 'delivery';
+
+        deliveryOptions.forEach((option) => {
+            const radio = option.querySelector('input');
+            option.classList.toggle('selected', radio.value === method);
+        });
+
+        deliveryOnlyFields.forEach((field) => {
+            field.classList.toggle('is-hidden', !isDelivery);
+        });
+
+        dateLabel.textContent = isDelivery ? 'TANGGAL DIANTAR' : 'TANGGAL DIAMBIL';
+        timeLabel.textContent = isDelivery ? 'JAM DIANTAR' : 'JAM DIAMBIL';
+        updateSummary();
+    }
+
+    document.querySelectorAll('input[name="delivery-method"]').forEach((radio) => {
+        radio.addEventListener('change', () => setDeliveryMethod(radio.value));
+    });
+
+    if (dateInput) {
+        const today = new Date();
+        today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+        dateInput.min = today.toISOString().split('T')[0];
     }
 
     function renderAll() {
@@ -253,39 +417,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) window.location.reload();
     });
-
-    const deliveryOptions = document.querySelectorAll('.delivery-option');
-    const deliveryOnlyFields = document.querySelectorAll('.delivery-only');
-    const dateLabel = document.getElementById('delivery-date-label');
-    const timeLabel = document.getElementById('delivery-time-label');
-
-    function setDeliveryMethod(method) {
-        const isDelivery = method === 'delivery';
-
-        deliveryOptions.forEach((option) => {
-            const radio = option.querySelector('input');
-            option.classList.toggle('selected', radio.value === method);
-        });
-
-        deliveryOnlyFields.forEach((field) => {
-            field.classList.toggle('is-hidden', !isDelivery);
-        });
-
-        dateLabel.textContent = isDelivery ? 'TANGGAL DIANTAR' : 'TANGGAL DIAMBIL';
-        timeLabel.textContent = isDelivery ? 'JAM DIANTAR' : 'JAM DIAMBIL';
-        summaryShipping.textContent = isDelivery ? 'Isi Alamat Dahulu' : 'Gratis';
-    }
-
-    document.querySelectorAll('input[name="delivery-method"]').forEach((radio) => {
-        radio.addEventListener('change', () => setDeliveryMethod(radio.value));
-    });
-
-    const dateInput = document.getElementById('delivery-date');
-    if (dateInput) {
-        const today = new Date();
-        today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-        dateInput.min = today.toISOString().split('T')[0];
-    }
 
     renderAll();
 });

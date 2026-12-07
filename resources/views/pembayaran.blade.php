@@ -29,24 +29,28 @@
                 <p>Pilih metode pembayaran yang paling nyaman untuk kamu!</p>
             </div>
 
-            <form action="#" method="POST" class="pembayaran-grid">
+            <form action="{{ route('pembayaran.store') }}" method="POST" class="pembayaran-grid">
                 @csrf
-                <!-- KOLOM KIRI -->
+                <input type="hidden" name="order_type" value="catalog">
+                <input type="hidden" name="fulfillment_method" value="delivery">
                 <div class="pembayaran-left">
                     <!-- Card Detail Pesanan -->
                     <div class="card-box">
                         <h2 class="card-title">DETAIL PESANAN</h2>
                         <div class="card-divider"></div>
-
-                        <div class="detail-item">
-                            <div class="detail-thumb">
-                                {{-- <img src="{{ asset('images/Magnolia.png') }}" alt="Buket Bunga Magnolia"> --}}
+                        @foreach ($cart as $item)
+                            <div class="detail-item">
+                                <div class="detail-thumb">
+                                    @if (!empty($item->img))
+                                        <img src="{{ asset('images/' . $item->img) }}" alt="{{ $item->name }}">
+                                    @endif
+                                </div>
+                                <div class="detail-info">
+                                    <h3>{{ $item->name }} &times; {{ $item->qty }}</h3>
+                                    <p class="detail-price">Rp {{ number_format($item->price * $item->qty, 0, ',', '.') }}</p>
+                                </div>
                             </div>
-                            <div class="detail-info">
-                                <h3>Buket Bunga Magnolia - Paket Wisuda</h3>
-                                <p class="detail-price">Rp.17.000</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
 
                     <!-- Card Pilih Metode Pembayaran -->
@@ -172,40 +176,18 @@
                     <div class="card-box">
                         <h2 class="card-title highlight-pink">RINGKASAN PESANAN</h2>
                         <div class="card-divider"></div>
-
                         <div class="summary-list">
-                            <div class="summary-row">
-                                <span>Buket Mawar Pink &times; 2</span>
-                                <strong>Rp. 370.000</strong>
-                            </div>
-                            <div class="summary-row">
-                                <span>Buket Tulip Lilac</span>
-                                <strong>Rp. 220.000</strong>
-                            </div>
+                            @foreach ($cart as $item)
+                                <div class="summary-row">
+                                    <span>{{ $item->name }} &times; {{ $item->qty }}</span>
+                                    <strong>Rp {{ number_format($item->price * $item->qty, 0, ',', '.') }}</strong>
+                                </div>
+                            @endforeach
                         </div>
-
                         <div class="card-divider"></div>
-
-                        <div class="summary-list">
-                            <div class="summary-row">
-                                <span>Subtotal</span>
-                                <strong>Rp. 590.000</strong>
-                            </div>
-                            <div class="summary-row">
-                                <span>Kartu Ucapan &times; 1</span>
-                                <strong>Rp. 5.000</strong>
-                            </div>
-                            <div class="summary-row">
-                                <span>Ongkos Kirim</span>
-                                <span class="text-muted">Isi Alamat Dahulu</span>
-                            </div>
-                        </div>
-
-                        <div class="card-divider"></div>
-
                         <div class="summary-total">
                             <span>Total</span>
-                            <strong class="total-amount">RP. 590.000</strong>
+                            <strong class="total-amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</strong>
                         </div>
                     </div>
 
@@ -223,7 +205,7 @@
 
                     <!-- Tombol Aksi -->
                     <div class="action-buttons">
-                        <a href="#" class="btn-kembali">&lt; Kembali ke keranjang</a>
+                        <a href="{{ url('/keranjang') }}" class="btn-kembali">&lt; Kembali ke keranjang</a>
                         <button type="submit" class="btn-bayar">Bayar</button>
                     </div>
                 </div>
@@ -231,7 +213,7 @@
                 <div class="mobile-sticky-pay">
                     <div class="sticky-pay-info">
                         <span>Total Pembayaran</span>
-                        <strong class="sticky-pay-amount">RP. 590.000</strong>
+                        <strong class="sticky-pay-amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</strong>
                     </div>
                     <button type="submit" class="btn-bayar-sticky">Bayar</button>
                 </div>

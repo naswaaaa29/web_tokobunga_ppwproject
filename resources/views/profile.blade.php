@@ -199,74 +199,58 @@
                     </div>
 
                     <div class="order-list">
-                        <!-- Card Pesanan 1: Sedang Berlangsung -->
-                        <div class="order-card" data-status="berlangsung">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-warning">Sedang berlangsung</span>
-                                    <span class="order-date">25 Des 2026</span>
-                                </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink" data-open-modal="modalLacak">Lacak Pesanan</button>
-                            </div>
-                        </div>
+                        @forelse ($orders as $order)
+                            @php
+                                $isDone = $order->status === 'selesai';
+                                $statusLabel = $isDone ? 'Berhasil' : 'Sedang berlangsung';
+                                $statusClass = $isDone ? 'badge-success' : 'badge-warning';
+                                $filterKey   = $isDone ? 'berhasil' : 'berlangsung';
+                            @endphp
 
-                        <!-- Card Pesanan 2: Berhasil -->
-                        <div class="order-card" data-status="berhasil">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-success">Berhasil</span>
-                                    <span class="order-date">25 Des 2026</span>
+                            <div class="order-card" data-status="{{ $filterKey }}">
+                                <div class="order-card-top">
+                                    <div class="order-meta">
+                                        <span class="status-badge {{ $statusClass }}">{{ $statusLabel }}</span>
+                                        <span class="order-date">
+                                            {{ \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d M Y') }}
+                                        </span>
+                                    </div>
+                                    <span class="order-invoice">{{ $order->id_order }}</span>
                                 </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
 
-                        <!-- Card Pesanan 3: Gagal -->
-                        <div class="order-card" data-status="gagal">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-danger">Gagal</span>
-                                    <span class="order-date">25 Des 2026</span>
+                                @foreach ($order->details as $d)
+                                    <div class="order-card-body">
+                                        <div class="order-thumb"
+                                            @if ($d->product && $d->product->img_product)
+                                                style="background-image:url('{{ asset('images/' . $d->product->img_product) }}');background-size:cover;background-position:center;"
+                                            @endif>
+                                        </div>
+                                        <div class="order-product-info">
+                                            <h4>{{ $d->product->name_product ?? 'Custom Buket' }}</h4>
+                                            <p>{{ $d->item_qty }} barang x Rp. {{ number_format($d->item_price, 0, ',', '.') }}</p>
+                                            @if ($d->custom_notes)
+                                                <p style="font-size:11.5px;color:#9a8a91;">{{ $d->custom_notes }}</p>
+                                            @endif
+                                        </div>
+                                        <div class="order-price">Rp. {{ number_format($d->item_price * $d->item_qty, 0, ',', '.') }}</div>
+                                    </div>
+                                @endforeach
+
+                                <div class="order-card-actions" style="justify-content: space-between; align-items: center;">
+                                    <span style="font-size:12.5px; color:#6E5D65;">
+                                        {{ strtoupper($order->payment_method) }} ·
+                                        {{ $order->payment_status === 'paid' ? 'Lunas' : 'Belum bayar' }}
+                                    </span>
+                                    <span style="font-size:14px; font-weight:700; color:#2B1922;">
+                                        Total: Rp. {{ number_format($order->total_price, 0, ',', '.') }}
+                                    </span>
                                 </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
                             </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="text-align:center; color:#6E5D65; padding:40px 0;">
+                                Belum ada pesanan. Yuk mulai pilih buket di katalog!
+                            </p>
+                        @endforelse
                     </div>
                 </div>
 
@@ -278,36 +262,77 @@
                     </div>
 
                     <div class="address-list" id="addressList">
-                        <div class="address-card" data-id="1" data-utama="true">
-                            <span class="status-badge badge-success">Utama</span>
-                            <h4 class="address-title">Michelle Rumah</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <div class="address-actions">
-                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                                    <span class="action-sep">|</span>
-                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
+                        @forelse ($addresses as $addr)
+                            <div class="address-card"
+                                data-id="{{ $addr->id }}"
+                                data-utama="{{ $addr->is_primary ? 'true' : 'false' }}"
+                                data-label="{{ $addr->label }}"
+                                data-phone="{{ $addr->phone }}"
+                                data-detail="{{ $addr->address }}">
+                                @if ($addr->is_primary)
+                                    <span class="status-badge badge-success">Utama</span>
+                                @endif
+                                <h4 class="address-title">{{ $addr->label }}</h4>
+                                <p class="address-phone">{{ $addr->phone }}</p>
+                                <div class="address-bottom-row">
+                                    <p class="address-detail">{{ $addr->address }}</p>
+                                    <div class="address-actions">
+                                        <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                        <span class="action-sep">|</span>
+                                        <form action="{{ route('address.destroy', $addr->id) }}" method="POST" style="display:inline"
+                                            onsubmit="return confirm('Hapus alamat ini?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="link-danger btn-delete-address"
+                                                    style="background:none;border:none;padding:0;cursor:pointer;font:inherit;">Hapus</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="address-card" data-id="2" data-utama="false">
-                            <h4 class="address-title">Kampus UNJ</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Jl. Rawamangun Muka Raya No.11, RT.11/RW.14, Rawamangun, Kec. Pulo Gadung, Kota Jakarta Timur</p>
-                                <div class="address-actions">
-                                    <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-                                    <span class="action-sep">|</span>
-                                    <a href="#" class="link-danger btn-delete-address">Hapus</a>
-                                </div>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="color:#6E5D65; padding:20px 0;">Belum ada alamat tersimpan. Klik "Tambah alamat baru".</p>
+                        @endforelse
                     </div>
                 </div>
-            </section>
 
+                <!-- ================= TAB 4: KEAMANAN ================= -->
+                <div class="tab-panel" id="tab-keamanan">
+                    <h3 class="section-subtitle">Aktivitas Login</h3>
+
+                    <div class="security-notice">
+                        <span class="material-symbols-outlined notice-icon">lightbulb</span>
+                        <span>Bila terdapat aktivitas tidak dikenal, segera klik "Keluar" dan ubah kata sandi.</span>
+                    </div>
+
+                    <div class="device-row">
+                        <span class="material-symbols-outlined device-icon">smartphone</span>
+                        <div class="device-info">
+                            <h4>Redmi 9 di Chrome</h4>
+                            <p class="device-ip">111.95.80.100</p>
+                            <span class="status-badge badge-muted">Sesi berakhir</span>
+                        </div>
+                    </div>
+
+                    <div class="device-row">
+                        <span class="material-symbols-outlined device-icon">laptop_mac</span>
+                        <div class="device-info">
+                            <h4>Chrome di Windows 10</h4>
+                            <p class="device-ip">111.95.80.100</p>
+                            <span class="status-badge badge-success">Sedang aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="security-footer">
+                        <form action="{{ url('/logout') }}" method="POST" style="margin: 0;">
+                            @csrf
+                            <button type="submit" class="link-pink" style="background: none; border: none; padding: 0; font-family: inherit; cursor: pointer;">
+                                Keluar dari semua perangkat
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+            </section>
+            
         </div>
     </main>
 
@@ -550,29 +575,26 @@
             </div>
 
             <div class="modal-body">
-                <form id="formAlamat" class="address-form">
-                    <input type="hidden" id="alamatId">
+                <form id="formAlamat" class="address-form" method="POST" action="{{ route('address.store') }}">
+                    @csrf
+                    <input type="hidden" name="_method" id="formAlamatMethod" value="POST">
 
                     <div class="form-group">
                         <label for="alamatLabel">Label Alamat & Nama Penerima</label>
-                        <input type="text" id="alamatLabel" class="form-control" placeholder="Contoh: Michelle Rumah / Kantor" required>
+                        <input type="text" name="label" id="alamatLabel" class="form-control" placeholder="Contoh: Rumah / Kantor" required>
                     </div>
-
                     <div class="form-group">
                         <label for="alamatPhone">Nomor HP</label>
-                        <input type="tel" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
+                        <input type="tel" name="phone" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
                     </div>
-
                     <div class="form-group">
                         <label for="alamatDetail">Alamat Lengkap</label>
-                        <textarea id="alamatDetail" class="form-control" rows="3" placeholder="Nama jalan, blok, nomor rumah, kecamatan, kota, kode pos" required></textarea>
+                        <textarea name="address" id="alamatDetail" class="form-control" rows="3" required></textarea>
                     </div>
-
                     <div class="form-check">
-                        <input type="checkbox" id="alamatUtama">
+                        <input type="checkbox" name="is_primary" value="1" id="alamatUtama">
                         <label for="alamatUtama">Jadikan sebagai alamat utama</label>
                     </div>
-
                     <div class="modal-footer-actions">
                         <button type="button" class="btn-outline-pink" data-close-modal>Batal</button>
                         <button type="submit" class="btn-solid-pink">Simpan Alamat</button>
@@ -582,7 +604,46 @@
         </div>
     </div>
 
-    {{-- Footer --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modalAlamat');
+            const title = document.getElementById('modalAlamatTitle');
+            const form = document.getElementById('formAlamat');
+            const methodInput = document.getElementById('formAlamatMethod');
+            const addressList = document.getElementById('addressList');
+            if (!modal || !form) return;
+
+            const storeUrl = "{{ route('address.store') }}";
+            const updateBase = "{{ url('/profile/alamat') }}";
+
+            function openModal(mode, card = null) {
+                form.reset();
+                if (mode === 'edit' && card) {
+                    title.textContent = 'Ubah Alamat';
+                    document.getElementById('alamatLabel').value = card.dataset.label || '';
+                    document.getElementById('alamatPhone').value = card.dataset.phone || '';
+                    document.getElementById('alamatDetail').value = card.dataset.detail || '';
+                    document.getElementById('alamatUtama').checked = card.dataset.utama === 'true';
+                    form.action = `${updateBase}/${card.dataset.id}`;
+                    methodInput.value = 'PUT';
+                } else {
+                    title.textContent = 'Tambah Alamat Baru';
+                    form.action = storeUrl;
+                    methodInput.value = 'POST';
+                    document.getElementById('alamatUtama').checked =
+                        addressList && addressList.querySelectorAll('.address-card').length === 0;
+                }
+                modal.classList.add('show');
+            }
+
+            document.getElementById('btnAddAddress')?.addEventListener('click', () => openModal('add'));
+            addressList?.addEventListener('click', (e) => {
+                const editBtn = e.target.closest('.btn-edit-address');
+                if (editBtn) { e.preventDefault(); openModal('edit', editBtn.closest('.address-card')); }
+            });
+        });
+    </script>
+
     @include('footer')
 
 </body>

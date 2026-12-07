@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Custom Buket - Florea</title>
     <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
@@ -516,6 +517,36 @@
 
         </div>
     </main>
+
+    <script>
+        const btnAddToCartServer = document.getElementById('btnAddToCart');
+        if (btnAddToCartServer) {
+            // capture: true -> baca ringkasan SEBELUM custom-buket.js me-reset wizard
+            btnAddToCartServer.addEventListener('click', () => {
+                if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) return;
+
+                const sizeName = document.getElementById('summarySizeName')?.textContent.trim() || 'Custom Bouquet';
+                const price = parseInt((document.getElementById('summarySubtotal')?.textContent || '0').replace(/[^\d]/g, ''), 10) || 0;
+                const flowerCount = document.getElementById('summaryFlowerCount')?.textContent.trim() || '';
+                const wrapper = document.getElementById('summaryWrapperName')?.textContent.trim() || '';
+                const addons = document.getElementById('summaryAddonsName')?.textContent.trim() || '';
+                const note = document.getElementById('floristNote')?.value.trim() || '';
+
+                const notes = `Ukuran: ${sizeName}; Bunga: ${flowerCount}; Wrapper: ${wrapper}; Add-on: ${addons}`
+                            + (note ? `; Catatan: ${note}` : '');
+
+                fetch('/keranjang/add-custom', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({ name: 'Custom Buket - ' + sizeName, price: price, notes: notes }),
+                });
+            }, true);
+        }
+    </script>
 
     @include('footer')
 </body>
