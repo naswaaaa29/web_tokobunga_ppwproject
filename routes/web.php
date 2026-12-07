@@ -10,6 +10,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\PricingController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -74,9 +75,22 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin-inventory/add-stock', [InventoryController::class, 'addStock'])
     ->name('admin-inventory.add-stock');
 
-    Route::get('/admin-pricing', function () {
-        return view('admin-pricing');
-    })->name('admin-pricing');
+    // Admin Pricing
+    Route::get('/admin-pricing', [PricingController::class, 'index'])
+        ->name('admin-pricing');
+
+    Route::post('/admin-pricing/update-price', [PricingController::class, 'updatePrice'])
+        ->name('admin-pricing.update-price');
+    
+    Route::post('/admin-pricing/bulk-update', [PricingController::class, 'bulkUpdate'])
+    ->name('admin-pricing.bulk-update');
+    // Promo Pricing
+    Route::post('/admin-pricing/promotions', [PricingController::class, 'savePromotion'])
+        ->name('admin-pricing.promotions.save');
+
+    Route::delete('/admin-pricing/promotions/{id}', [PricingController::class, 'deletePromotion'])
+        ->name('admin-pricing.promotions.delete');
+
 
     Route::get('/admin-orders', function () {
         return view('admin-orders');

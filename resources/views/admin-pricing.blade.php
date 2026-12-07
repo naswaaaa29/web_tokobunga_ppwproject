@@ -23,18 +23,6 @@
 <body class="admin-body">
     @include('admin-sidebar')
 
-    @php
-        $pricingItems = [
-            ['name' => 'Pink Roses Bouquet', 'category' => 'Bouquet', 'cost' => 210000, 'price' => 350000, 'discount' => 0],
-            ['name' => 'White Lily Bundle', 'category' => 'Bouquet', 'cost' => 165000, 'price' => 275000, 'discount' => 10],
-            ['name' => 'Sunflower Joy', 'category' => 'Bouquet', 'cost' => 132000, 'price' => 220000, 'discount' => 0],
-            ['name' => 'Tulip Garden Mix', 'category' => 'Bouquet', 'cost' => 186000, 'price' => 310000, 'discount' => 0],
-            ['name' => "Baby's Breath Vase", 'category' => 'Flower', 'cost' => 114000, 'price' => 190000, 'discount' => 15],
-            ['name' => 'Red Rose Dozen', 'category' => 'Flower', 'cost' => 270000, 'price' => 450000, 'discount' => 0],
-            ['name' => 'Lavender Bundle', 'category' => 'Wrapper', 'cost' => 108000, 'price' => 180000, 'discount' => 0],
-            ['name' => 'Peony Blush Box', 'category' => 'Wrapper', 'cost' => 312000, 'price' => 520000, 'discount' => 5],
-        ];
-    @endphp
 
     <main class="admin-main">
         {{-- Topbar Judul & Profil --}}
@@ -86,12 +74,17 @@
                         <tbody id="pricingTableBody">
                             @foreach ($pricingItems as $index => $item)
                                 @php
-                                    $margin = $item['price'] > 0
-                                        ? round((($item['price'] - $item['cost']) / $item['price']) * 100)
-                                        : 0;
+                                    $displayPrice = $item['final_price'] ?? $item['price'];
+                                    $displayMargin = $item['final_margin'] ?? 0;
+
+                                    $displayDiscount = ($item['promo_discount'] ?? 0) > 0
+                                        ? $item['promo_discount']
+                                        : $item['discount'];
                                 @endphp
                                 <tr
                                     data-index="{{ $index }}"
+                                    data-id="{{ $item['id'] }}"
+                                    data-type="{{ $item['type'] }}"
                                     data-name="{{ $item['name'] }}"
                                     data-category="{{ $item['category'] }}"
                                     data-cost="{{ $item['cost'] }}"
@@ -100,9 +93,11 @@
                                 >
                                     <td class="col-product">{{ $item['name'] }}</td>
                                     <td class="col-cost">Rp{{ number_format($item['cost'], 0, ',', '.') }}</td>
-                                    <td class="col-price">Rp{{ number_format($item['price'], 0, ',', '.') }}</td>
-                                    <td class="col-margin">{{ $margin }}%</td>
-                                    <td class="col-discount">{{ $item['discount'] > 0 ? $item['discount'] . '%' : '-' }}</td>
+                                    <td class="col-price">Rp{{ number_format($displayPrice, 0, ',', '.') }}</td>
+                                    <td class="col-margin">{{ $displayMargin }}%</td>
+                                    <td class="col-discount">
+                                        {{ $displayDiscount > 0 ? $displayDiscount . '%' : '-' }}
+                                    </td>
                                     <td class="col-action">
                                         <button type="button" class="btn-edit-price" title="Ubah harga">
                                             <span class="material-symbols-outlined">edit</span>
@@ -121,9 +116,13 @@
                     <h2>Atur harga massal</h2>
                     <p class="side-card-desc">Naikkan atau turunkan harga untuk satu kategori sekaligus.</p>
 
-                    <form id="bulkPriceForm" class="bulk-price-form">
+                    <form id="bulkPriceForm" class="bulk-price-form"
+                        method="POST"
+                        action="{{ route('admin-pricing.bulk-update') }}">
+
+                        @csrf
                         <div class="bulk-field">
-                            <select id="bulkCategory" required>
+                            <select id="bulkCategory" name="category" required>
                                 <option value="" selected disabled>Kategori</option>
                                 <option value="all">Semua Kategori</option>
                                 <option value="Bouquet">Bouquet</option>
@@ -137,6 +136,7 @@
                             <input
                                 type="number"
                                 id="bulkPercent"
+                                name="percent"
                                 placeholder="Perubahan (%)"
                                 step="1"
                                 min="-90"
@@ -161,22 +161,35 @@
                     </div>
 
                     <div class="promo-list" id="promoList">
-                        <div
-                            class="promo-item"
-                            data-promo-id="promo-1"
-                            data-title="Diskon Hari Ibu"
-                            data-discount="10"
-                            data-end="2026-12-22"
-                            data-products="1,4,7"
-                        >
-                            <div class="promo-item-info">
-                                <strong class="promo-name">Diskon Hari Ibu</strong>
-                                <p class="promo-meta">10% · 3 produk · berakhir 22 Des</p>
+                        @forelse ($promotions as $promotion)
+
+                            <div
+                                class="promo-item"
+                                data-promo-id="{{ $promotion->id }}"
+                                data-title="{{ $promotion->name }}"
+                                data-discount="{{ $promotion->discount_percent }}"
+                                data-end="{{ $promotion->end_date->format('Y-m-d') }}"
+                                data-products="{{ $promotion->promotionItems->map(fn($item) => $item->item_type . ':' . $item->item_id)->implode(',') }}"
+                                data-delete-url="{{ route('admin-pricing.promotions.delete', $promotion->id) }}"
+                            >
+                                <div class="promo-item-info">
+                                    <strong class="promo-name">{{ $promotion->name }}</strong>
+
+                                    <p class="promo-meta">
+                                        {{ $promotion->discount_percent }}% ·
+                                        {{ $promotion->promotionItems->count() }} produk ·
+                                        berakhir {{ $promotion->end_date->format('d M') }}
+                                    </p>
+                                </div>
+
+                                <button type="button" class="btn-edit-promo" title="Ubah promo">
+                                    <span class="material-symbols-outlined">edit</span>
+                                </button>
                             </div>
-                            <button type="button" class="btn-edit-promo" title="Ubah promo">
-                                <span class="material-symbols-outlined">edit</span>
-                            </button>
-                        </div>
+
+                        @empty
+                            <p>Belum ada promo aktif.</p>
+                        @endforelse
                     </div>
                 </section>
             </aside>
@@ -193,41 +206,79 @@
                 </button>
             </div>
 
-            <form id="editPriceForm" class="admin-modal-form">
-                <input type="hidden" id="editPriceRowIndex">
+            
+        <form id="editPriceForm" class="admin-modal-form"
+            method="POST"
+            action="{{ route('admin-pricing.update-price') }}">
+
+            @csrf
+
+            <input type="hidden" id="editPriceRowIndex">
+
+            <input type="hidden" id="editPriceItemId" name="item_id">
+            <input type="hidden" id="editPriceItemType" name="item_type">
+
+            <div class="form-group">
+                <label>Nama Produk</label>
+                <input type="text" id="editPriceProductName" readonly>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="editCostInput">Harga Modal (Rp)</label>
+                    <input
+                        type="number"
+                        id="editCostInput"
+                        name="cost_price"
+                        min="0"
+                        step="1000"
+                        required>
+                </div>
 
                 <div class="form-group">
-                    <label>Nama Produk</label>
-                    <input type="text" id="editPriceProductName" readonly>
+                    <label for="editSellInput">Harga Jual (Rp)</label>
+                    <input
+                        type="number"
+                        id="editSellInput"
+                        name="selling_price"
+                        min="0"
+                        step="1000"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label>Estimasi Margin</label>
+                    <input type="text" id="editMarginPreview" readonly>
                 </div>
 
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="editCostInput">Harga Modal (Rp)</label>
-                        <input type="number" id="editCostInput" min="0" step="1000" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editSellInput">Harga Jual (Rp)</label>
-                        <input type="number" id="editSellInput" min="0" step="1000" required>
-                    </div>
+                <div class="form-group">
+                    <label for="editDiscountInput">Diskon (%)</label>
+                    <input
+                        type="number"
+                        id="editDiscountInput"
+                        name="discount_percent"
+                        min="0"
+                        max="90"
+                        value="0"
+                        required>
                 </div>
+            </div>
 
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label>Estimasi Margin</label>
-                        <input type="text" id="editMarginPreview" readonly>
-                    </div>
-                    <div class="form-group">
-                        <label for="editDiscountInput">Diskon (%)</label>
-                        <input type="number" id="editDiscountInput" min="0" max="90" value="0" required>
-                    </div>
-                </div>
+            <div class="admin-modal-actions">
+                <button type="button"
+                    class="btn-modal-cancel"
+                    data-close-modal="editPriceModalOverlay">
+                    Batal
+                </button>
 
-                <div class="admin-modal-actions">
-                    <button type="button" class="btn-modal-cancel" data-close-modal="editPriceModalOverlay">Batal</button>
-                    <button type="submit" class="btn-modal-save">Simpan Perubahan</button>
-                </div>
-            </form>
+                <button type="submit" class="btn-modal-save">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+
         </div>
     </div>
 
@@ -242,23 +293,34 @@
                 </button>
             </div>
 
-            <form id="promoForm" class="admin-modal-form">
-                <input type="hidden" id="editPromoId">
+            <form id="promoForm" class="admin-modal-form"
+                method="POST"
+                action="{{ route('admin-pricing.promotions.save') }}">
 
-                <div class="form-group">
-                    <label for="promoNameInput">Nama Promo</label>
-                    <input type="text" id="promoNameInput" placeholder="Contoh: Diskon Akhir Tahun" required>
-                </div>
+                @csrf
+                <input type="hidden" id="editPromoId" name="promo_id">
+
+                <input
+                    type="text"
+                    id="promoNameInput"
+                    name="name"
+                    placeholder="Contoh: Diskon Akhir Tahun"
+                    required>
 
                 <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="promoDiscountInput">Diskon (%)</label>
-                        <input type="number" id="promoDiscountInput" min="1" max="90" value="10" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="promoEndInput">Tanggal Berakhir</label>
-                        <input type="date" id="promoEndInput" required>
-                    </div>
+                    <input
+                        type="number"
+                        id="promoDiscountInput"
+                        name="discount_percent"
+                        min="1"
+                        max="90"
+                        value="10"
+                        required>
+                    <input
+                        type="date"
+                        id="promoEndInput"
+                        name="end_date"
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -276,5 +338,15 @@
             </form>
         </div>
     </div>
+    <form
+        id="deletePromoForm"
+        method="POST"
+        action=""
+        hidden>
+
+        @csrf
+        @method('DELETE')
+
+    </form>
 </body>
 </html>

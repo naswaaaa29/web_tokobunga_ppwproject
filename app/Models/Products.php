@@ -21,6 +21,8 @@ class Products extends Model
         'category',
         'status',
         'is_available',
+        'cost_price',
+        'discount_percent',
     ];
 
     public function orderDetails(): HasMany

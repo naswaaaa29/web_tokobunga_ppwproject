@@ -12,5 +12,8 @@ class InventoryItem extends Model
         'stock',
         'min_stock',
         'unit',
+        'cost_price',
+        'selling_price',
+        'discount_percent',
     ];
 }
