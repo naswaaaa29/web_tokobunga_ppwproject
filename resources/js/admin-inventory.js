@@ -87,33 +87,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Simpan item stok baru ke baris paling atas tabel
-    addStockForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('newStockName').value.trim();
-        const category = document.getElementById('newStockCategory').value;
-        const stock = Number(document.getElementById('newStockQty').value);
-        const minStock = Number(document.getElementById('newStockMin').value);
-        const status = getStatusInfo(stock, minStock);
-        const newIndex = tableBody.querySelectorAll('tr').length;
-
-        const tr = document.createElement('tr');
-        tr.dataset.index = newIndex;
-        tr.dataset.name = name;
-        tr.dataset.category = category;
-        tr.dataset.stock = stock;
-        tr.dataset.min = minStock;
-
-        tr.innerHTML = `
-            <td class="col-product">${name}</td>
-            <td>${category}</td>
-            <td class="col-stock">${stock}</td>
-            <td class="col-min">${minStock}</td>
-            <td class="col-status"><span class="stock-pill ${status.cls}">${status.text}</span></td>
-            <td class="col-action"><button type="button" class="btn-restock">Restock</button></td>
-        `;
-
-        tableBody.prepend(tr);
-        recalculateSummary();
-        addStockOverlay.classList.remove('open');
-    });
+  
 });

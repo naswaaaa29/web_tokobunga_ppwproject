@@ -67,28 +67,51 @@ class InventoryController extends Controller
 
         return view('admin-inventory', compact(
             'stockItems',
-            'stockSummary'
+            'stockSummary',
+            'products'
         ));
     }
-    public function restock(Request $request)
+    public function addStock(Request $request)
     {
-        $request->validate([
-            'id' => 'required',
-            'type' => 'required|in:product,material',
-            'quantity' => 'required|integer|min:1',
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'category' => 'required|in:Bouquet,Flower,Wrapper',
+            'stock' => 'required|integer|min:0',
+            'min_stock' => 'required|integer|min:0',
         ]);
 
-        if ($request->type === 'product') {
-            $item = Products::where('id_product', $request->id)->firstOrFail();
-        } else {
-            $item = InventoryItem::findOrFail($request->id);
-        }
+        if ($validated['category'] === 'Bouquet') {
 
-        $item->stock += $request->quantity;
-        $item->save();
+            // Cari produk yang sudah ada di Catalog berdasarkan nama
+            $item = Products::where('name_product', $validated['name'])->first();
+
+            if (!$item) {
+                return back()
+                    ->withErrors([
+                        'name' => 'Nama Bouquet harus sama dengan nama produk di Catalog.'
+                    ])
+                    ->withInput();
+            }
+
+            // Perbarui stok produk yang sudah ada
+            $item->stock = $validated['stock'];
+            $item->min_stock = $validated['min_stock'];
+            $item->save();
+
+        } else {
+
+            // Tambahkan bahan baku baru
+            InventoryItem::create([
+                'name' => $validated['name'],
+                'category' => $validated['category'],
+                'stock' => $validated['stock'],
+                'min_stock' => $validated['min_stock'],
+                'unit' => 'pcs',
+            ]);
+        }
 
         return redirect()
             ->route('admin-inventory')
-            ->with('success', 'Stok berhasil ditambahkan!');
+            ->with('success', 'Stok berhasil disimpan!');
     }
 }

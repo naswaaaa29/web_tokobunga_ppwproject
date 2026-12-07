@@ -169,16 +169,26 @@
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
+          
+            <form id="addStockForm" class="admin-modal-form"
+                method="POST"
+                action="{{ route('admin-inventory.add-stock') }}">
 
-            <form id="addStockForm" class="admin-modal-form">
+                @csrf
+
                 <div class="form-group">
                     <label for="newStockName">Nama Produk</label>
-                    <input type="text" id="newStockName" placeholder="Contoh: Coral Charm Peony" required>
+                    <input
+                        type="text"
+                        id="newStockName"
+                        name="name"
+                        placeholder="Contoh: Coral Charm Peony"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label for="newStockCategory">Kategori</label>
-                    <select id="newStockCategory">
+                    <select id="newStockCategory" name="category" required>
                         <option value="Bouquet">Bouquet</option>
                         <option value="Flower">Flower</option>
                         <option value="Wrapper">Wrapper</option>
@@ -188,17 +198,36 @@
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="newStockQty">Stok Awal</label>
-                        <input type="number" id="newStockQty" min="0" value="15" required>
+                        <input
+                            type="number"
+                            id="newStockQty"
+                            name="stock"
+                            min="0"
+                            value="15"
+                            required>
                     </div>
+
                     <div class="form-group">
                         <label for="newStockMin">Min. Stok</label>
-                        <input type="number" id="newStockMin" min="1" value="10" required>
+                        <input
+                            type="number"
+                            id="newStockMin"
+                            name="min_stock"
+                            min="0"
+                            value="10"
+                            required>
                     </div>
                 </div>
 
                 <div class="admin-modal-actions">
-                    <button type="button" class="btn-modal-cancel" data-close-modal="addStockModalOverlay">Batal</button>
-                    <button type="submit" class="btn-modal-save">Tambah ke Daftar</button>
+                    <button type="button" class="btn-modal-cancel"
+                        data-close-modal="addStockModalOverlay">
+                        Batal
+                    </button>
+
+                    <button type="submit" class="btn-modal-save">
+                        Tambah ke Daftar
+                    </button>
                 </div>
             </form>
         </div>

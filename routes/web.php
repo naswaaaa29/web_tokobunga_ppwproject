@@ -71,6 +71,8 @@ Route::middleware('admin')->group(function () {
     ->name('admin-inventory');
     Route::post('/admin-inventory/restock', [InventoryController::class, 'restock'])
     ->name('admin-inventory.restock');
+    Route::post('/admin-inventory/add-stock', [InventoryController::class, 'addStock'])
+    ->name('admin-inventory.add-stock');
 
     Route::get('/admin-pricing', function () {
         return view('admin-pricing');
