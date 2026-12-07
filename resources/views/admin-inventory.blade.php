@@ -184,14 +184,54 @@
             </div>
 
             <form id="addStockForm" class="admin-modal-form">
+                <input type="hidden" id="newStockProductId" name="product_id">
+
                 <div class="form-group">
                     <label for="newStockName">Nama Produk</label>
-                    <input type="text" id="newStockName" placeholder="Contoh: Coral Charm Peony" required>
+                    <div class="product-combobox" id="productCombobox">
+                        <input
+                            type="text"
+                            id="newStockName"
+                            name="product_name"
+                            placeholder="Ketik atau pilih produk..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="button" class="combobox-toggle-btn" id="comboboxToggleBtn" aria-label="Tampilkan daftar produk">
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </button>
+
+                        <ul class="combobox-dropdown" id="productComboboxList">
+                            @isset($availableProducts)
+                                @foreach ($availableProducts as $product)
+                                    <li
+                                        class="combobox-option"
+                                        data-id="{{ $product->id }}"
+                                        data-name="{{ $product->name }}"
+                                    >
+                                        {{ $product->name }}
+                                    </li>
+                                @endforeach
+                            @else
+                                @foreach ($stockItems as $idx => $item)
+                                    <li
+                                        class="combobox-option"
+                                        data-id="{{ $idx + 1 }}"
+                                        data-name="{{ $item['name'] }}"
+                                    >
+                                        {{ $item['name'] }}
+                                    </li>
+                                @endforeach
+                            @endisset
+                            <li class="combobox-empty" id="comboboxEmptyMsg">Produk tidak ditemukan</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="newStockCategory">Kategori</label>
-                    <select id="newStockCategory">
+                    <select id="newStockCategory" name="category" required>
+                        <option value="" disabled selected>Pilih kategori...</option>
                         <option value="Bouquet">Bouquet</option>
                         <option value="Flower">Flower</option>
                         <option value="Wrapper">Wrapper</option>
@@ -201,11 +241,11 @@
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="newStockQty">Stok Awal</label>
-                        <input type="number" id="newStockQty" min="0" value="15" required>
+                        <input type="number" id="newStockQty" name="stock" min="0" value="15" required>
                     </div>
                     <div class="form-group">
                         <label for="newStockMin">Min. Stok</label>
-                        <input type="number" id="newStockMin" min="1" value="10" required>
+                        <input type="number" id="newStockMin" name="min_stock" min="1" value="10" required>
                     </div>
                 </div>
 

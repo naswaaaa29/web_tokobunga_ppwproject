@@ -6,13 +6,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const restockForm = document.getElementById('restockForm');
     const addStockForm = document.getElementById('addStockForm');
 
+    const productCombobox = document.getElementById('productCombobox');
+    const newStockNameInput = document.getElementById('newStockName');
+    const newStockProductIdInput = document.getElementById('newStockProductId');
+    const newStockCategorySelect = document.getElementById('newStockCategory');
+    const comboboxToggleBtn = document.getElementById('comboboxToggleBtn');
+    const comboboxList = document.getElementById('productComboboxList');
+    const comboboxEmptyMsg = document.getElementById('comboboxEmptyMsg');
+
     const summaryTotalEl = document.getElementById('summaryTotal');
     const summaryLowEl = document.getElementById('summaryLow');
     const summaryEmptyEl = document.getElementById('summaryEmpty');
     const summaryRestockEl = document.getElementById('summaryRestock');
 
-    const baseExtraProducts = 40; 
-    
+    const baseExtraProducts = 40;
+
     function getStatusInfo(stock, minStock) {
         if (stock === 0) return { cls: 'out', text: 'Habis' };
         if (stock <= minStock) return { cls: 'low', text: 'Stok tipis' };
@@ -40,17 +48,105 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryRestockEl.textContent = lowCount + emptyCount + 1;
     }
 
+    // --- Logika Searchable Dropdown Produk ---
+    const optionItems = comboboxList ? Array.from(comboboxList.querySelectorAll('.combobox-option')) : [];
+
+    function openCombobox() {
+        productCombobox?.classList.add('open');
+    }
+
+    function closeCombobox() {
+        productCombobox?.classList.remove('open');
+    }
+
+    function filterComboboxOptions(keyword = '') {
+        const query = keyword.trim().toLowerCase();
+        let visibleCount = 0;
+
+        optionItems.forEach((opt) => {
+            const name = (opt.dataset.name || '').toLowerCase();
+            const match = name.includes(query);
+            opt.style.display = match ? 'block' : 'none';
+            if (match) visibleCount++;
+        });
+
+        if (comboboxEmptyMsg) {
+            comboboxEmptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    function selectComboboxOption(opt) {
+        newStockNameInput.value = opt.dataset.name || '';
+        newStockProductIdInput.value = opt.dataset.id || '';
+        newStockNameInput.setCustomValidity('');
+        optionItems.forEach((item) => item.classList.toggle('selected', item === opt));
+        closeCombobox();
+    }
+
+    function matchExactOption() {
+        const typed = newStockNameInput.value.trim().toLowerCase();
+        const matched = optionItems.find((opt) => (opt.dataset.name || '').trim().toLowerCase() === typed);
+
+        if (matched) {
+            newStockProductIdInput.value = matched.dataset.id || '';
+            newStockNameInput.setCustomValidity('');
+            optionItems.forEach((item) => item.classList.toggle('selected', item === matched));
+            return matched;
+        }
+
+        newStockProductIdInput.value = '';
+        optionItems.forEach((item) => item.classList.remove('selected'));
+        return null;
+    }
+
+    newStockNameInput?.addEventListener('focus', () => {
+        filterComboboxOptions(newStockNameInput.value);
+        openCombobox();
+    });
+
+    newStockNameInput?.addEventListener('input', () => {
+        filterComboboxOptions(newStockNameInput.value);
+        matchExactOption();
+        openCombobox();
+    });
+
+    comboboxToggleBtn?.addEventListener('click', () => {
+        if (productCombobox?.classList.contains('open')) {
+            closeCombobox();
+        } else {
+            filterComboboxOptions('');
+            openCombobox();
+            newStockNameInput?.focus();
+        }
+    });
+
+    comboboxList?.addEventListener('click', (e) => {
+        const opt = e.target.closest('.combobox-option');
+        if (!opt) return;
+        selectComboboxOption(opt);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (productCombobox && !productCombobox.contains(e.target)) {
+            closeCombobox();
+        }
+    });
+
     // Tutup modal lewat tombol batal/X atau klik area gelap
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-close-modal');
             document.getElementById(targetId)?.classList.remove('open');
+            closeCombobox();
         });
     });
 
     [restockOverlay, addStockOverlay].forEach((overlay) => {
         overlay?.addEventListener('click', (e) => {
-            if (e.target === overlay) overlay.classList.remove('open');
+            if (e.target === overlay) {
+                overlay.classList.remove('open');
+                closeCombobox();
+            }
         });
     });
 
@@ -96,14 +192,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // Klik tombol "+ Tambah stok"
     document.getElementById('openAddStockModalBtn').addEventListener('click', () => {
         addStockForm.reset();
+        newStockProductIdInput.value = '';
+        newStockCategorySelect.value = '';
+        newStockNameInput.setCustomValidity('');
+        optionItems.forEach((item) => {
+            item.classList.remove('selected');
+            item.style.display = 'block';
+        });
+        if (comboboxEmptyMsg) comboboxEmptyMsg.style.display = 'none';
+        closeCombobox();
         addStockOverlay.classList.add('open');
     });
 
     // Simpan item stok baru ke baris paling atas tabel
     addStockForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('newStockName').value.trim();
-        const category = document.getElementById('newStockCategory').value;
+        const matched = matchExactOption();
+        if (!matched) {
+            newStockNameInput.setCustomValidity('Pilih nama produk yang tersedia di daftar.');
+            newStockNameInput.reportValidity();
+            openCombobox();
+            return;
+        }
+
+        const productId = matched.dataset.id;
+        const name = matched.dataset.name.trim();
+        const category = newStockCategorySelect.value;
         const stock = Number(document.getElementById('newStockQty').value);
         const minStock = Number(document.getElementById('newStockMin').value);
         const status = getStatusInfo(stock, minStock);
@@ -111,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tr = document.createElement('tr');
         tr.dataset.index = newIndex;
+        tr.dataset.productId = productId;
         tr.dataset.name = name;
         tr.dataset.category = category;
         tr.dataset.stock = stock;
@@ -127,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tableBody.prepend(tr);
         recalculateSummary();
+        closeCombobox();
         addStockOverlay.classList.remove('open');
     });
 });
