@@ -68,50 +68,73 @@ class InventoryController extends Controller
         return view('admin-inventory', compact(
             'stockItems',
             'stockSummary',
-            'products'
+            'products',
+            'inventoryItems'
         ));
     }
-    public function addStock(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'category' => 'required|in:Bouquet,Flower,Wrapper',
-            'stock' => 'required|integer|min:0',
-            'min_stock' => 'required|integer|min:0',
-        ]);
+   public function addStock(Request $request)
+        {
+            $validated = $request->validate([
+                'category' => 'required|in:Bouquet,Flower,Wrapper',
+                'stock' => 'required|integer|min:0',
+                'min_stock' => 'required|integer|min:0',
+            ]);
 
-        if ($validated['category'] === 'Bouquet') {
+            if ($validated['category'] === 'Bouquet') {
 
-            // Cari produk yang sudah ada di Catalog berdasarkan nama
-            $item = Products::where('name_product', $validated['name'])->first();
+                // Mengambil produk berdasarkan ID dari searchable dropdown
+                $request->validate([
+                    'product_id' => 'required|exists:products,id_product',
+                ]);
 
-            if (!$item) {
-                return back()
-                    ->withErrors([
-                        'name' => 'Nama Bouquet harus sama dengan nama produk di Catalog.'
-                    ])
-                    ->withInput();
+                $item = Products::where(
+                    'id_product',
+                    $request->product_id
+                )->firstOrFail();
+
+                $item->stock = $validated['stock'];
+                $item->min_stock = $validated['min_stock'];
+                $item->save();
+
+            } else {
+
+                // Menambahkan Flower atau Wrapper baru
+                $request->validate([
+                    'name' => 'required|string|max:100',
+                ]);
+
+                InventoryItem::create([
+                    'name' => $request->name,
+                    'category' => $validated['category'],
+                    'stock' => $validated['stock'],
+                    'min_stock' => $validated['min_stock'],
+                    'unit' => 'pcs',
+                ]);
             }
 
-            // Perbarui stok produk yang sudah ada
-            $item->stock = $validated['stock'];
-            $item->min_stock = $validated['min_stock'];
+            return redirect()
+                ->route('admin-inventory')
+                ->with('success', 'Stok berhasil disimpan!');
+        }
+    public function restock(Request $request)
+        {
+            $request->validate([
+                'id' => 'required',
+                'type' => 'required|in:product,material',
+                'quantity' => 'required|integer|min:1',
+            ]);
+
+            if ($request->type === 'product') {
+                $item = Products::where('id_product', $request->id)->firstOrFail();
+            } else {
+                $item = InventoryItem::findOrFail($request->id);
+            }
+
+            $item->stock += $request->quantity;
             $item->save();
 
-        } else {
-
-            // Tambahkan bahan baku baru
-            InventoryItem::create([
-                'name' => $validated['name'],
-                'category' => $validated['category'],
-                'stock' => $validated['stock'],
-                'min_stock' => $validated['min_stock'],
-                'unit' => 'pcs',
-            ]);
+            return redirect()
+                ->route('admin-inventory')
+                ->with('success', 'Stok berhasil ditambahkan!');
         }
-
-        return redirect()
-            ->route('admin-inventory')
-            ->with('success', 'Stok berhasil disimpan!');
-    }
 }

@@ -170,22 +170,60 @@
                 </button>
             </div>
           
+          
             <form id="addStockForm" class="admin-modal-form"
                 method="POST"
                 action="{{ route('admin-inventory.add-stock') }}">
 
                 @csrf
 
-                <div class="form-group">
-                    <label for="newStockName">Nama Produk</label>
-                    <input
-                        type="text"
-                        id="newStockName"
-                        name="name"
-                        placeholder="Contoh: Coral Charm Peony"
-                        required>
-                </div>
+                <input type="hidden" id="newStockProductId" name="product_id">
 
+                <!-- Nama Produk Bouquet: searchable dropdown -->
+               <!-- Searchable Dropdown Semua Kategori -->
+            <div class="form-group">
+                <label for="newStockName">Nama Produk</label>
+
+                <input
+                    type="text"
+                    id="newStockName"
+                    name="product_name"
+                    list="productOptions"
+                    placeholder="Ketik atau pilih produk..."
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="hidden"
+                    id="newStockProductId"
+                    name="item_id"
+                >
+
+                <datalist id="productOptions">
+
+                    <!-- Produk Bouquet dari tabel products -->
+                    @foreach ($products as $product)
+                        <option
+                            value="{{ $product->name_product }}"
+                            data-id="{{ $product->id_product }}"
+                            data-category="Bouquet">
+                        </option>
+                    @endforeach
+
+                    <!-- Flower dan Wrapper dari inventory_items -->
+                    @foreach ($inventoryItems as $item)
+                        <option
+                            value="{{ $item->name }}"
+                            data-id="{{ $item->id }}"
+                            data-category="{{ $item->category }}">
+                        </option>
+                    @endforeach
+
+                </datalist>
+            </div>
+
+                <!-- Kategori -->
                 <div class="form-group">
                     <label for="newStockCategory">Kategori</label>
                     <select id="newStockCategory" name="category" required>
@@ -195,6 +233,7 @@
                     </select>
                 </div>
 
+                <!-- Stok -->
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="newStockQty">Stok Awal</label>
@@ -204,7 +243,8 @@
                             name="stock"
                             min="0"
                             value="15"
-                            required>
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
@@ -215,12 +255,14 @@
                             name="min_stock"
                             min="0"
                             value="10"
-                            required>
+                            required
+                        >
                     </div>
                 </div>
 
                 <div class="admin-modal-actions">
-                    <button type="button" class="btn-modal-cancel"
+                    <button type="button"
+                        class="btn-modal-cancel"
                         data-close-modal="addStockModalOverlay">
                         Batal
                     </button>
