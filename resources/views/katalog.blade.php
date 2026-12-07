@@ -127,7 +127,6 @@
         <nav class="pagination-bar" id="pagination-bar"></nav>
     </main>
 
-    @include('footer')
     <script>
         document.addEventListener('click', (e) => {
             const addBtn = e.target.closest('.btn-add-cart');
@@ -147,8 +146,19 @@
                     'Accept': 'application/json',
                 },
                 body: JSON.stringify({ qty }),
-            });
+            })
+            .then(r => r.json())
+            .then(d => {
+                const badge = document.querySelector('.cart-badge');
+                if (badge && typeof d.count !== 'undefined') {
+                    badge.textContent = d.count;
+                    badge.style.display = d.count > 0 ? '' : 'none';
+                }
+            })
+            .catch(() => {});
         });
     </script>
+    
+    @include('footer')
 </body>
 </html>

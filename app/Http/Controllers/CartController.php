@@ -39,7 +39,7 @@ class CartController extends Controller
             ]);
         }
 
-        return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->sum('qty')]);
+        return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->count()]);
     }
 
     public function addCustom(Request $request)
@@ -57,7 +57,7 @@ class CartController extends Controller
             'img' => null, 'qty' => 1, 'notes' => $validated['notes'] ?? null,
         ]);
 
-        return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->sum('qty')]);
+        return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->count()]);
     }
 
     public function checkout(Request $request)
