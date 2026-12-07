@@ -1,3 +1,4 @@
+@php $u = Auth::user(); @endphp
 <header>
     <nav class="navbar">
         <div class="navbar-left">
@@ -14,12 +15,17 @@
         <div class="nav-drawer" id="navDrawer">
             <!-- Header Profil Khusus Mobile -->
             <div class="mobile-user-header">
-                <span class="user-avatar">
-                    {{ strtoupper(substr(Auth::user()->name ?? 'N', 0, 1)) }}
+                <span class="user-avatar"
+                    @if ($u && $u->photo)
+                        style="background-image:url('{{ asset('images/' . $u->photo) }}');background-size:cover;background-position:center;"
+                    @endif>
+                    @if (!$u || !$u->photo)
+                        {{ strtoupper(substr($u->name ?? 'N', 0, 1)) }}
+                    @endif
                 </span>
                 <div class="mobile-user-info">
-                    <span class="mobile-user-name">{{ Auth::user()->name ?? 'Nama' }}</span>
-                    <span class="mobile-user-email">{{ Auth::user()->email ?? 'email@email.com' }}</span>
+                    <span class="mobile-user-name">{{ $u->name ?? 'Nama' }}</span>
+                    <span class="mobile-user-email">{{ $u->email ?? 'email@email.com' }}</span>
                 </div>
             </div>
 
@@ -60,10 +66,15 @@
 
             <div class="user-dropdown" id="userDropdown">
                 <button type="button" class="dropdown-btn" id="userDropdownBtn">
-                    <span class="user-avatar">
-                        {{ strtoupper(substr(Auth::user()->name ?? 'N', 0, 1)) }}
+                    <span class="user-avatar"
+                        @if ($u && $u->photo)
+                            style="background-image:url('{{ asset('images/' . $u->photo) }}');background-size:cover;background-position:center;"
+                        @endif>
+                        @if (!$u || !$u->photo)
+                            {{ strtoupper(substr($u->name ?? 'N', 0, 1)) }}
+                        @endif
                     </span>
-                    <span class="user-name">{{ Auth::user()->name ?? 'Nama' }}</span>
+                    <span class="user-name">{{ $u->name ?? 'Nama' }}</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
 
