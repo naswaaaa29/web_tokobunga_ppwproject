@@ -149,49 +149,6 @@
                         <p class="bulk-feedback" id="bulkFeedback"></p>
                     </form>
                 </section>
-
-                {{-- Kartu Promo Aktif --}}
-                <section class="pricing-side-card">
-                    <div class="side-card-header">
-                        <h2>Promo aktif</h2>
-                        <button type="button" class="btn-add-promo" id="openAddPromoBtn">
-                            <span class="material-symbols-outlined">add</span>
-                            <span>Tambah</span>
-                        </button>
-                    </div>
-
-                    <div class="promo-list" id="promoList">
-                        @forelse ($promotions as $promotion)
-
-                            <div
-                                class="promo-item"
-                                data-promo-id="{{ $promotion->id }}"
-                                data-title="{{ $promotion->name }}"
-                                data-discount="{{ $promotion->discount_percent }}"
-                                data-end="{{ $promotion->end_date->format('Y-m-d') }}"
-                                data-products="{{ $promotion->promotionItems->map(fn($item) => $item->item_type . ':' . $item->item_id)->implode(',') }}"
-                                data-delete-url="{{ route('admin-pricing.promotions.delete', $promotion->id) }}"
-                            >
-                                <div class="promo-item-info">
-                                    <strong class="promo-name">{{ $promotion->name }}</strong>
-
-                                    <p class="promo-meta">
-                                        {{ $promotion->discount_percent }}% ·
-                                        {{ $promotion->promotionItems->count() }} produk ·
-                                        berakhir {{ $promotion->end_date->format('d M') }}
-                                    </p>
-                                </div>
-
-                                <button type="button" class="btn-edit-promo" title="Ubah promo">
-                                    <span class="material-symbols-outlined">edit</span>
-                                </button>
-                            </div>
-
-                        @empty
-                            <p>Belum ada promo aktif.</p>
-                        @endforelse
-                    </div>
-                </section>
             </aside>
         </div>
     </main>
