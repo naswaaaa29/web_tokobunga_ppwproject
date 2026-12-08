@@ -147,13 +147,6 @@
                                 <span>Metode lainnya</span>
                             </div>
                             <div class="payment-options">
-                                <label class="payment-option">
-                                    <input type="radio" name="metode_pembayaran" value="qris">
-                                    <div class="option-card">
-                                        <span class="check-badge"><span class="material-symbols-outlined">check</span></span>
-                                        <img src="{{ asset('images/qris-logo.svg') }}" alt="QRIS">
-                                    </div>
-                                </label>
 
                                 <label class="payment-option">
                                     <input type="radio" name="metode_pembayaran" value="credit_card">
@@ -188,18 +181,6 @@
                         <div class="summary-total">
                             <span>Total</span>
                             <strong class="total-amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</strong>
-                        </div>
-                    </div>
-
-                    <!-- Card Kode Promo -->
-                    <div class="card-box">
-                        <div class="promo-title">
-                            <span class="material-symbols-outlined">sell</span>
-                            <span>Kode Promo (Opsional)</span>
-                        </div>
-                        <div class="promo-input-group">
-                            <input type="text" name="kode_promo" placeholder="Masukkan kode promo">
-                            <button type="button" class="btn-gunakan">Gunakan</button>
                         </div>
                     </div>
 

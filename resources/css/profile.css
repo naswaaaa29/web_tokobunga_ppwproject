@@ -491,53 +491,6 @@
     cursor: pointer;
 }
 
-/* ===== TAB 4: KEAMANAN ===== */
-.security-notice {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    color: #4A3840;
-}
-
-.security-notice .notice-icon {
-    font-size: 20px;
-    color: #F59E0B;
-}
-
-.device-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 8px;
-    border-bottom: 1px solid #F3E5EB;
-}
-
-.device-icon {
-    font-size: 46px;
-    color: #D81B60;
-    font-variation-settings: 'wght' 300;
-}
-
-.device-info h4 {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 4px;
-}
-
-.device-ip {
-    font-size: 12.5px;
-    color: #6E5D65;
-    margin: 0 0 8px;
-}
-
-.security-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-}
-
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
     .biodata-layout {

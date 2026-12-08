@@ -173,6 +173,7 @@ hr{
 .forgot-password{
     display: flex;
     justify-content: flex-end;
+    margin: 32px 0 16px;
 }
 
 .btn-submit {
