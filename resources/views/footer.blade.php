@@ -14,7 +14,7 @@
             </a>
 
             <p class="footer-tagline">
-                [Tagline toko]. Pesan buket siap kirim atau rancang sendiri buketmu.
+                Pesan buket siap kirim atau rancang sendiri buketmu.
             </p>
 
             <div class="social-links">
@@ -64,19 +64,19 @@
             <ul class="footer-contact">
                 <li>
                     <span class="material-symbols-outlined contact-icon">location_on</span>
-                    <span>[Alamat toko]</span>
+                    <span>Jl. Melati No.1, Jakarta</span>
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">call</span>
-                    <span>[Nomor WhatsApp]</span>
+                    <span>081200000001</span>
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">schedule</span>
-                    <span>[Jam buka]</span>
+                    <span>08:00 - 17:00</span>
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">mail</span>
-                    <span>[Email toko]</span>
+                    <span>florea@tokobunga.com</span>
                 </li>
             </ul>
         </div>
