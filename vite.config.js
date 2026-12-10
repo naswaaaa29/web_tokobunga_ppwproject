@@ -16,6 +16,8 @@ export default defineConfig({
                 'resources/js/auth.js',
                 'resources/css/katalog.css',
                 'resources/js/katalog.js',
+                'resources/css/keranjang.css',
+                'resources/js/keranjang.js',
                 // 'resources/css/pemesanan.css',
                 // 'resources/js/pemesanan.js',
                 'resources/css/404.css',

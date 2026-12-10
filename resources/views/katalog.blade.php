@@ -63,11 +63,13 @@
         <div class="bouquet-grid" id="bouquet-list">
             @foreach ($products as $item)
                 @php
-                    $isOut = $item->status === 'out';
-                    $badgeLabel = match ($item->status) {
-                        'out' => 'Stok habis', 'low' => 'Stok terbatas',
-                        'best' => 'Best seller', default => 'Stok Tersedia',
-                    };
+                    $isOut = !$item->is_available || $item->status === 'out';
+                    $badgeLabel = match (true) {
+                            $isOut => 'Stok habis',
+                            $item->status === 'low' => 'Stok terbatas',
+                            $item->status === 'best' => 'Best seller',
+                            default => 'Stok Tersedia',
+                        };
                 @endphp
                 <article
                     class="bouquet-card {{ $isOut ? 'is-out' : '' }}"

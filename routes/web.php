@@ -16,9 +16,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/beranda', function () {
-    return view('beranda');
-});
+Route::get('/beranda', [CatalogController::class, 'home'])
+    ->name('beranda');
 
 Route::get('/signup', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/signup', [AuthController::class, 'register']);
