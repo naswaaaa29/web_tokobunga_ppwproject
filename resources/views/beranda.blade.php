@@ -167,49 +167,53 @@
 
         <div class="faq-list">
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Bagaimana cara memesan buket?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Bagaimana cara memesan buket?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Kamu bisa memilih buket siap kirim melalui menu Katalog atau merancang sendiri di menu Custom Buket, lalu menambahkannya ke keranjang. Setelah masuk ke akunmu, lengkapi detail pemesanan, tulis isi kartu ucapan jika diperlukan, pilih metode pengambilan/pengiriman, dan selesaikan pembayaran.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Apakah buket bisa diambil di toko?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Apakah buket bisa diambil di toko?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Bisa. Saat proses pemesanan di halaman keranjang belanja, kamu dapat memilih opsi Ambil di Toko sesuai jadwal yang tersedia, atau memilih layanan Pengiriman ke alamat tujuan yang tersimpan pada menu Daftar Alamat di profilmu.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Berapa lama buket dikerjakan?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Berapa lama buket dikerjakan?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Untuk buket pada Katalog yang berstatus Stok Tersedia, pesanan diproses pada hari yang sama setelah pembayaran terverifikasi. Sementara itu, untuk pesanan Custom Buket atau pesanan dalam jumlah banyak membutuhkan waktu pengerjaan sekitar 2–4 hari tergantung tingkat kerumitan rangkaian.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Bagaimana cara melihat status pesananku?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Bagaimana cara melihat status pesananku?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Setelah daftar dan masuk ke akun Florea, buka menu Pesananku pada navigasi atas. Di halaman tersebut kamu dapat memantau status pesananmu secara berkala, mulai dari Menunggu Pembayaran, Sedang Berlangsung (diproses/dikirim), hingga melihat rincian transaksi sebelumnya di tab Riwayat Pemesanan.
                     </p>
                 </div>
             </div>
