@@ -44,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/alamat', [AddressController::class, 'store'])->name('address.store');
     Route::put('/profile/alamat/{id}', [AddressController::class, 'update'])->name('address.update');
     Route::delete('/profile/alamat/{id}', [AddressController::class, 'destroy'])->name('address.destroy');
+    Route::delete('/keranjang/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 
     // Keranjang
     Route::get('/keranjang', [CartController::class, 'index'])->name('keranjang');

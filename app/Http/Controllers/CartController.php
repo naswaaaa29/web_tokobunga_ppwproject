@@ -76,4 +76,13 @@ class CartController extends Controller
 
         return redirect()->route('pembayaran');
     }
+
+    public function remove(string $id)
+    {
+        $uid = Auth::id();
+        Cart::where('id_user', $uid)->where('id', $id)->delete();
+
+        return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->count()]);
+    }
+
 }

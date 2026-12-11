@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Keranjang & Pemesanan - Florea</title>
     <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
@@ -355,6 +356,32 @@
                 form.submit();
             });
         });
+
+        document.addEventListener('click', (e) => {
+            const delBtn = e.target.closest('.delete-item');
+            if (!delBtn) return;
+
+            const item = delBtn.closest('.cart-item');
+            const cid = item?.dataset.cartId;
+            if (!cid) return;
+
+            fetch(`/keranjang/remove/${cid}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json',
+                },
+            })
+            .then(r => r.json())
+            .then(d => {
+                const badge = document.querySelector('.cart-badge');
+                if (badge && typeof d.count !== 'undefined') {
+                    badge.textContent = d.count;
+                    badge.style.display = d.count > 0 ? '' : 'none';
+                }
+            })
+            .catch(() => {});
+        }, true);
     </script>
 
     @include('footer')
