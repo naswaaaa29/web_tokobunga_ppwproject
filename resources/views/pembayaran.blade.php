@@ -51,6 +51,18 @@
                                 </div>
                             </div>
                         @endforeach
+
+                        @if ($giftCount > 0)
+                            <div class="detail-item">
+                                <div class="detail-thumb">
+                                    <span class="material-symbols-outlined" style="font-size:28px;color:#D81B60;">redeem</span>
+                                </div>
+                                <div class="detail-info">
+                                    <h3>Kartu Ucapan &times; {{ $giftCount }}</h3>
+                                    <p class="detail-price">Rp {{ number_format($giftTotal, 0, ',', '.') }}</p>
+                                </div>
+                            </div>
+                        @endif
                     </div>
 
                     <!-- Card Pilih Metode Pembayaran -->
@@ -178,9 +190,24 @@
                             @endforeach
                         </div>
                         <div class="card-divider"></div>
+                        <div class="summary-list">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <strong>Rp {{ number_format($subtotal, 0, ',', '.') }}</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Kartu Ucapan &times; {{ $giftCount }}</span>
+                                <strong>Rp {{ number_format($giftTotal, 0, ',', '.') }}</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkos Kirim</span>
+                                <strong>Rp {{ number_format($shipping, 0, ',', '.') }}</strong>
+                            </div>
+                        </div>
+                        <div class="card-divider"></div>
                         <div class="summary-total">
                             <span>Total</span>
-                            <strong class="total-amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</strong>
+                            <strong class="total-amount">Rp {{ number_format($total, 0, ',', '.') }}</strong>
                         </div>
                     </div>
 

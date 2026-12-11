@@ -18,6 +18,22 @@
         'resources/js/global.js',
         'resources/js/keranjang.js'
     ])
+
+    {{-- Guard: kalau isi keranjang berubah (habis order / dikosongin lalu isi baru),
+         buang draft form & kartu ucapan lama di localStorage SEBELUM keranjang.js restore --}}
+    @php $cartSig = $cart->pluck('id')->sort()->implode('-'); @endphp
+    <script>
+    (function () {
+        try {
+            var sig = @json($cartSig);
+            if (localStorage.getItem('floreaCartSig') !== sig) {
+                ['floreaCheckoutForm', 'floreaCheckoutData', 'floreaKeranjang']
+                    .forEach(function (k) { localStorage.removeItem(k); });
+                localStorage.setItem('floreaCartSig', sig);
+            }
+        } catch (e) {}
+    })();
+    </script>
 </head>
 <body>
     @include('navbarafter')
@@ -151,11 +167,11 @@
                     <div class="field-row">
                         <div class="field">
                             <label for="recipient-name">NAMA PENERIMA</label>
-                            <input type="text" id="recipient-name" class="text-input prefilled" value="Nazwa Ismi">
+                            <input type="text" id="recipient-name" class="text-input" placeholder="Masukkan nama penerima">
                         </div>
                         <div class="field">
                             <label for="recipient-phone">NO. HP</label>
-                            <input type="tel" id="recipient-phone" class="text-input prefilled" value="081234567890">
+                            <input type="tel" id="recipient-phone" class="text-input" placeholder="Contoh: 081234567890">
                         </div>
                     </div>
                 </section>
@@ -346,6 +362,7 @@
                 form.querySelectorAll('.dyn').forEach(e => e.remove());
                 const items = document.querySelectorAll('.cart-item');
                 if (!items.length) { alert('Keranjang masih kosong.'); return; }
+
                 items.forEach(item => {
                     const cid = item.dataset.cartId;
                     const qty = item.querySelector('.quantity-number')?.textContent.trim() || '1';
@@ -353,6 +370,26 @@
                         `<input type="hidden" class="dyn" name="cart_id[]" value="${cid}">` +
                         `<input type="hidden" class="dyn" name="qty[]"     value="${qty}">`);
                 });
+
+                let meta = {};
+                try { meta = JSON.parse(localStorage.getItem('floreaCheckoutData')) || {}; } catch (e) {}
+                const metaFields = {
+                    gift_count:      meta.giftCardCount || 0,
+                    gift_total:      meta.giftCardTotal || 0,
+                    shipping_cost:   meta.shippingCost || 0,
+                    delivery_method: meta.deliveryMethod || 'delivery',
+                    address:         meta.address || '',
+                    recipient_name:  meta.recipientName || '',
+                    recipient_phone: meta.recipientPhone || '',
+                    delivery_date:   meta.date || '',
+                    delivery_time:   meta.time || '',
+                    courier_note:    meta.courierNote || '',
+                };
+                for (const [k, v] of Object.entries(metaFields)) {
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden'; inp.className = 'dyn'; inp.name = k; inp.value = v;
+                    form.appendChild(inp);
+                }
                 form.submit();
             });
         });

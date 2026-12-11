@@ -74,6 +74,19 @@ class CartController extends Controller
         }
         Cart::where('id_user', $uid)->whereNotIn('id', $cartIds ?: ['0'])->delete();
 
+        session(['checkout_meta' => [
+            'gift_count'      => (int) $request->input('gift_count', 0),
+            'gift_total'      => (int) $request->input('gift_total', 0),
+            'shipping_cost'   => (int) $request->input('shipping_cost', 0),
+            'delivery_method' => $request->input('delivery_method', 'delivery'),
+            'address'         => $request->input('address', ''),
+            'recipient_name'  => $request->input('recipient_name', ''),
+            'recipient_phone' => $request->input('recipient_phone', ''),
+            'delivery_date'   => $request->input('delivery_date', ''),
+            'delivery_time'   => $request->input('delivery_time', ''),
+            'courier_note'    => $request->input('courier_note', ''),
+        ]]);
+
         return redirect()->route('pembayaran');
     }
 
@@ -84,5 +97,7 @@ class CartController extends Controller
 
         return response()->json(['ok' => true, 'count' => Cart::where('id_user', $uid)->count()]);
     }
+
+
 
 }

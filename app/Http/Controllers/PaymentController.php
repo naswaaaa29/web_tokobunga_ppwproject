@@ -4,45 +4,73 @@ namespace App\Http\Controllers;
 
 use App\Models\Orders;
 use App\Models\order_details;
-use App\Models\Products;
+use App\Models\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Cart;
 
 class PaymentController extends Controller
 {
     public function index()
     {
-        $cart = Cart::where('id_user', Auth::id())->get();
-        if ($cart->isEmpty()) return redirect('/keranjang')->with('success', 'Keranjang masih kosong.');
+        $uid  = Auth::id();
+        $cart = Cart::where('id_user', $uid)->get();
+
+        if ($cart->isEmpty()) {
+            return redirect()->route('keranjang');
+        }
+
         $subtotal = $cart->sum(fn($i) => $i->price * $i->qty);
-        return view('pembayaran', compact('cart', 'subtotal'));
+
+        $meta      = session('checkout_meta', []);
+        $giftCount = (int) ($meta['gift_count'] ?? 0);
+        $giftTotal = (int) ($meta['gift_total'] ?? 0);
+        $shipping  = (int) ($meta['shipping_cost'] ?? 0);
+
+        $total = $subtotal + $giftTotal + $shipping;
+
+        return view('pembayaran', compact(
+            'cart', 'subtotal', 'giftCount', 'giftTotal', 'shipping', 'total'
+        ));
     }
 
     public function store(Request $request)
     {
-        $uid = Auth::id();
-        $cart = Cart::where('id_user', $uid)->get();
-        if ($cart->isEmpty()) return redirect('/keranjang')->with('success', 'Keranjang kosong.');
-
         $validated = $request->validate([
-            'metode_pembayaran' => 'required|string|max:50',
+            'metode_pembayaran'  => 'required|string|max:50',
+            'order_type'         => 'nullable|string|max:50',
+            'fulfillment_method' => 'nullable|string|max:50',
         ]);
 
         $user = Auth::user();
+        $uid  = $user->id_user;
+
+        $cart = Cart::where('id_user', $uid)->get();
+        if ($cart->isEmpty()) {
+            return redirect()->route('keranjang');
+        }
+
+        // Ambil rincian dari session checkout (diisi CartController@checkout)
+        $meta      = session('checkout_meta', []);
+        $giftTotal = (int) ($meta['gift_total'] ?? 0);
+        $shipping  = (int) ($meta['shipping_cost'] ?? 0);
+
         $subtotal = $cart->sum(fn($i) => $i->price * $i->qty);
-        $hasCustom = $cart->contains(fn($i) => $i->item_type === 'custom');
+        $total    = $subtotal + $giftTotal + $shipping;
+
+        $fulfillment = $meta['delivery_method'] ?? ($validated['fulfillment_method'] ?? 'delivery');
+        $address     = $meta['address'] ?? $user->address;
 
         $order = Orders::create([
             'id_order'           => $this->generateOrderId(),
-            'id_user'            => $user->id_user,
-            'order_type'         => $hasCustom ? 'custom' : 'catalog',
-            'fulfillment_method' => 'delivery',
-            'delivery_address'   => $user->address,
+            'id_user'            => $uid,
+            'order_type'         => $validated['order_type'] ?? 'catalog',
+            'fulfillment_method' => $fulfillment,
+            'delivery_address'   => $address,
             'status'             => 'diterima',
             'payment_status'     => 'paid',
             'payment_method'     => $validated['metode_pembayaran'],
-            'total_price'        => $subtotal,
+            'total_price'        => $total,
+            'shipping_cost'      => $shipping,
             'order_date'         => now(),
         ]);
 
@@ -54,14 +82,16 @@ class PaymentController extends Controller
                 'id_custom'    => null,
                 'item_qty'     => $item->qty,
                 'item_price'   => $item->price,
-                'custom_notes' => $item->item_type === 'custom' ? $item->notes : null,
+                'custom_notes' => $item->notes ?? null,
             ]);
         }
 
-        Cart::where('id_user', $uid)->delete(); // kosongkan keranjang
+        Cart::where('id_user', $uid)->delete();
+        session()->forget('checkout_meta');
+
         return redirect()->route('pembayaran.success', $order->id_order);
     }
-    
+
     public function success(string $id)
     {
         $order = Orders::with('details.product')->findOrFail($id);

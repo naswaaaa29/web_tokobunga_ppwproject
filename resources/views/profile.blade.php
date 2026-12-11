@@ -204,6 +204,12 @@
                                 $statusLabel = $isDone ? 'Berhasil' : 'Sedang berlangsung';
                                 $statusClass = $isDone ? 'badge-success' : 'badge-warning';
                                 $filterKey   = $isDone ? 'berhasil' : 'berlangsung';
+
+                                // Rincian pesanan
+                                $oSub = 0;
+                                foreach ($order->details as $d) { $oSub += $d->item_price * $d->item_qty; }
+                                $oShip = (int) ($order->shipping_cost ?? 0);
+                                $oGift = max($order->total_price - $oSub - $oShip, 0);
                             @endphp
 
                             <div class="order-card" data-status="{{ $filterKey }}">
@@ -234,6 +240,24 @@
                                         <div class="order-price">Rp. {{ number_format($d->item_price * $d->item_qty, 0, ',', '.') }}</div>
                                     </div>
                                 @endforeach
+
+                                <!-- Rincian pembayaran -->
+                                <div class="order-card-breakdown" style="border-top:1px solid #F0E6EB;margin-top:12px;padding-top:12px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;margin-bottom:6px;">
+                                        <span>Subtotal</span>
+                                        <span>Rp. {{ number_format($oSub, 0, ',', '.') }}</span>
+                                    </div>
+                                    @if ($oGift > 0)
+                                        <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;margin-bottom:6px;">
+                                            <span>Kartu Ucapan</span>
+                                            <span>Rp. {{ number_format($oGift, 0, ',', '.') }}</span>
+                                        </div>
+                                    @endif
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;">
+                                        <span>Ongkos Kirim</span>
+                                        <span>Rp. {{ number_format($oShip, 0, ',', '.') }}</span>
+                                    </div>
+                                </div>
 
                                 <div class="order-card-actions" style="justify-content: space-between; align-items: center;">
                                     <span style="font-size:12.5px; color:#6E5D65;">
@@ -573,6 +597,13 @@
             const form = document.getElementById('formAlamat');
             const methodInput = document.getElementById('formAlamatMethod');
             const addressList = document.getElementById('addressList');
+
+            const tab = new URLSearchParams(window.location.search).get('tab');
+            if (tab) {
+                const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+                if (btn) btn.click();
+            }
+            
             if (!modal || !form) return;
 
             const storeUrl = "{{ route('address.store') }}";
