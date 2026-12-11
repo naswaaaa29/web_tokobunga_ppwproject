@@ -1,5 +1,6 @@
 const GIFT_CARD_PRICE = 5000;
 const STORAGE_KEY = 'floreaKeranjang';
+const FORM_KEY = 'floreaCheckoutForm';
 
 function formatRupiah(angka) {
     return 'Rp. ' + angka.toLocaleString('id-ID');
@@ -186,6 +187,54 @@ document.addEventListener('DOMContentLoaded', () => {
         return { isValidAddress: false, cost: 0, label: 'Isi Alamat Dahulu', addressText: '' };
     }
 
+    function saveFormState() {
+        const checkedSaved = document.querySelector('input[name="saved-address"]:checked');
+        const formState = {
+            recipientName:  recipientNameInput?.value || '',
+            recipientPhone: recipientPhoneInput?.value || '',
+            deliveryMethod: deliveryMethod,
+            addressMode:    addressMode,
+            savedAddressId: checkedSaved ? checkedSaved.value : null,
+            manualAddress:  manualAddressInput?.value || '',
+            date:           dateInput?.value || '',
+            time:           timeSelect?.value || '',
+            courierNote:    courierNoteInput?.value || '',
+        };
+        try { localStorage.setItem(FORM_KEY, JSON.stringify(formState)); } catch (e) {}
+    }
+
+    function restoreFormState() {
+        let data;
+        try { data = JSON.parse(localStorage.getItem(FORM_KEY)); } catch (e) { return; }
+        if (!data) return;
+
+        if (data.deliveryMethod) {
+            const r = document.querySelector(`input[name="delivery-method"][value="${data.deliveryMethod}"]`);
+            if (r) r.checked = true;
+            setDeliveryMethod(data.deliveryMethod);
+        }
+
+        if (data.addressMode) {
+            const tab = document.querySelector(`.address-tab-btn[data-mode="${data.addressMode}"]`);
+            if (tab) tab.click();
+        }
+
+        if (data.savedAddressId) {
+            const r = document.querySelector(`input[name="saved-address"][value="${data.savedAddressId}"]`);
+            if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+        }
+
+        if (manualAddressInput && data.manualAddress) manualAddressInput.value = data.manualAddress;
+        if (dateInput && data.date) dateInput.value = data.date;
+        if (timeSelect && data.time) timeSelect.value = data.time;
+        if (courierNoteInput && data.courierNote) courierNoteInput.value = data.courierNote;
+
+        if (recipientNameInput && data.recipientName) recipientNameInput.value = data.recipientName;
+        if (recipientPhoneInput && data.recipientPhone) recipientPhoneInput.value = data.recipientPhone;
+
+        updateSummary();
+    }
+
     function updateSummary() {
         let subtotal = 0;
         let giftCardCount = 0;
@@ -246,7 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
             mobileSummaryTotal.textContent = formattedGrandTotal;
         }
 
-        // Validasi kelengkapan form penerima & jadwal
         const hasRecipient = recipientNameInput?.value.trim() !== '' && recipientPhoneInput?.value.trim() !== '';
         const hasSchedule = dateInput?.value !== '' && timeSelect?.value !== '';
 
@@ -260,7 +308,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (payButton) payButton.classList.toggle('is-disabled', isButtonDisabled);
         if (mobilePayButton) mobilePayButton.classList.toggle('is-disabled', isButtonDisabled);
 
-        // Simpan snapshot checkout agar bisa dibaca di halaman /pembayaran
         localStorage.setItem('floreaCheckoutData', JSON.stringify({
             items: summaryOrderItems,
             subtotal,
@@ -276,9 +323,9 @@ document.addEventListener('DOMContentLoaded', () => {
             time: timeSelect?.value || '',
             courierNote: courierNoteInput?.value.trim() || '',
         }));
+        saveFormState();
     }
 
-    // Event Tab Alamat Tersimpan vs Manual
     addressTabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
             addressMode = btn.dataset.mode;
@@ -317,7 +364,6 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('change', updateSummary);
     });
 
-    // Update fungsi setDeliveryMethod yang lama dengan versi ini:
     const deliveryOptions = document.querySelectorAll('.delivery-option');
     const deliveryOnlyFields = document.querySelectorAll('.delivery-only');
     const dateLabel = document.getElementById('delivery-date-label');
@@ -418,5 +464,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.persisted) window.location.reload();
     });
 
+    restoreFormState();  
     renderAll();
 });
