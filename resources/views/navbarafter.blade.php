@@ -75,7 +75,7 @@
                     <a href="{{ route('logout') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
