@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Florea - Rangkai Buket Impianmu</title>
     <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
@@ -246,6 +247,38 @@
         </div>
     </section>
     </main>
+
+    <script>
+        document.addEventListener('click', (e) => {
+            const addBtn = e.target.closest('.btn-tambah');
+            if (!addBtn || addBtn.disabled) return;
+            const card = addBtn.closest('.produk-card');
+            if (!card || !card.dataset.id) return;
+            if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) return;
+
+            const qtyEl = card.querySelector('.qty-nilai');
+            const qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
+
+            fetch(`/keranjang/add/${card.dataset.id}`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ qty }),
+            })
+            .then(r => r.json())
+            .then(d => {
+                const badge = document.querySelector('.cart-badge');
+                if (badge && typeof d.count !== 'undefined') {
+                    badge.textContent = d.count;
+                    badge.style.display = d.count > 0 ? '' : 'none';
+                }
+            })
+            .catch(() => {});
+        });
+    </script>
 
     @include('footer')
 </body>
