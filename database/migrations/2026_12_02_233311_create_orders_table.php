@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('payment_status', 30)->default('unpaid');
             $table->integer('total_price');
             $table->dateTime('order_date');
+            $table->timestamps();
 
             $table->foreign('id_user')
                   ->references('id_user')

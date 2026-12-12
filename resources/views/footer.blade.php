@@ -40,10 +40,10 @@
         <div class="footer-col">
             <h3 class="footer-heading">Menu</h3>
             <ul class="footer-links">
-                <li><a href="{{ url('beranda') }}">Beranda</a></li>
-                <li><a href="#">Katalog</a></li>
-                <li><a href="#">Custom buket</a></li>
-                <li><a href="#">Cara pesan</a></li>
+                <li><a href="{{ url('/beranda') }}">Beranda</a></li>
+                <li><a href="{{ url('/catalogue') }}">Katalog</a></li>
+                <li><a href="{{ url('/custom-buket') }}">Custom buket</a></li>
+                <li><a href="{{ url('/beranda#cara-pesan') }}">Cara pesan</a></li>
             </ul>
         </div>
 
@@ -64,7 +64,7 @@
             <ul class="footer-contact">
                 <li>
                     <span class="material-symbols-outlined contact-icon">location_on</span>
-                    <span>Jl. Melati No. 1, Jakarta</span>
+                    <span>Jl. Melati No.1, Jakarta</span>
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">call</span>
@@ -72,7 +72,7 @@
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">schedule</span>
-                    <span>08.00 - 17.00</span>
+                    <span>08:00 - 17:00</span>
                 </li>
                 <li>
                     <span class="material-symbols-outlined contact-icon">mail</span>

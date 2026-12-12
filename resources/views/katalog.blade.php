@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Florea - Katalog</title>
     <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
@@ -59,72 +60,51 @@
             <button type="button" class="category-tab" data-category="terimakasih">Terimakasih</button>
         </div>
 
-        <!--Data Dummy-->
-        @php
-            $bouquets = [
-                // Halaman 1 (1 - 8)
-                ['name' => 'Scarlet Romance Bouquet', 'price' => 150000, 'desc' => 'Rangkaian mawar merah segar dan daun eucalyptus yang harum dalam balutan wrapping klasik nan elegan. Pilihan abadi untuk menyampaikan rasa cinta.', 'badge' => 'Stok habis', 'badge_type' => 'out', 'category' => 'anniversary', 'img' => 'scarlet romance.png'],
-                ['name' => 'Meadow Fresh Bouquet', 'price' => 185000, 'desc' => "Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan.", 'badge' => 'Stok terbatas', 'badge_type' => 'low', 'category' => 'ulang-tahun', 'img' => 'meadow fresh.png'],
-                ['name' => 'Sweet Spring Bouquet', 'price' => 420000, 'desc' => 'Kelopak anggun tulip pink, kuning, dan ungu dalam balutan wrapping pink lembut. Memancarkan kesan manis dan penuh harapan.', 'badge' => 'Stok Tersedia', 'badge_type' => 'available', 'category' => 'wisuda', 'img' => 'sweet spring.png'],
-                ['name' => 'Golden Sunshine Bouquet', 'price' => 220000, 'desc' => "Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari.", 'badge' => 'Best seller', 'badge_type' => 'best', 'category' => 'anniversary', 'img' => 'golden sunshine.png'],
-                ['name' => 'Rustic Memories Bouquet', 'price' => 210000, 'desc' => "Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu.", 'badge' => 'Stok Habis', 'badge_type' => 'out', 'category' => 'ulang-tahun', 'img' => 'rustic memories.png'],
-                ['name' => 'Blushing Peony', 'price' => 520000, 'desc' => "Kemewahan kelopak peony pink yang lembut berpadu dengan mawar soft peach dan daun eucalyptus dalam balutan wrapping feminim. Pilihan istimewa yang memancarkan keanggunan", 'badge' => 'Stok terbatas', 'badge_type' => 'low', 'category' => 'anniversary', 'img' => 'blushing peony.png'],
-                ['name' => 'Blue Ocean Bouquet', 'price' => 275000, 'desc' => 'TRangkaian bunga hydrangea biru dan ungu yang rimbun dalam balutan wrapping biru langit, mesh putih, dan pita satin senada. Memberikan kesan teduh sekaligus mewah', 'badge' => 'Best seller', 'badge_type' => 'best', 'category' => 'wisuda', 'img' => 'blue ocean.png'],
-                ['name' => 'Fairy Floss Bouquet', 'price' => 175000, 'desc' => "Gumpalan manis baby's breath dengan gradasi warna pink dan putih yang dibungkus kertas kraft natural serta ikatan tali goni. Tampil ringan, romantis, dan menggemaskan.", 'badge' => 'Stok Tersedia', 'badge_type' => 'available', 'category' => 'anniversary', 'img' => 'fairy floss.png'],
-
-                // Halaman 2 (9 - 16)
-                ['name' => 'Sunny Day Bouquet', 'price' => 150000, 'desc' => "Perpaduan warna-warni cerah dari bunga gerbera oranye, kuning, dan pink dengan daun hijau segar dalam balutan wrapping kuning hangat. Buket penuh keceriaan yang tahan lama", 'badge' => 'Best seller', 'badge_type' => 'best', 'category' => 'terimakasih', 'img' => 'sunny day.png'],
-                ['name' => 'Garden Grace Bouquet', 'price' => 225000, 'desc' => 'Harmoni antara anyelir pink dan lisianthus putih bersih dalam balutan wrapping hijau emerald serta pita merah marun. Memancarkan rasa hangat dan kasih sayang', 'badge' => 'Stok terbatas', 'badge_type' => 'low', 'category' => 'anniversary', 'img' => 'garden grace.png'],
-                ['name' => 'Royal Orchid Bouquet', 'price' => 480000, 'desc' => 'Kesan eksklusif dan berkelas dari anggrek bulan ungu, lily putih harum, serta dedaunan palem tropis dalam balutan wrapping gelap beraksen pita ungu-emas', 'badge' => 'Best seller', 'badge_type' => 'best', 'category' => 'wisuda', 'img' => 'royal orchid.png'],
-                ['name' => 'Graceful Lily Bouquet', 'price' => 390000, 'desc' => 'Keanggunan alami dari bunga calla lily putih yang ramping dan berkelas, dipadu dengan dedaunan hijau gelap dalam balutan wrapping abu-abu dan mesh putih', 'badge' => 'Stok terbatas', 'badge_type' => 'low', 'category' => 'terimakasih', 'img' => null],
-                ['name' => 'Purple Breeze Bouquet', 'price' => 215000, 'desc' => 'Keharuman alami dari kumpulan bunga lavender ungu yang menenangkan, dipadukan dengan bunga-bunga kecil dalam balutan kertas craft cokelat natural dan ungu pastel.', 'badge' => 'Stok Tersedia', 'badge_type' => 'available', 'category' => 'ulang-tahun', 'img' => null],
-                ['name' => 'Sapphire Night Bouquet', 'price' => 320000, 'desc' => "Pesona mawar biru yang unik dan misterius, dipadukan dengan rimbunnya baby's breath putih dan daun eucalyptus dalam balutan wrapping navy gelap beraksen perak.", 'badge' => 'Stok terbatas', 'badge_type' => 'low', 'category' => 'terimakasih', 'img' => null],
-                ['name' => 'Pure Elegance Bouquet', 'price' => 245000, 'desc' => 'Keindahan suci dari mawar putih pilihan yang berpadu dengan segarnya daun eucalyptus perak dalam balutan kertas wrapping abu-abu dan putih yang lembut.', 'badge' => 'Stok Habis', 'badge_type' => 'out', 'category' => 'terimakasih', 'img' => null],
-                ['name' => 'Pastel Meadow Bouquet', 'price' => 255000, 'desc' => 'Keindahan unik dari bunga snapdragon yang tinggi dan penuh warna dengan balutan wrapping merah muda lembut dan hijau sage.', 'badge' => 'Stok habis', 'badge_type' => 'out', 'category' => 'ulang-tahun', 'img' => null],
-                ];
-            @endphp
-
         <div class="bouquet-grid" id="bouquet-list">
-            @foreach ($bouquets as $item)
-                @php 
-                    $isOut = $item['badge_type'] === 'out'; 
+            @foreach ($products as $item)
+                @php
+                    $isOut = !$item->is_available || $item->status === 'out';
+                    $badgeLabel = match (true) {
+                            $isOut => 'Stok habis',
+                            $item->status === 'low' => 'Stok terbatas',
+                            $item->status === 'best' => 'Best seller',
+                            default => 'Stok Tersedia',
+                        };
                 @endphp
                 <article
                     class="bouquet-card {{ $isOut ? 'is-out' : '' }}"
-                    data-name="{{ strtolower($item['name']) }}"
-                    data-desc="{{ strtolower($item['desc']) }}"
-                    data-category="{{ $item['category'] }}"
-                    data-price="{{ $item['price'] }}">
-                    
+                    data-id="{{ $item->id_product }}"
+                    data-name="{{ strtolower($item->name_product) }}"
+                    data-desc="{{ strtolower($item->description) }}"
+                    data-category="{{ $item->category }}"
+                    data-price="{{ $item->product_price }}">
+
                     <div class="card-image-box">
-                        <span class="stock-badge badge-{{ $item['badge_type'] }}">{{ $item['badge'] }}</span>
-                        @if ($item['img'])
-                            <img src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
+                        <span class="stock-badge badge-{{ $item->status }}">{{ $badgeLabel }}</span>
+                        @if ($item->img_product)
+                            <img src="{{ asset('images/' . $item->img_product) }}" alt="{{ $item->name_product }}">
                         @endif
                     </div>
 
                     <div class="card-body">
-                        <h2 class="card-title">{{ $item['name'] }}</h2>
-                        <p class="card-price">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
-                        <p class="card-desc">{{ $item['desc'] }}</p>
+                        <h2 class="card-title">{{ $item->name_product }}</h2>
+                        <p class="card-price">Rp {{ number_format($item->product_price, 0, ',', '.') }}</p>
+                        <p class="card-desc">{{ $item->description }}</p>
 
                         <div class="card-actions">
                             <div class="qty-control">
                                 <button type="button" class="qty-btn minus" {{ $isOut ? 'disabled' : '' }}>
                                     <span class="material-symbols-outlined">remove</span>
                                 </button>
-                                
                                 <span class='qty-nilai'>1</span>
                                 <button type="button" class="qty-btn plus" {{ $isOut ? 'disabled' : '' }}>
                                     <span class="material-symbols-outlined">add</span>
                                 </button>
                             </div>
-                            
                             <button type="button" class="btn-add-cart" {{ $isOut ? 'disabled' : '' }}>
-                                <span class="material-symbols-outlined">add</span>
+                                <span class="material-symbols-outlined">shopping_cart</span>
                             </button>
                         </div>
-                        
                     </div>
                 </article>
             @endforeach
@@ -149,6 +129,38 @@
         <nav class="pagination-bar" id="pagination-bar"></nav>
     </main>
 
+    <script>
+        document.addEventListener('click', (e) => {
+            const addBtn = e.target.closest('.btn-add-cart');
+            if (!addBtn || addBtn.disabled) return;
+            const card = addBtn.closest('.bouquet-card');
+            if (!card || !card.dataset.id) return;
+            if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) return;
+
+            const qtyEl = card.querySelector('.qty-nilai');
+            const qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
+
+            fetch(`/keranjang/add/${card.dataset.id}`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ qty }),
+            })
+            .then(r => r.json())
+            .then(d => {
+                const badge = document.querySelector('.cart-badge');
+                if (badge && typeof d.count !== 'undefined') {
+                    badge.textContent = d.count;
+                    badge.style.display = d.count > 0 ? '' : 'none';
+                }
+            })
+            .catch(() => {});
+        });
+    </script>
+    
     @include('footer')
 </body>
 </html>

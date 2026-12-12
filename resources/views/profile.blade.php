@@ -26,116 +26,166 @@
     <main class="profile-wrapper">
         <div class="profile-container">
 
-            <!-- SIDEBAR KIRI -->
-            <aside class="profile-sidebar">
-                <div class="sidebar-user">
-                    <div class="user-avatar-circle"></div>
-                    <h2 class="user-display-name">Nazwa Ismi Z.</h2>
-                </div>
-
-                <!-- Accordion: Kotak Masuk -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Kotak Masuk</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Chat</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Ulasan</span></a></li>
-                        <li><a href="#"><span>Pesan Bantuan</span></a></li>
-                        <li><a href="#"><span>Pesanan Dikomplain</span></a></li>
-                    </ul>
-                </div>
-
-                <!-- Accordion: Pembelian -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Pembelian</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Menunggu Pembayaran</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Daftar Transaksi</span></a></li>
-                    </ul>
-                </div>
-
-                <!-- Accordion: Profil Saya -->
-                <div class="sidebar-group">
-                    <button type="button" class="sidebar-group-header" data-accordion>
-                        <span>Profil Saya</span>
-                        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="18 15 12 9 6 15"></polyline>
-                        </svg>
-                    </button>
-                    <ul class="sidebar-menu">
-                        <li><a href="#"><span>Wishlist</span><span class="badge-notif">1</span></a></li>
-                        <li><a href="#"><span>Toko Favorit</span></a></li>
-                        <li><a href="#"><span>Pengaturan</span></a></li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- KONTEN UTAMA KANAN -->
             <section class="profile-main-card">
-                <!-- Navigasi Tab Utama -->
                 <nav class="profile-tabs" role="tablist">
                     <button type="button" class="tab-btn active" data-tab="biodata">Biodata Diri</button>
                     <button type="button" class="tab-btn" data-tab="riwayat">Riwayat Pemesanan</button>
                     <button type="button" class="tab-btn" data-tab="alamat">Daftar Alamat</button>
-                    <button type="button" class="tab-btn" data-tab="keamanan">Keamanan</button>
                 </nav>
 
                 <!-- ================= TAB 1: BIODATA DIRI ================= -->
                 <div class="tab-panel active" id="tab-biodata">
-                    <div class="biodata-layout">
-                        <!-- Kolom Foto -->
-                        <div class="biodata-photo-box">
-                            <div class="photo-preview" id="photoPreview"></div>
-                            <input type="file" id="photoInput" accept=".jpg,.jpeg,.png" hidden>
-                            <button type="button" class="btn-outline-gray" onclick="document.getElementById('photoInput').click()">
-                                Pilih Foto
-                            </button>
-                            <p class="photo-hint">
-                                Besar file: maksimum 10.000.000 bytes (10 Megabytes). Ekstensi file yang diperbolehkan: .JPG .JPEG .PNG
-                            </p>
-                        </div>
+                    @php $u = Auth::user(); @endphp
 
-                        <!-- Kolom Detail Biodata -->
-                        <div class="biodata-info-box">
-                            <h3 class="section-subtitle">Ubah Biodata Diri</h3>
-                            <div class="info-row" data-type="text" data-raw="Michelle Kezia">
-                                <span class="info-label">Nama</span>
-                                <span class="info-value">Michelle Kezia</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
-                            </div>
-                            <div class="info-row" data-type="date" data-raw="2007-07-21">
-                                <span class="info-label">Tanggal Lahir</span>
-                                <span class="info-value">21 Juli 2007</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah Tanggal Lahir</a>
-                            </div>
-                            <div class="info-row" data-type="select" data-raw="Wanita">
-                                <span class="info-label">Jenis Kelamin</span>
-                                <span class="info-value">Wanita</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                    <form id="biodataForm" action="{{ route('profile.biodata') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
+
+                        <input type="hidden" name="birth_date" id="input_birth_date" value="{{ $u->birth_date }}">
+                        <input type="hidden" name="gender" id="input_gender" value="{{ $u->gender }}">
+                        <input type="hidden" name="no_phone" id="input_no_phone" value="{{ $u->no_phone }}">
+
+                        <div class="biodata-layout">
+                            <div class="biodata-photo-box">
+                                <div class="photo-preview" id="photoPreview"
+                                    @if ($u->photo) style="background-image:url('{{ asset('images/' . $u->photo) }}');" @endif>
+                                </div>
+                                <input type="file" name="photo" id="photoInput" accept=".jpg,.jpeg,.png" hidden>
+                                <button type="button" class="btn-outline-gray" onclick="document.getElementById('photoInput').click()">
+                                    Pilih Foto
+                                </button>
+                                <p class="photo-hint">
+                                    Besar file: maksimum 10.000.000 bytes (10 Megabytes). Ekstensi file yang diperbolehkan: .JPG .JPEG .PNG
+                                </p>
                             </div>
 
-                            <h3 class="section-subtitle mt-24">Ubah Kontak</h3>
-                            <div class="info-row" data-type="email" data-raw="michelle@gmail.com">
-                                <span class="info-label">Email</span>
-                                <span class="info-value">michelle@gmail.com</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
-                            </div>
-                            <div class="info-row" data-type="tel" data-raw="6283146998877">
-                                <span class="info-label">Nomor HP</span>
-                                <span class="info-value">6283146998877</span>
-                                <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                            <div class="biodata-info-box">
+                                <h3 class="section-subtitle">Ubah Biodata Diri</h3>
+
+                                <div class="info-row" data-type="text" data-raw="{{ $u->name }}">
+                                    <span class="info-label">Nama</span>
+                                    <span class="info-value">{{ $u->name }}</span>
+                                    <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                                </div>
+
+                                <div class="info-row" data-type="date" data-field="birth_date" data-raw="{{ $u->birth_date }}">
+                                    <span class="info-label">Tanggal Lahir</span>
+                                    <span class="info-value">
+                                        {{ $u->birth_date ? \Carbon\Carbon::parse($u->birth_date)->locale('id')->translatedFormat('d F Y') : 'Belum diisi' }}
+                                    </span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->birth_date ? 'Ubah' : 'Tambah Tanggal Lahir' }}</a>
+                                </div>
+
+                                <div class="info-row" data-type="select" data-field="gender" data-raw="{{ $u->gender }}">
+                                    <span class="info-label">Jenis Kelamin</span>
+                                    <span class="info-value">{{ $u->gender ?? 'Belum diisi' }}</span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->gender ? 'Ubah' : 'Tambah' }}</a>
+                                </div>
+
+                                <h3 class="section-subtitle mt-24">Ubah Kontak</h3>
+
+                                <div class="info-row" data-type="email" data-raw="{{ $u->email }}">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value">{{ $u->email }}</span>
+                                    <a href="#" class="link-pink btn-inline-edit">Ubah</a>
+                                </div>
+
+                                <div class="info-row" data-type="tel" data-field="no_phone" data-raw="{{ $u->no_phone }}">
+                                    <span class="info-label">Nomor HP</span>
+                                    <span class="info-value">{{ $u->no_phone ?? 'Belum diisi' }}</span>
+                                    <a href="#" class="link-pink bio-edit">{{ $u->no_phone ? 'Ubah' : 'Tambah' }}</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </form>
+
+                    @if (session('success'))
+                        <script>document.addEventListener('DOMContentLoaded', () => window.showToast && showToast({type:'success', title:'Berhasil', message: @json(session('success'))}));</script>
+                    @endif
+                    @if ($errors->any())
+                        <script>document.addEventListener('DOMContentLoaded', () => window.showToast && showToast({type:'error', title:'Gagal', message: @json($errors->first())}));</script>
+                    @endif
+
+                    <script>
+                    (function () {
+                        const form = document.getElementById('biodataForm');
+                        const panel = document.getElementById('tab-biodata');
+
+                        function makeEditor(row) {
+                            if (row.querySelector('.inline-edit-input')) return; 
+
+                            const type = row.dataset.type;        
+                            const field = row.dataset.field;       
+                            const raw = row.dataset.raw || '';
+                            const valueSpan = row.querySelector('.info-value');
+                            const originalText = valueSpan.textContent;
+                            const editLink = row.querySelector('.bio-edit');
+                            const editLabel = editLink.textContent;
+                            const hidden = document.getElementById('input_' + field);
+
+                            let input;
+                            if (type === 'select') {
+                                input = document.createElement('select');
+                                input.className = 'inline-edit-input';
+                                input.innerHTML = '<option value="">- Pilih -</option>'
+                                                + '<option value="Wanita">Wanita</option>'
+                                                + '<option value="Pria">Pria</option>';
+                                input.value = raw;
+                            } else {
+                                input = document.createElement('input');
+                                input.className = 'inline-edit-input';
+                                input.type = (type === 'date') ? 'date' : (type === 'tel' ? 'tel' : 'text');
+                                input.value = raw;
+                            }
+                            valueSpan.replaceWith(input);
+
+                            const actions = document.createElement('span');
+                            actions.className = 'bio-edit-actions';
+                            actions.innerHTML = '<a href="#" class="link-pink bio-save">Simpan</a>'
+                                            + '<a href="#" class="link-pink bio-cancel" style="margin-left:12px;">Batal</a>';
+                            editLink.replaceWith(actions);
+                            input.focus();
+
+                            function doSave() {
+                                hidden.value = input.value;  
+                                form.submit();               
+                            }
+
+                            function doCancel() {
+                                const span = document.createElement('span');
+                                span.className = 'info-value';
+                                span.textContent = originalText;
+                                input.replaceWith(span);
+
+                                const link = document.createElement('a');
+                                link.href = '#';
+                                link.className = 'link-pink bio-edit';
+                                link.textContent = editLabel;
+                                actions.replaceWith(link);
+                            }
+
+                            actions.querySelector('.bio-save').addEventListener('click', (e) => { e.preventDefault(); doSave(); });
+                            actions.querySelector('.bio-cancel').addEventListener('click', (e) => { e.preventDefault(); doCancel(); });
+
+                            input.addEventListener('keydown', (e) => {
+                                if (e.key === 'Enter')  { e.preventDefault(); doSave(); }
+                                if (e.key === 'Escape') { e.preventDefault(); doCancel(); }
+                            });
+                        }
+
+                        panel.addEventListener('click', (e) => {
+                            const link = e.target.closest('.bio-edit');
+                            if (link) { e.preventDefault(); makeEditor(link.closest('.info-row')); }
+                        });
+
+                        const photoInput = document.getElementById('photoInput');
+                        if (photoInput) {
+                            photoInput.addEventListener('change', () => {
+                                if (photoInput.files.length) form.submit();
+                            });
+                        }
+                    })();
+                    </script>
                 </div>
 
                 <!-- ================= TAB 2: RIWAYAT PEMESANAN ================= -->
@@ -148,74 +198,99 @@
                     </div>
 
                     <div class="order-list">
-                        <!-- Card Pesanan 1: Sedang Berlangsung -->
-                        <div class="order-card" data-status="berlangsung">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-warning">Sedang berlangsung</span>
-                                    <span class="order-date">25 Des 2026</span>
-                                </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink" data-open-modal="modalLacak">Lacak Pesanan</button>
-                            </div>
-                        </div>
+                        @forelse ($orders as $order)
+                            @php
+                                $isDone = $order->status === 'selesai';
+                                $statusLabel = $isDone ? 'Berhasil' : 'Sedang berlangsung';
+                                $statusClass = $isDone ? 'badge-success' : 'badge-warning';
+                                $filterKey   = $isDone ? 'berhasil' : 'berlangsung';
 
-                        <!-- Card Pesanan 2: Berhasil -->
-                        <div class="order-card" data-status="berhasil">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-success">Berhasil</span>
-                                    <span class="order-date">25 Des 2026</span>
-                                </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
-                                </div>
-                                <div class="order-price">Rp. 9.200</div>
-                            </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
+                                // Rincian pesanan
+                                $oSub = 0;
+                                $itemsData = [];
+                                foreach ($order->details as $d) {
+                                    $oSub += $d->item_price * $d->item_qty;
+                                    $itemsData[] = [
+                                        'name'  => $d->product->name_product ?? 'Custom Buket',
+                                        'qty'   => $d->item_qty,
+                                        'price' => 'Rp. ' . number_format($d->item_price, 0, ',', '.'),
+                                        'notes' => $d->custom_notes ?? '',
+                                        'img'   => ($d->product && $d->product->img_product) ? asset('images/' . $d->product->img_product) : '',
+                                    ];
+                                }
+                                $oShip = (int) ($order->shipping_cost ?? 0);
+                                $oGift = max($order->total_price - $oSub - $oShip, 0);
 
-                        <!-- Card Pesanan 3: Gagal -->
-                        <div class="order-card" data-status="gagal">
-                            <div class="order-card-top">
-                                <div class="order-meta">
-                                    <span class="status-badge badge-danger">Gagal</span>
-                                    <span class="order-date">25 Des 2026</span>
+                                // Siapkan data order untuk Pop-up Modal
+                                $orderPayload = [
+                                    'id_order'       => $order->id_order,
+                                    'status'         => $order->status,
+                                    'is_done'        => $isDone,
+                                    'date'           => \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d F Y, H:i') . ' WIB',
+                                    'short_date'     => \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d M Y, H:i') . ' WIB',
+                                    'items'          => $itemsData,
+                                    'courier'        => $order->courier ?? 'Kurir Toko / Reguler',
+                                    'tracking_no'    => $order->tracking_number ?? '-',
+                                    'recipient_name' => $order->recipient_name ?? $u->name,
+                                    'recipient_phone'=> $order->recipient_phone ?? ($u->no_phone ?? '-'),
+                                    'shipping_addr'  => $order->shipping_address ?? ($addresses->where('is_primary', true)->first()->address ?? 'Alamat pengiriman'),
+                                    'payment_method' => strtoupper($order->payment_method),
+                                    'subtotal'       => 'Rp. ' . number_format($oSub, 0, ',', '.'),
+                                    'gift_card'      => $oGift > 0 ? 'Rp. ' . number_format($oGift, 0, ',', '.') : null,
+                                    'shipping_cost'  => 'Rp. ' . number_format($oShip, 0, ',', '.'),
+                                    'total'          => 'Rp. ' . number_format($order->total_price, 0, ',', '.'),
+                                ];
+                            @endphp
+
+                            <div class="order-card" data-status="{{ $filterKey }}" data-order='@json($orderPayload)'>
+                                <div class="order-card-top">
+                                    <div class="order-meta">
+                                        <span class="status-badge {{ $statusClass }}">{{ $statusLabel }}</span>
+                                        <span class="order-date">
+                                            {{ \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d M Y') }}
+                                        </span>
+                                    </div>
+                                    <span class="order-invoice">{{ $order->id_order }}</span>
                                 </div>
-                                <span class="order-invoice">IVR/20220926/XXII/IX/1351917796</span>
-                            </div>
-                            <div class="order-card-body">
-                                <div class="order-thumb"></div>
-                                <div class="order-product-info">
-                                    <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                                    <p>2 barang x Rp. 4.600</p>
+
+                                @foreach ($order->details as $d)
+                                    <div class="order-card-body">
+                                        <div class="order-thumb"
+                                            @if ($d->product && $d->product->img_product)
+                                                style="background-image:url('{{ asset('images/' . $d->product->img_product) }}');background-size:cover;background-position:center;"
+                                            @endif>
+                                        </div>
+                                        <div class="order-product-info">
+                                            <h4>{{ $d->product->name_product ?? 'Custom Buket' }}</h4>
+                                            <p>{{ $d->item_qty }} barang x Rp. {{ number_format($d->item_price, 0, ',', '.') }}</p>
+                                            @if ($d->custom_notes)
+                                                <p style="font-size:11.5px;color:#9a8a91;">{{ $d->custom_notes }}</p>
+                                            @endif
+                                        </div>
+                                        <div class="order-price">Rp. {{ number_format($d->item_price * $d->item_qty, 0, ',', '.') }}</div>
+                                    </div>
+                                @endforeach
+
+                                <div class="order-card-actions" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid #F0E6EB;">
+                                    <div style="font-size:13px; color:#6E5D65;">
+                                        <span>{{ strtoupper($order->payment_method) }} · {{ $order->payment_status === 'paid' ? 'Lunas' : 'Belum bayar' }}</span>
+                                        <span style="margin:0 6px;">|</span>
+                                        <strong style="font-size:14px; color:#2B1922;">Total: Rp. {{ number_format($order->total_price, 0, ',', '.') }}</strong>
+                                    </div>
+
+                                    <div style="display:flex; gap:10px;">
+                                        <button type="button" class="btn-outline-pink btn-open-detail">Lihat Detail Transaksi</button>
+                                        @if (!$isDone)
+                                            <button type="button" class="btn-solid-pink btn-open-lacak">Lacak Pesanan</button>
+                                        @endif
+                                    </div>
                                 </div>
-                                <div class="order-price">Rp. 9.200</div>
                             </div>
-                            <div class="order-card-actions">
-                                <button type="button" class="btn-outline-pink" data-open-modal="modalDetail">Lihat Detail Transaksi</button>
-                                <button type="button" class="btn-solid-pink">Beli Lagi</button>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="text-align:center; color:#6E5D65; padding:40px 0;">
+                                Belum ada pesanan. Yuk mulai pilih buket di katalog!
+                            </p>
+                        @endforelse
                     </div>
                 </div>
 
@@ -223,76 +298,44 @@
                 <div class="tab-panel" id="tab-alamat">
                     <div class="address-toolbar">
                         <input type="text" id="addressSearchInput" class="address-search" placeholder="Tulis nama alamat / kota / tujuan pengiriman">
-                        <button type="button" class="btn-solid-pink">+ Tambah alamat baru</button>
+                        <button type="button" class="btn-solid-pink" id="btnAddAddress">+ Tambah alamat baru</button>
                     </div>
 
                     <div class="address-list" id="addressList">
-                        <div class="address-card">
-                            <span class="status-badge badge-success">Utama</span>
-                            <h4 class="address-title">Michelle Rumah</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <a href="#" class="link-pink">Ubah alamat</a>
+                        @forelse ($addresses as $addr)
+                            <div class="address-card"
+                                data-id="{{ $addr->id }}"
+                                data-utama="{{ $addr->is_primary ? 'true' : 'false' }}"
+                                data-label="{{ $addr->label }}"
+                                data-phone="{{ $addr->phone }}"
+                                data-detail="{{ $addr->address }}">
+                                @if ($addr->is_primary)
+                                    <span class="status-badge badge-success">Utama</span>
+                                @endif
+                                <h4 class="address-title">{{ $addr->label }}</h4>
+                                <p class="address-phone">{{ $addr->phone }}</p>
+                                <div class="address-bottom-row">
+                                    <p class="address-detail">{{ $addr->address }}</p>
+                                    <div class="address-actions">
+                                        <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
+                                        <span class="action-sep">|</span>
+                                        <form action="{{ route('address.destroy', $addr->id) }}" method="POST" style="display:inline"
+                                            onsubmit="return confirm('Hapus alamat ini?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="link-danger btn-delete-address"
+                                                    style="background:none;border:none;padding:0;cursor:pointer;font:inherit;">Hapus</button>
+                                        </form>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="address-card">
-                            <span class="status-badge badge-success">Utama</span>
-                            <h4 class="address-title">Michelle Rumah</h4>
-                            <p class="address-phone">6283146998877</p>
-                            <div class="address-bottom-row">
-                                <p class="address-detail">Harvest City Cluster orchid F jalan Meranti II blok 22 no. 8</p>
-                                <a href="#" class="link-pink">Ubah alamat</a>
-                            </div>
-                        </div>
+                        @empty
+                            <p style="color:#6E5D65; padding:20px 0;">Belum ada alamat tersimpan. Klik "Tambah alamat baru".</p>
+                        @endforelse
                     </div>
                 </div>
-
-                <!-- ================= TAB 4: KEAMANAN ================= -->
-                <div class="tab-panel" id="tab-keamanan">
-                    <h3 class="section-subtitle">Aktivitas Login</h3>
-                    <div class="security-notice">
-                        <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                            <path d="M9 18h6"></path>
-                            <path d="M10 22h4"></path>
-                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-                        </svg>
-                        <p>Bila terdapat aktivitas tidak dikenal, segera klik "Keluar" dan ubah kata sandi.</p>
-                    </div>
-
-                    <div class="device-list">
-                        <div class="device-row">
-                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                            </svg>
-                            <div class="device-info">
-                                <h4>Redmi 9 di Chrome</h4>
-                                <p class="device-ip">111.95.80.100</p>
-                                <span class="status-badge badge-muted">Sesi berakhir</span>
-                            </div>
-                        </div>
-
-                        <div class="device-row">
-                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="2" y1="20" x2="22" y2="20"></line>
-                            </svg>
-                            <div class="device-info">
-                                <h4>Chrome di Windows 10</h4>
-                                <p class="device-ip">111.95.80.100</p>
-                                <span class="status-badge badge-success">Sedang aktif</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="security-footer">
-                        <a href="#" class="link-pink">Keluar dari semua perangkat</a>
-                    </div>
-                </div>
+                
             </section>
-
+            
         </div>
     </main>
 
@@ -305,36 +348,30 @@
             </div>
 
             <div class="modal-body">
-                <span class="status-badge badge-warning">Sedang berlangsung</span>
+                <span class="status-badge badge-warning" id="lacakStatusBadge">Sedang berlangsung</span>
 
                 <div class="modal-meta-list">
                     <div class="modal-meta-row">
                         <span class="meta-label">No Pesanan</span>
-                        <span class="meta-value">IVR/20220926/XXII/IX/1351917796</span>
+                        <span class="meta-value" id="lacakNoPesanan">-</span>
                     </div>
                     <div class="modal-meta-row">
                         <span class="meta-label">Tanggal pembelian</span>
-                        <span class="meta-value">25 November 2026, 11:11 WIB</span>
+                        <span class="meta-value" id="lacakTglBeli">-</span>
                     </div>
                 </div>
 
                 <hr class="modal-divider">
 
                 <h4 class="modal-section-title">Detail produk</h4>
-                <div class="modal-product-row">
-                    <div class="order-thumb"></div>
-                    <div class="order-product-info">
-                        <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                        <p>2 barang x Rp. 4.600</p>
-                    </div>
-                </div>
+                <div id="lacakProductList"></div>
 
                 <div class="progress-header">
                     <h4 class="modal-section-title" style="margin:0;">Progress pesanan</h4>
-                    <span class="progress-percent">60%</span>
+                    <span class="progress-percent" id="lacakProgressText">60%</span>
                 </div>
                 <div class="progress-track">
-                    <div class="progress-fill" style="width: 60%;"></div>
+                    <div class="progress-fill" id="lacakProgressBar" style="width: 60%;"></div>
                 </div>
 
                 <!-- Timeline Status -->
@@ -354,7 +391,7 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Pesanan Dikonfirmasi</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
+                                <span class="timeline-time lacak-step-time">-</span>
                             </div>
                             <p>Pesanan dan pembayaran telah dikonfirmasi.</p>
                         </div>
@@ -375,11 +412,11 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Bunga Sedang Dirangkai</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
+                                <span class="timeline-time lacak-step-time">-</span>
                             </div>
                             <p>Florist sedang merangkai buket pesananmu.</p>
                         </div>
-                        <span class="status-badge badge-warning">Saat ini</span>
+                        <span class="status-badge badge-warning" id="lacakStep2Badge">Saat ini</span>
                     </div>
 
                     <!-- Step 3 -->
@@ -398,7 +435,6 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Siap Diambil / Dikirim</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
                             </div>
                             <p>Buket siap diserahkan kepada pembeli.</p>
                         </div>
@@ -417,7 +453,6 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Pesanan Selesai</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
                             </div>
                             <p>Buket telah diterima oleh pembeli</p>
                         </div>
@@ -437,8 +472,8 @@
                 </div>
 
                 <div class="modal-footer-actions">
-                    <button type="button" class="btn-outline-pink" data-switch-modal="modalDetail">Lihat Detail Transaksi</button>
-                    <button type="button" class="btn-solid-pink">Chat Penjual</button>
+                    <button type="button" class="btn-outline-pink" id="btnSwitchToDetail">Lihat Detail Transaksi</button>
+                    <a href="https://wa.me/6281234567890" target="_blank" class="btn-solid-pink" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Chat Penjual</a>
                 </div>
             </div>
         </div>
@@ -453,29 +488,23 @@
             </div>
 
             <div class="modal-body">
-                <span class="status-badge badge-success">Pesanan Selesai</span>
+                <span class="status-badge badge-success" id="detailStatusBadge">Pesanan Selesai</span>
 
                 <div class="modal-meta-list">
                     <div class="modal-meta-row">
                         <span class="meta-label">No Pesanan</span>
-                        <span class="meta-value">IVR/20220926/XXII/IX/1351917796</span>
+                        <span class="meta-value" id="detailNoPesanan">-</span>
                     </div>
                     <div class="modal-meta-row">
                         <span class="meta-label">Tanggal pembelian</span>
-                        <span class="meta-value">25 November 2026, 11:11 WIB</span>
+                        <span class="meta-value" id="detailTglBeli">-</span>
                     </div>
                 </div>
 
                 <hr class="modal-divider">
 
                 <h4 class="modal-section-title">Detail produk</h4>
-                <div class="modal-product-row">
-                    <div class="order-thumb"></div>
-                    <div class="order-product-info">
-                        <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                        <p>2 barang x Rp. 4.600</p>
-                    </div>
-                </div>
+                <div id="detailProductList"></div>
 
                 <hr class="modal-divider">
 
@@ -483,22 +512,15 @@
                 <div class="shipping-grid">
                     <span class="ship-label">Kurir</span>
                     <span class="ship-colon">:</span>
-                    <span class="ship-val">SiCepat - Regular Package</span>
+                    <span class="ship-val" id="detailCourier">-</span>
 
                     <span class="ship-label">No Resi</span>
                     <span class="ship-colon">:</span>
-                    <span class="ship-val">67676767676</span>
+                    <span class="ship-val" id="detailTrackingNo">-</span>
 
                     <span class="ship-label">Alamat</span>
                     <span class="ship-colon">:</span>
-                    <div class="ship-val">
-                        <strong>Michelle</strong><br>
-                        6283146998877<br>
-                        Harvest City Cluster<br>
-                        orchid F jalan Meranti III blok 22 no. 8<br>
-                        Setu, Kab. Bekasi<br>
-                        Jawa Barat 17320
-                    </div>
+                    <div class="ship-val" id="detailAddress">-</div>
                 </div>
 
                 <hr class="modal-divider">
@@ -507,26 +529,114 @@
                 <div class="payment-rows">
                     <div class="payment-row">
                         <strong>Metode pembayaran</strong>
-                        <span>Mobile Banking</span>
+                        <span id="detailPaymentMethod">-</span>
                     </div>
                     <div class="payment-row">
                         <span>Subtotal harga produk</span>
-                        <span>Rp. 55.000</span>
+                        <span id="detailSubtotal">-</span>
+                    </div>
+                    <div class="payment-row" id="detailGiftRow" style="display:none;">
+                        <span>Kartu ucapan</span>
+                        <span id="detailGiftCard">-</span>
                     </div>
                     <div class="payment-row">
                         <span>Ongkos kirim</span>
-                        <span>Rp. 10.000</span>
+                        <span id="detailShippingCost">-</span>
                     </div>
                     <div class="payment-row total">
                         <strong>Total belanja</strong>
-                        <strong>Rp. 65.000</strong>
+                        <strong id="detailTotal">-</strong>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Footer --}}
+    <!-- ================= MODAL 3: TAMBAH / UBAH ALAMAT ================= -->
+    <div class="modal-overlay" id="modalAlamat">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalAlamatTitle">Tambah Alamat Baru</h3>
+                <button type="button" class="modal-close" data-close-modal>&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formAlamat" class="address-form" method="POST" action="{{ route('address.store') }}">
+                    @csrf
+                    <input type="hidden" name="_method" id="formAlamatMethod" value="POST">
+
+                    <div class="form-group">
+                        <label for="alamatLabel">Label Alamat & Nama Penerima</label>
+                        <input type="text" name="label" id="alamatLabel" class="form-control" placeholder="Contoh: Rumah / Kantor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alamatPhone">Nomor HP</label>
+                        <input type="tel" name="phone" id="alamatPhone" class="form-control" placeholder="Contoh: 6283146998877" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alamatDetail">Alamat Lengkap</label>
+                        <textarea name="address" id="alamatDetail" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" name="is_primary" value="1" id="alamatUtama">
+                        <label for="alamatUtama">Jadikan sebagai alamat utama</label>
+                    </div>
+                    <div class="modal-footer-actions">
+                        <button type="button" class="btn-outline-pink" data-close-modal>Batal</button>
+                        <button type="submit" class="btn-solid-pink">Simpan Alamat</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modalAlamat');
+            const title = document.getElementById('modalAlamatTitle');
+            const form = document.getElementById('formAlamat');
+            const methodInput = document.getElementById('formAlamatMethod');
+            const addressList = document.getElementById('addressList');
+
+            const tab = new URLSearchParams(window.location.search).get('tab');
+            if (tab) {
+                const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+                if (btn) btn.click();
+            }
+            
+            if (!modal || !form) return;
+
+            const storeUrl = "{{ route('address.store') }}";
+            const updateBase = "{{ url('/profile/alamat') }}";
+
+            function openModal(mode, card = null) {
+                form.reset();
+                if (mode === 'edit' && card) {
+                    title.textContent = 'Ubah Alamat';
+                    document.getElementById('alamatLabel').value = card.dataset.label || '';
+                    document.getElementById('alamatPhone').value = card.dataset.phone || '';
+                    document.getElementById('alamatDetail').value = card.dataset.detail || '';
+                    document.getElementById('alamatUtama').checked = card.dataset.utama === 'true';
+                    form.action = `${updateBase}/${card.dataset.id}`;
+                    methodInput.value = 'PUT';
+                } else {
+                    title.textContent = 'Tambah Alamat Baru';
+                    form.action = storeUrl;
+                    methodInput.value = 'POST';
+                    document.getElementById('alamatUtama').checked =
+                        addressList && addressList.querySelectorAll('.address-card').length === 0;
+                }
+                modal.classList.add('show');
+            }
+
+            document.getElementById('btnAddAddress')?.addEventListener('click', () => openModal('add'));
+            addressList?.addEventListener('click', (e) => {
+                const editBtn = e.target.closest('.btn-edit-address');
+                if (editBtn) { e.preventDefault(); openModal('edit', editBtn.closest('.address-card')); }
+            });
+        });
+    </script>
+
     @include('footer')
 
 </body>

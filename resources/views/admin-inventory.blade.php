@@ -23,26 +23,6 @@
 <body class="admin-body">
     @include('admin-sidebar')
 
-    @php
-        $stockSummary = [
-            ['id' => 'summaryTotal', 'label' => 'Total produk', 'value' => 48],
-            ['id' => 'summaryLow', 'label' => 'Stok rendah', 'value' => 3],
-            ['id' => 'summaryEmpty', 'label' => 'Stok habis', 'value' => 1],
-            ['id' => 'summaryRestock', 'label' => 'Perlu restock', 'value' => 4],
-        ];
-
-        $stockItems = [
-            ['name' => 'Scarlet Romance Bouquet', 'category' => 'Bouquet', 'stock' => 42, 'min_stock' => 10],
-            ['name' => 'Meadow Fresh Bouquet', 'category' => 'Bouquet', 'stock' => 35, 'min_stock' => 10],
-            ['name' => 'Red Rose (Tangkai)', 'category' => 'Flower', 'stock' => 5, 'min_stock' => 15],
-            ['name' => 'White Lily (Tangkai)', 'category' => 'Flower', 'stock' => 28, 'min_stock' => 10],
-            ['name' => "Baby's Breath Bunch", 'category' => 'Flower', 'stock' => 0, 'min_stock' => 10],
-            ['name' => 'Korean Matte Wrap - Pink', 'category' => 'Wrapper', 'stock' => 19, 'min_stock' => 10],
-            ['name' => 'Green Floral Mesh', 'category' => 'Wrapper', 'stock' => 4, 'min_stock' => 10],
-            ['name' => 'Natural Kraft Paper', 'category' => 'Wrapper', 'stock' => 31, 'min_stock' => 10],
-        ];
-    @endphp
-
     <main class="admin-main">
         <div class="dashboard-topbar">
             <div class="greeting-box">
@@ -102,7 +82,7 @@
                     <tbody id="inventoryTableBody">
                         @foreach ($stockItems as $index => $item)
                             @php
-                                if ($item['stock'] === 0) {
+                                if ($item['stock'] == 0) {
                                     $statusClass = 'out';
                                     $statusText = 'Habis';
                                 } elseif ($item['stock'] <= $item['min_stock']) {
@@ -115,6 +95,8 @@
                             @endphp
                             <tr
                                 data-index="{{ $index }}"
+                                data-id="{{ $item['id'] }}"
+                                data-type="{{ $item['type'] }}"
                                 data-name="{{ $item['name'] }}"
                                 data-category="{{ $item['category'] }}"
                                 data-stock="{{ $item['stock'] }}"
@@ -147,8 +129,13 @@
                 </button>
             </div>
 
-            <form id="restockForm" class="admin-modal-form">
-                <input type="hidden" id="restockRowIndex">
+            <form id="restockForm" class="admin-modal-form"
+                method="POST"
+                action="{{ route('admin-inventory.restock') }}">
+                @csrf
+
+                <input type="hidden" id="restockItemId" name="id">
+                <input type="hidden" id="restockItemType" name="type">
 
                 <div class="form-group">
                     <label>Nama Produk</label>
@@ -162,7 +149,7 @@
                     </div>
                     <div class="form-group">
                         <label for="restockAddQty">Jumlah Tambah</label>
-                        <input type="number" id="restockAddQty" min="1" value="10" required>
+                        <input type="number" id="restockAddQty" name="quantity" min="1" value="10" required>
                     </div>
                 </div>
 
@@ -182,36 +169,107 @@
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
+          
+          
+            <form id="addStockForm" class="admin-modal-form"
+                method="POST"
+                action="{{ route('admin-inventory.add-stock') }}">
 
-            <form id="addStockForm" class="admin-modal-form">
-                <div class="form-group">
-                    <label for="newStockName">Nama Produk</label>
-                    <input type="text" id="newStockName" placeholder="Contoh: Coral Charm Peony" required>
-                </div>
+                @csrf
 
+                <input type="hidden" id="newStockProductId" name="product_id">
+
+                <!-- Nama Produk Bouquet: searchable dropdown -->
+               <!-- Searchable Dropdown Semua Kategori -->
+            <div class="form-group">
+                <label for="newStockName">Nama Produk</label>
+
+                <input
+                    type="text"
+                    id="newStockName"
+                    name="product_name"
+                    list="productOptions"
+                    placeholder="Ketik atau pilih produk..."
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="hidden"
+                    id="newStockProductId"
+                    name="item_id"
+                >
+
+                <datalist id="productOptions">
+
+                    <!-- Produk Bouquet dari tabel products -->
+                    @foreach ($products as $product)
+                        <option
+                            value="{{ $product->name_product }}"
+                            data-id="{{ $product->id_product }}"
+                            data-category="Bouquet">
+                        </option>
+                    @endforeach
+
+                    <!-- Flower dan Wrapper dari inventory_items -->
+                    @foreach ($inventoryItems as $item)
+                        <option
+                            value="{{ $item->name }}"
+                            data-id="{{ $item->id }}"
+                            data-category="{{ $item->category }}">
+                        </option>
+                    @endforeach
+
+                </datalist>
+            </div>
+
+                <!-- Kategori -->
                 <div class="form-group">
                     <label for="newStockCategory">Kategori</label>
-                    <select id="newStockCategory">
+                    <select id="newStockCategory" name="category" required>
                         <option value="Bouquet">Bouquet</option>
                         <option value="Flower">Flower</option>
                         <option value="Wrapper">Wrapper</option>
                     </select>
                 </div>
 
+                <!-- Stok -->
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="newStockQty">Stok Awal</label>
-                        <input type="number" id="newStockQty" min="0" value="15" required>
+                        <input
+                            type="number"
+                            id="newStockQty"
+                            name="stock"
+                            min="0"
+                            value="15"
+                            required
+                        >
                     </div>
+
                     <div class="form-group">
                         <label for="newStockMin">Min. Stok</label>
-                        <input type="number" id="newStockMin" min="1" value="10" required>
+                        <input
+                            type="number"
+                            id="newStockMin"
+                            name="min_stock"
+                            min="0"
+                            value="10"
+                            required
+                        >
                     </div>
                 </div>
 
                 <div class="admin-modal-actions">
-                    <button type="button" class="btn-modal-cancel" data-close-modal="addStockModalOverlay">Batal</button>
-                    <button type="submit" class="btn-modal-save">Tambah ke Daftar</button>
+                    <button type="button"
+                        class="btn-modal-cancel"
+                        data-close-modal="addStockModalOverlay">
+                        Batal
+                    </button>
+
+                    <button type="submit" class="btn-modal-save">
+                        Tambah ke Daftar
+                    </button>
                 </div>
             </form>
         </div>

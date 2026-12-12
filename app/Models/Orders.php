@@ -3,27 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Orders extends Model
 {
     protected $table = 'orders';
-
     protected $primaryKey = 'id_order';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id_order',
-        'id_user',
-        'order_type',
-        'fulfillment_method',
-        'delivery_address',
-        'status',
-        'payment_status',
-        'total_price',
-        'order_date',
+        'id_order', 'id_user', 'order_type', 'fulfillment_method',
+        'delivery_address', 'status', 'payment_status', 'payment_method',
+        'total_price', 'shipping_cost', 'order_date',
     ];
 
     public function user(): BelongsTo

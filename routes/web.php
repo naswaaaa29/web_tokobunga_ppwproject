@@ -1,73 +1,107 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\AddressController;
+use App\Http\Controllers\PricingController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/beranda', function () {
-    return view('beranda');
-});
+Route::get('/beranda', [CatalogController::class, 'home'])
+    ->name('beranda');
 
-Route::get('/login', function () {
-    return view('login');
-});
+Route::get('/signup', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/signup', [AuthController::class, 'register']);
 
-Route::get('/signup', function () {
-    return view('daftar');
-});
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/custom-buket', function () {
     return view('custom-buket');
 })->name('custom-buket');
 
-Route::get('/catalogue', function () {
-    return view('katalog');
+Route::get('/syarat-dan-ketentuan', function () {
+    return view('s&k');
 });
 
-Route::get('/keranjang', function () {
-    return view('keranjang');
-})->name('checkout');
-
-Route::get('/pembayaran', function () {
-    return view('pembayaran');
-});
-
-Route::get('/keranjang', function () {
-    return view('keranjang');
-});
+Route::get('/catalogue', [CatalogController::class, 'index'])->name('catalogue');
 
 Route::get('/kartu', function () {
     return view('kartu');
 });
-Route::get('/admin-dashboard', function () {
-    return view('admin-dashboard');
-})->name('admin-dashboard');
 
-Route::get('/admin-catalog', function () {
-    return view('admin-catalog');
-})->name('admin-catalog');
 
-Route::get('/admin-inventory', function () {
-    return view('admin-inventory');
-})->name('admin-inventory');
+Route::middleware('auth')->group(function () {
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+    Route::put('/profile/biodata', [ProfileController::class, 'updateBiodata'])->name('profile.biodata');
+    Route::post('/profile/alamat', [AddressController::class, 'store'])->name('address.store');
+    Route::put('/profile/alamat/{id}', [AddressController::class, 'update'])->name('address.update');
+    Route::delete('/profile/alamat/{id}', [AddressController::class, 'destroy'])->name('address.destroy');
+    Route::delete('/keranjang/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 
-Route::get('/admin-pricing', function () {
-    return view('admin-pricing');
-})->name('admin-pricing');
+    // Keranjang
+    Route::get('/keranjang', [CartController::class, 'index'])->name('keranjang');
+    Route::post('/keranjang/add-custom', [CartController::class, 'addCustom'])->name('cart.addCustom');
+    Route::post('/keranjang/add/{id_product}', [CartController::class, 'add'])->name('cart.add');
+    Route::post('/keranjang/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+
+    // Pembayaran
+    Route::get('/pembayaran', [PaymentController::class, 'index'])->name('pembayaran');
+    Route::post('/pembayaran', [PaymentController::class, 'store'])->name('pembayaran.store');
+    Route::get('/pembayaran/berhasil/{id}', [PaymentController::class, 'success'])->name('pembayaran.success');
+});
+
+Route::middleware('admin')->group(function () {
+    Route::get('/admin-dashboard', function () {
+        return view('admin-dashboard');
+    })->name('admin-dashboard');
+
+    Route::get('/admin-catalog', [ProductsController::class, 'index'])->name('admin-catalog');
+    Route::post('/admin-catalog', [ProductsController::class, 'store'])->name('products.store');
+    Route::put('/admin-catalog/{id}', [ProductsController::class, 'update'])->name('products.update');
+    Route::delete('/admin-catalog/{id}', [ProductsController::class, 'destroy'])->name('products.destroy');
+
+    Route::get('/admin-inventory', [InventoryController::class, 'index'])
+    ->name('admin-inventory');
+    Route::post('/admin-inventory/restock', [InventoryController::class, 'restock'])
+    ->name('admin-inventory.restock');
+    Route::post('/admin-inventory/add-stock', [InventoryController::class, 'addStock'])
+    ->name('admin-inventory.add-stock');
+
+    // Admin Pricing
+    Route::get('/admin-pricing', [PricingController::class, 'index'])
+        ->name('admin-pricing');
+
+    Route::post('/admin-pricing/update-price', [PricingController::class, 'updatePrice'])
+        ->name('admin-pricing.update-price');
+    
+    Route::post('/admin-pricing/bulk-update', [PricingController::class, 'bulkUpdate'])
+    ->name('admin-pricing.bulk-update');
+    // Promo Pricing
+    Route::post('/admin-pricing/promotions', [PricingController::class, 'savePromotion'])
+        ->name('admin-pricing.promotions.save');
+
+    Route::delete('/admin-pricing/promotions/{id}', [PricingController::class, 'deletePromotion'])
+        ->name('admin-pricing.promotions.delete');
+
 
     Route::get('/admin-orders', function () {
         return view('admin-orders');
     })->name('admin-orders');
 
-Route::get('/admin-statistics', function () {
-    return view('admin-statistics');
-})->name('admin-statistics');
-
-Route::get('/syarat-dan-ketentuan', function () {
-    return view('s&k');
+    Route::get('/admin-statistics', function () {
+        return view('admin-statistics');
+    })->name('admin-statistics');
 });

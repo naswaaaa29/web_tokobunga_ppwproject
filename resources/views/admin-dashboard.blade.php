@@ -111,10 +111,6 @@
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ url('/') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>

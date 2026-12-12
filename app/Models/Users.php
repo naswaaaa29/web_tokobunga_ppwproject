@@ -2,16 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Users extends Model
+class Users extends Authenticatable
 {
     protected $table = 'users';
-
     protected $primaryKey = 'id_user';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
 
     protected $fillable = [
@@ -21,8 +19,13 @@ class Users extends Model
         'password',
         'role',
         'no_phone',
-        'address'
+        'address',
+        'birth_date',
+        'gender',
+        'photo',
     ];
+
+    protected $hidden = ['password'];
 
     public function orders(): HasMany
     {

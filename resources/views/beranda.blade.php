@@ -36,8 +36,8 @@
                 <p>Pilih dari katalog atau rancang sendiri buketmu dengan preview langsung. Status pesanan bisa dicek kapan saja, tanpa menunggu balasan chat.</p>
 
                 <div class='hero-btn'>
-                    <a href='#' class='katalog-btn'>Lihat katalog</a>
-                    <a href='#' class='custom-btn'>Rancang Buket</a>
+                    <a href='{{ url("/catalogue") }}' class='katalog-btn'>Lihat katalog</a>
+                    <a href='{{ url("/custom-buket")}}' class='custom-btn'>Rancang Buket</a>
                 </div>
             </div>
 
@@ -53,73 +53,99 @@
                 <h2>KATALOG</h2>
                 <h3>Paling Banyak Dipesan</h3>
             </div>
-            <a href='#' class='lihat-semua'>Lihat Semua &rarr;</a>
+            <a href='{{ url("/catalogue") }}' class='lihat-semua'>Lihat Semua &rarr;</a>
         </div>
 
-        @php
-            $featuredProducts = [
-                [
-                    'name' => 'Meadow Fresh Bouquet',
-                    'price' => 185000,
-                    'desc' => 'Keharuman lembut bunga lily putih yang berpadu ceria dengan daisy kuning dan putih di tengah balutan mesh hijau sejuk. Hadir membawa suasana segar yang menenangkan.',
-                    'badge' => 'Best Seller',
-                    'badge_class' => 'bestseller',
-                    'img' => 'Meadow Fresh.png',
-                    'is_out' => false,
-                ],
-                [
-                    'name' => 'Golden Sunshine Bouquet',
-                    'price' => 220000,
-                    'desc' => "Matahari cerah yang berpadu manis dengan baby's breath. Buket penuh energi positif untuk penyemangat hari.",
-                    'badge' => 'Stok Terbatas',
-                    'badge_class' => 'stok-terbatas',
-                    'img' => 'Golden Sunshine.png',
-                    'is_out' => false,
-                ],
-                [
-                    'name' => 'Rustic Memories Bouquet',
-                    'price' => 150000,
-                    'desc' => "Perpaduan estetik bernuansa earth tone dari mawar kering, bulu pampas lembut, bunny tails, dan baby's breath. Keindahan abadi yang tidak pernah layu.",
-                    'badge' => 'Stok Habis',
-                    'badge_class' => 'stok-habis',
-                    'img' => 'Rustic Memories.png',
-                    'is_out' => true,
-                ],
-            ];
-        @endphp
 
-        <div class="produk-grid">
-            @foreach ($featuredProducts as $item)
-                <div class="produk-card {{ $item['is_out'] ? 'stok-habis' : '' }}">
-                    <div class="produk-img">
-                        <span class="badge {{ $item['badge_class'] }}">{{ $item['badge'] }}</span>
-                        <img src="{{ asset('images/' . $item['img']) }}" alt="{{ $item['name'] }}">
-                    </div>
+       
+    <div class="produk-grid">
+        @forelse ($featuredProducts as $item)
 
-                    <div class="produk-detail">
-                        <h3 class="nama-produk">{{ $item['name'] }}</h3>
-                        <p class="harga-produk">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
-                        <p class="deskripsi-produk">{{ $item['desc'] }}</p>
-                    </div>
+            @php
+                $isOut = !$item->is_available || $item->status === 'out';
 
-                    <div class="produk-btn">
-                        <div class="qty-control">
-                            <button type="button" class="qty-btn minus" disabled>
-                                <span class="material-symbols-outlined">remove</span>
-                            </button>
-                            <span class="qty-nilai">1</span>
-                            <button type="button" class="qty-btn plus" {{ $item['is_out'] ? 'disabled' : '' }}>
-                                <span class="material-symbols-outlined">add</span>
-                            </button>
-                        </div>
+                $isBestSeller = $loop->first
+                    && $item->order_details_count > 0;
 
-                        <button type="button" class="btn-tambah" {{ $item['is_out'] ? 'disabled' : '' }}>
+                $badgeClass = match (true) {
+                    $isOut => 'stok-habis',
+                    $item->status === 'low' => 'stok-terbatas',
+                    $item->status === 'best' || $isBestSeller => 'bestseller',
+                    default => 'tersedia',
+                };
+
+                $badgeLabel = match (true) {
+                    $isOut => 'Stok Habis',
+                    $item->status === 'low' => 'Stok Terbatas',
+                    $item->status === 'best' || $isBestSeller => 'Best Seller',
+                    default => 'Stok Tersedia',
+                };
+            @endphp
+
+            <div class="produk-card {{ $isOut ? 'stok-habis' : '' }}"
+                data-id="{{ $item->id_product }}">
+
+                <div class="produk-img">
+                    <span class="badge {{ $badgeClass }}">
+                        {{ $badgeLabel }}
+                    </span>
+
+                    @if ($item->img_product)
+                        <img
+                            src="{{ asset('images/' . $item->img_product) }}"
+                            alt="{{ $item->name_product }}"
+                        >
+                    @else
+                        <span class="material-symbols-outlined">
+                            local_florist
+                        </span>
+                    @endif
+                </div>
+
+                <div class="produk-detail">
+                    <h3 class="nama-produk">
+                        {{ $item->name_product }}
+                    </h3>
+
+                    <p class="harga-produk">
+                        Rp {{ number_format($item->product_price, 0, ',', '.') }}
+                    </p>
+
+                    <p class="deskripsi-produk">
+                        {{ $item->description }}
+                    </p>
+                </div>
+
+                <div class="produk-btn">
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn minus" disabled>
+                            <span class="material-symbols-outlined">remove</span>
+                        </button>
+
+                        <span class="qty-nilai">1</span>
+
+                        <button type="button"
+                            class="qty-btn plus"
+                            {{ $isOut ? 'disabled' : '' }}>
                             <span class="material-symbols-outlined">add</span>
                         </button>
                     </div>
+
+                    <button type="button"
+                        class="btn-tambah"
+                        {{ $isOut ? 'disabled' : '' }}>
+                        <span class="material-symbols-outlined">
+                            shopping_cart
+                        </span>
+                    </button>
                 </div>
-            @endforeach
-        </div>        
+            </div>
+
+        @empty
+            <p>Belum ada produk yang tersedia.</p>
+        @endforelse
+    </div>
+            
     </section>
 
     <section class='carapesan-section' id='cara-pesan'>
@@ -167,49 +193,53 @@
 
         <div class="faq-list">
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Bagaimana cara memesan buket?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Bagaimana cara memesan buket?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Kamu bisa memilih buket siap kirim melalui menu Katalog atau merancang sendiri di menu Custom Buket, lalu menambahkannya ke keranjang. Setelah masuk ke akunmu, lengkapi detail pemesanan, tulis isi kartu ucapan jika diperlukan, pilih metode pengambilan/pengiriman, dan selesaikan pembayaran.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Apakah buket bisa diambil di toko?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Apakah buket bisa diambil di toko?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Bisa. Saat proses pemesanan di halaman keranjang belanja, kamu dapat memilih opsi Ambil di Toko sesuai jadwal yang tersedia, atau memilih layanan Pengiriman ke alamat tujuan yang tersimpan pada menu Daftar Alamat di profilmu.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Berapa lama buket dikerjakan?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Berapa lama buket dikerjakan?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Untuk buket pada Katalog yang berstatus Stok Tersedia, pesanan diproses pada hari yang sama setelah pembayaran terverifikasi. Sementara itu, untuk pesanan Custom Buket atau pesanan dalam jumlah banyak membutuhkan waktu pengerjaan sekitar 2–4 hari tergantung tingkat kerumitan rangkaian.
                     </p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <button type="button" class="faq-question">                        <span>Bagaimana cara melihat status pesananku?</span>
+                <button type="button" class="faq-question">                        
+                    <span>Bagaimana cara melihat status pesananku?</span>
                     <span class="material-symbols-outlined open-faq">keyboard_arrow_down</span>
                 </button>
 
                 <div class="faq-answer">
                     <p>
-                        Pilih buket dari katalog atau rancang sendiri di halaman custom. Setelah itu masuk ke akunmu, tulis kartu ucapan jika mau, isi detail pemesanan, lalu lakukan pembayaran.
+                        Setelah daftar dan masuk ke akun Florea, buka menu Pesananku pada navigasi atas. Di halaman tersebut kamu dapat memantau status pesananmu secara berkala, mulai dari Menunggu Pembayaran, Sedang Berlangsung (diproses/dikirim), hingga melihat rincian transaksi sebelumnya di tab Riwayat Pemesanan.
                     </p>
                 </div>
             </div>

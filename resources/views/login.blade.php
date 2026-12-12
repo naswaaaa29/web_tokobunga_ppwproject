@@ -32,12 +32,10 @@
 
     <main>
         <div class="auth-container">
-            <!-- Sisi Kiri: Buket Mawar Merah -->
             <div class="auth-visual">
                 <img src="{{ asset('images/scarlet romance.png') }}" alt="Buket Mawar Merah Florea">
             </div>
 
-            <!-- Sisi Kanan: Form Masuk -->
             <div class="auth-card">
                 <div class="auth-card-header">
                     <h1 class="auth-heading">MASUK</h1>
@@ -47,22 +45,30 @@
 
                 <hr>
 
-                <form action="{{ url('/login') }}" method="POST" class="auth-form">
+                <form action="{{ url('/login') }}" method="POST" class="auth-form" id="loginForm" novalidate>
+                    @csrf
 
-                    <div class="form-group">
+                    <div class="form-group {{ $errors->has('email') ? 'has-error' : '' }}" id="emailGroup">
                         <label for="email" class="form-label">EMAIL</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            class="form-input"
-                            placeholder="email@email.com"
-                            value="{{ old('email') }}"
-                            required
-                        >
+                        <div class="input-wrapper">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-input"
+                                placeholder="email@email.com"
+                                value="{{ old('email') }}"
+                                required
+                            >
+                            <span class="material-symbols-outlined input-error-icon">error</span>
+                        </div>
+                        <p class="field-error-msg" id="emailError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">{{ $errors->first('email') }}</span>
+                        </p>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group {{ $errors->has('password') ? 'has-error' : '' }}" id="passwordGroup">
                         <label for="password" class="form-label">KATA SANDI</label>
                         <div class="password-wrapper">
                             <input
@@ -73,14 +79,25 @@
                                 placeholder="Masukkan kata sandi"
                                 required
                             >
+                            <span class="material-symbols-outlined input-error-icon">error</span>
                             <button type="button" class="toggle-password" data-target="password">
                                 <span class="material-symbols-outlined">visibility_off</span>
                             </button>
                         </div>
+                        <p class="field-error-msg" id="passwordError">
+                            <span class="material-symbols-outlined">error</span>
+                            <span class="error-text">{{ $errors->first('password') }}</span>
+                        </p>
                     </div>
 
                     <div class="forgot-password">
                         <a href="#" class="auth-link">Lupa kata sandi?</a>
+                    </div>
+
+                    <!-- Banner Error di Bawah (di atas tombol Masuk) -->
+                    <div class="auth-alert {{ ($errors->has('login') || session('error')) ? '' : 'is-hidden' }}" id="loginAlert">
+                        <span class="material-symbols-outlined">error</span>
+                        <span id="loginAlertText">{{ $errors->first('login') ?: session('error', 'Email atau Password salah. Coba lagi') }}</span>
                     </div>
 
                     <button type="submit" class="btn-submit">Masuk</button>
