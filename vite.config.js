@@ -37,7 +37,8 @@ export default defineConfig({
                 'resources/css/admin-orders.css',
                 'resources/js/admin-orders.js',
                 'resources/css/admin-statistics.css',
-                'resources/js/admin-statistics.js'
+                'resources/js/admin-statistics.js',
+                'resources/css/s&k.css'
             ],
             refresh: true,
         }),

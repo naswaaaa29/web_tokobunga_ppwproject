@@ -95,7 +95,7 @@
                     <label class="checkbox-group">
                         <input type="checkbox" name="terms" required>
                         <span>
-                            Saya setuju dengan <a href="#" class="auth-link">syarat dan ketentuan</a> yang berlaku
+                            Saya setuju dengan <a href="{{ url('/syarat-dan-ketentuan')}}" class="auth-link">syarat dan ketentuan</a> yang berlaku
                         </span>
                     </label>
 

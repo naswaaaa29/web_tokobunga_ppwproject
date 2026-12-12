@@ -72,7 +72,7 @@
 
                     <button type="button" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
-                        <span>Logout</span>
+                        <span>Keluar</span>
                     </button>
                 </div>
             </div>

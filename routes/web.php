@@ -67,3 +67,7 @@ Route::get('/admin-pricing', function () {
 Route::get('/admin-statistics', function () {
     return view('admin-statistics');
 })->name('admin-statistics');
+
+Route::get('/syarat-dan-ketentuan', function () {
+    return view('s&k');
+});

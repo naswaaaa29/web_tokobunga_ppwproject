@@ -157,7 +157,7 @@
         </div>
     </section>
 
-    <section class='faq-section'>
+    <section class='faq-section' id='faq'>
         <div class='subheader'>
             <div class='subheading'>
                 <h2>FAQ</h2>
