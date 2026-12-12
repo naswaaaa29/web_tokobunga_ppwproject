@@ -1,45 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // ================= 1. NAVIGASI TAB & QUERY PARAMETER =================
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     const navPesananku = document.getElementById('navPesananku');
 
-    tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const target = btn.dataset.tab;
+    function activateTab(target) {
+        const targetBtn = document.querySelector(`.tab-btn[data-tab="${target}"]`);
+        const targetPanel = document.getElementById(`tab-${target}`);
+        if (!targetBtn || !targetPanel) return;
 
-            tabBtns.forEach((b) => b.classList.remove('active'));
-            tabPanels.forEach((p) => p.classList.remove('active'));
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
 
-            btn.classList.add('active');
-            document.getElementById(`tab-${target}`).classList.add('active');
+        targetBtn.classList.add('active');
+        targetPanel.classList.add('active');
 
-            if (navPesananku) {
-                navPesananku.classList.toggle('active', target === 'riwayat');
-            }
-        });
-    });
-
-    function activateTabFromHash() {
-        const hash = window.location.hash;
-        if (!hash) return;
-
-        const tabName = hash.replace('#tab-', '');
-        const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-
-        if (targetBtn) {
-            targetBtn.click();
+        if (navPesananku) {
+            navPesananku.classList.toggle('active', target === 'riwayat');
         }
     }
 
-    activateTabFromHash();
-    window.addEventListener('hashchange', activateTabFromHash);
+    tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
 
+    function syncTabFromUrl() {
+        const urlTab = new URLSearchParams(window.location.search).get('tab');
+        const hashTab = window.location.hash ? window.location.hash.replace('#tab-', '') : null;
+        const target = urlTab || hashTab;
+        if (target) activateTab(target);
+    }
+
+    syncTabFromUrl();
+    window.addEventListener('hashchange', syncTabFromUrl);
+
+    // ================= 2. ACCORDION SIDEBAR =================
     document.querySelectorAll('[data-accordion]').forEach((header) => {
         header.addEventListener('click', () => {
-            header.closest('.sidebar-group').classList.toggle('collapsed');
+            header.closest('.sidebar-group')?.classList.toggle('collapsed');
         });
     });
 
+    // ================= 3. FILTER STATUS RIWAYAT PESANAN =================
     const filterPills = document.querySelectorAll('.filter-pill');
     const orderCards = document.querySelectorAll('.order-card');
 
@@ -51,17 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
             pill.classList.add('active');
 
             orderCards.forEach((card) => {
-                if (filter === 'semua' || card.dataset.status === filter) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (filter === 'semua' || card.dataset.status === filter)
+                    ? 'block'
+                    : 'none';
             });
         });
     });
 
+    // ================= 4. PENCARIAN ALAMAT =================
     const searchInput = document.getElementById('addressSearchInput');
-
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             const keyword = e.target.value.toLowerCase();
@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ================= 5. PREVIEW FOTO PROFIL =================
     const photoInput = document.getElementById('photoInput');
     const photoPreview = document.getElementById('photoPreview');
 
@@ -88,6 +89,114 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ================= 6. POP-UP DETAIL TRANSAKSI & LACAK PESANAN =================
+    const modalLacak = document.getElementById('modalLacak');
+    const modalDetail = document.getElementById('modalDetail');
+    let activeOrderData = null;
+
+    function renderProductRows(containerId, items) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = items.map((item) => `
+            <div class="modal-product-row" style="margin-bottom: 10px;">
+                <div class="order-thumb" style="${item.img ? `background-image:url('${item.img}');background-size:cover;background-position:center;` : ''}"></div>
+                <div class="order-product-info">
+                    <h4>${item.name}</h4>
+                    <p>${item.qty} barang x ${item.price}</p>
+                    ${item.notes ? `<p style="font-size:11.5px;color:#9a8a91;">${item.notes}</p>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openDetailModal(data) {
+        activeOrderData = data;
+
+        const badge = document.getElementById('detailStatusBadge');
+        if (badge) {
+            badge.textContent = data.is_done ? 'Pesanan Selesai' : 'Sedang berlangsung';
+            badge.className = `status-badge ${data.is_done ? 'badge-success' : 'badge-warning'}`;
+        }
+
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setText('detailNoPesanan', data.id_order);
+        setText('detailTglBeli', data.date);
+        renderProductRows('detailProductList', data.items);
+
+        setText('detailCourier', data.courier);
+        setText('detailTrackingNo', data.tracking_no);
+
+        const addrEl = document.getElementById('detailAddress');
+        if (addrEl) {
+            addrEl.innerHTML = `
+                <strong>${data.recipient_name}</strong><br>
+                ${data.recipient_phone}<br>
+                ${data.shipping_addr}
+            `;
+        }
+
+        setText('detailPaymentMethod', data.payment_method);
+        setText('detailSubtotal', data.subtotal);
+
+        const giftRow = document.getElementById('detailGiftRow');
+        if (giftRow) {
+            if (data.gift_card) {
+                giftRow.style.display = 'flex';
+                setText('detailGiftCard', data.gift_card);
+            } else {
+                giftRow.style.display = 'none';
+            }
+        }
+
+        setText('detailShippingCost', data.shipping_cost);
+        setText('detailTotal', data.total);
+
+        modalLacak?.classList.remove('show');
+        modalDetail?.classList.add('show');
+    }
+
+    function openLacakModal(data) {
+        activeOrderData = data;
+
+        const noEl = document.getElementById('lacakNoPesanan');
+        const tglEl = document.getElementById('lacakTglBeli');
+        if (noEl) noEl.textContent = data.id_order;
+        if (tglEl) tglEl.textContent = data.date;
+
+        renderProductRows('lacakProductList', data.items);
+
+        document.querySelectorAll('.lacak-step-time').forEach((el) => {
+            el.textContent = data.short_date;
+        });
+
+        modalDetail?.classList.remove('show');
+        modalLacak?.classList.add('show');
+    }
+
+    // Klik tombol "Lihat Detail Transaksi" / "Lacak Pesanan" pada card order
+    document.querySelector('.order-list')?.addEventListener('click', (e) => {
+        const detailBtn = e.target.closest('.btn-open-detail');
+        const lacakBtn = e.target.closest('.btn-open-lacak');
+        if (!detailBtn && !lacakBtn) return;
+
+        const card = e.target.closest('.order-card');
+        if (!card || !card.dataset.order) return;
+
+        const orderData = JSON.parse(card.dataset.order);
+        if (detailBtn) openDetailModal(orderData);
+        if (lacakBtn) openLacakModal(orderData);
+    });
+
+    // Tombol "Lihat Detail Transaksi" dari dalam modal Lacak Pesanan
+    document.getElementById('btnSwitchToDetail')?.addEventListener('click', () => {
+        if (activeOrderData) openDetailModal(activeOrderData);
+    });
+
+    // ================= 7. KONTROL UMUM MODAL (BUKA / TUTUP / SWITCH) =================
     document.querySelectorAll('[data-open-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const modal = document.getElementById(btn.dataset.openModal);
@@ -97,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            btn.closest('.modal-overlay').classList.remove('show');
+            btn.closest('.modal-overlay')?.classList.remove('show');
         });
     });
 
@@ -111,24 +220,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-switch-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            btn.closest('.modal-overlay').classList.remove('show');
+            btn.closest('.modal-overlay')?.classList.remove('show');
             const targetModal = document.getElementById(btn.dataset.switchModal);
             if (targetModal) targetModal.classList.add('show');
         });
     });
 
-    // 7. Inline Editing Biodata Diri & Kontak
-    const bulanIndo = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-
-    const formatTanggalIndo = (isoDate) => {
-        if (!isoDate) return '';
-        const [year, month, day] = isoDate.split('-');
-        return `${parseInt(day, 10)} ${bulanIndo[parseInt(month, 10) - 1]} ${year}`;
-    };
-
+    // ================= 8. INLINE EDITING NAMA & EMAIL =================
     document.querySelectorAll('.btn-inline-edit').forEach((btn) => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -138,28 +236,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const type = row.dataset.type || 'text';
             const rawValue = row.dataset.raw || valueSpan.textContent.trim();
 
-            // Sembunyikan teks lama & tombol Ubah
             valueSpan.style.display = 'none';
             btn.style.display = 'none';
 
-            // Buat input sesuai tipe field
-            let inputEl;
-            if (type === 'select') {
-                inputEl = document.createElement('select');
-                ['Wanita', 'Pria'].forEach((opsi) => {
-                    const option = document.createElement('option');
-                    option.value = opsi;
-                    option.textContent = opsi;
-                    if (opsi === rawValue) option.selected = true;
-                    inputEl.appendChild(option);
-                });
-            } else {
-                inputEl = document.createElement('input');
-                inputEl.type = type;
-                inputEl.value = rawValue;
-            }
-
+            const inputEl = document.createElement('input');
+            inputEl.type = type;
+            inputEl.value = rawValue;
             inputEl.className = 'inline-edit-input';
+
             row.insertBefore(inputEl, btn);
             inputEl.focus();
 
@@ -169,15 +253,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 finished = true;
 
                 const newVal = inputEl.value.trim();
-
                 if (save && newVal !== '') {
                     row.dataset.raw = newVal;
-                    valueSpan.textContent = (type === 'date')
-                        ? formatTanggalIndo(newVal)
-                        : newVal;
+                    valueSpan.textContent = newVal;
 
-                    // Jika yang diubah adalah Nama, ikut update nama di sidebar kiri
-                    if (row.querySelector('.info-label').textContent.trim() === 'Nama') {
+                    if (row.querySelector('.info-label')?.textContent.trim() === 'Nama') {
                         const sidebarName = document.querySelector('.user-display-name');
                         if (sidebarName) sidebarName.textContent = newVal;
                     }
@@ -188,7 +268,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.style.display = '';
             };
 
-            // Enter untuk simpan, Escape untuk batal
             inputEl.addEventListener('keydown', (ev) => {
                 if (ev.key === 'Enter') {
                     ev.preventDefault();
@@ -198,159 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Simpan otomatis saat klik di luar kolom atau ganti dropdown
             inputEl.addEventListener('blur', () => finishEdit(true));
-            if (type === 'select') {
-                inputEl.addEventListener('change', () => finishEdit(true));
-            }
         });
     });
-    // ================= CRUD DAFTAR ALAMAT =================
-    // const modalAlamat = document.getElementById('modalAlamat');
-    const modalAlamatTitle = document.getElementById('modalAlamatTitle');
-    const formAlamat = document.getElementById('formAlamat');
-    const btnAddAddress = document.getElementById('btnAddAddress');
-    const addressList = document.getElementById('addressList');
-
-    const inputAlamatId = document.getElementById('alamatId');
-    const inputAlamatLabel = document.getElementById('alamatLabel');
-    const inputAlamatPhone = document.getElementById('alamatPhone');
-    const inputAlamatDetail = document.getElementById('alamatDetail');
-    const inputAlamatUtama = document.getElementById('alamatUtama');
-
-    function openAlamatModal(mode, card = null) {
-        formAlamat.reset();
-        if (mode === 'add') {
-            modalAlamatTitle.textContent = 'Tambah Alamat Baru';
-            inputAlamatId.value = '';
-            inputAlamatUtama.checked = addressList.children.length === 0;
-        } else if (mode === 'edit' && card) {
-            modalAlamatTitle.textContent = 'Ubah Alamat';
-            inputAlamatId.value = card.dataset.id;
-            inputAlamatLabel.value = card.querySelector('.address-title').textContent.trim();
-            inputAlamatPhone.value = card.querySelector('.address-phone').textContent.trim();
-            inputAlamatDetail.value = card.querySelector('.address-detail').textContent.trim();
-            inputAlamatUtama.checked = card.dataset.utama === 'true';
-        }
-        modalAlamat.classList.add('show');
-    }
-
-    // Buka modal tambah
-    if (btnAddAddress) {
-        btnAddAddress.addEventListener('click', () => openAlamatModal('add'));
-    }
-
-    // Event delegation untuk Ubah & Hapus pada card alamat
-    if (addressList) {
-        addressList.addEventListener('click', (e) => {
-            const editBtn = e.target.closest('.btn-edit-address');
-            const deleteBtn = e.target.closest('.btn-delete-address');
-
-            if (editBtn) {
-                e.preventDefault();
-                const card = editBtn.closest('.address-card');
-                openAlamatModal('edit', card);
-            }
-
-            if (deleteBtn) {
-                e.preventDefault();
-                const card = deleteBtn.closest('.address-card');
-                const title = card.querySelector('.address-title').textContent;
-                if (confirm(`Hapus alamat "${title}"?`)) {
-                    card.remove();
-                }
-            }
-        });
-    }
-
-    // Simpan alamat baru atau hasil edit
-    // if (formAlamat) {
-    //     formAlamat.addEventListener('submit', (e) => {
-    //         e.preventDefault();
-
-    //         const id = inputAlamatId.value;
-    //         const label = inputAlamatLabel.value.trim();
-    //         const phone = inputAlamatPhone.value.trim();
-    //         const detail = inputAlamatDetail.value.trim();
-    //         const isUtama = inputAlamatUtama.checked;
-
-    //         // Jika dijadikan utama, hapus badge "Utama" dari card lain
-    //         if (isUtama) {
-    //             addressList.querySelectorAll('.address-card').forEach((c) => {
-    //                 c.dataset.utama = 'false';
-    //                 const badge = c.querySelector('.badge-success');
-    //                 if (badge) badge.remove();
-    //             });
-    //         }
-
-    //         const badgeHTML = isUtama ? `<span class="status-badge badge-success">Utama</span>` : '';
-
-    //         if (id) {
-    //             // Update card yang sudah ada
-    //             const existingCard = addressList.querySelector(`.address-card[data-id="${id}"]`);
-    //             if (existingCard) {
-    //                 existingCard.dataset.utama = isUtama ? 'true' : 'false';
-    //                 existingCard.innerHTML = `
-    //                     ${badgeHTML}
-    //                     <h4 class="address-title">${label}</h4>
-    //                     <p class="address-phone">${phone}</p>
-    //                     <div class="address-bottom-row">
-    //                         <p class="address-detail">${detail}</p>
-    //                         <div class="address-actions">
-    //                             <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-    //                             <span class="action-sep">|</span>
-    //                             <a href="#" class="link-danger btn-delete-address">Hapus</a>
-    //                         </div>
-    //                     </div>
-    //                 `;
-    //                 if (isUtama) addressList.prepend(existingCard);
-    //             }
-    //         } else {
-    //             // Tambah card baru
-    //             const newId = Date.now().toString();
-    //             const newCard = document.createElement('div');
-    //             newCard.className = 'address-card';
-    //             newCard.dataset.id = newId;
-    //             newCard.dataset.utama = isUtama ? 'true' : 'false';
-    //             newCard.innerHTML = `
-    //                 ${badgeHTML}
-    //                 <h4 class="address-title">${label}</h4>
-    //                 <p class="address-phone">${phone}</p>
-    //                 <div class="address-bottom-row">
-    //                     <p class="address-detail">${detail}</p>
-    //                     <div class="address-actions">
-    //                         <a href="#" class="link-pink btn-edit-address">Ubah alamat</a>
-    //                         <span class="action-sep">|</span>
-    //                         <a href="#" class="link-danger btn-delete-address">Hapus</a>
-    //                     </div>
-    //                 </div>
-    //             `;
-
-    //             if (isUtama) {
-    //                 addressList.prepend(newCard);
-    //             } else {
-    //                 addressList.appendChild(newCard);
-    //             }
-    //         }
-
-    //         modalAlamat.classList.remove('show');
-    //     });
-    // }
-
-    // Otomatis buka tab sesuai query parameter di URL (misal: /profile?tab=riwayat)
-    const urlParams = new URLSearchParams(window.location.search);
-    const activeTabParam = urlParams.get('tab');
-
-    if (activeTabParam) {
-        const targetBtn = document.querySelector(`.tab-btn[data-tab="${activeTabParam}"]`);
-        const targetPanel = document.getElementById(`tab-${activeTabParam}`);
-
-        if (targetBtn && targetPanel) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-
-            targetBtn.classList.add('active');
-            targetPanel.classList.add('active');
-        }
-    }
 });

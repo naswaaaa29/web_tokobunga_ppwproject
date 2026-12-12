@@ -207,12 +207,42 @@
 
                                 // Rincian pesanan
                                 $oSub = 0;
-                                foreach ($order->details as $d) { $oSub += $d->item_price * $d->item_qty; }
+                                $itemsData = [];
+                                foreach ($order->details as $d) {
+                                    $oSub += $d->item_price * $d->item_qty;
+                                    $itemsData[] = [
+                                        'name'  => $d->product->name_product ?? 'Custom Buket',
+                                        'qty'   => $d->item_qty,
+                                        'price' => 'Rp. ' . number_format($d->item_price, 0, ',', '.'),
+                                        'notes' => $d->custom_notes ?? '',
+                                        'img'   => ($d->product && $d->product->img_product) ? asset('images/' . $d->product->img_product) : '',
+                                    ];
+                                }
                                 $oShip = (int) ($order->shipping_cost ?? 0);
                                 $oGift = max($order->total_price - $oSub - $oShip, 0);
+
+                                // Siapkan data order untuk Pop-up Modal
+                                $orderPayload = [
+                                    'id_order'       => $order->id_order,
+                                    'status'         => $order->status,
+                                    'is_done'        => $isDone,
+                                    'date'           => \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d F Y, H:i') . ' WIB',
+                                    'short_date'     => \Carbon\Carbon::parse($order->order_date)->locale('id')->translatedFormat('d M Y, H:i') . ' WIB',
+                                    'items'          => $itemsData,
+                                    'courier'        => $order->courier ?? 'Kurir Toko / Reguler',
+                                    'tracking_no'    => $order->tracking_number ?? '-',
+                                    'recipient_name' => $order->recipient_name ?? $u->name,
+                                    'recipient_phone'=> $order->recipient_phone ?? ($u->no_phone ?? '-'),
+                                    'shipping_addr'  => $order->shipping_address ?? ($addresses->where('is_primary', true)->first()->address ?? 'Alamat pengiriman'),
+                                    'payment_method' => strtoupper($order->payment_method),
+                                    'subtotal'       => 'Rp. ' . number_format($oSub, 0, ',', '.'),
+                                    'gift_card'      => $oGift > 0 ? 'Rp. ' . number_format($oGift, 0, ',', '.') : null,
+                                    'shipping_cost'  => 'Rp. ' . number_format($oShip, 0, ',', '.'),
+                                    'total'          => 'Rp. ' . number_format($order->total_price, 0, ',', '.'),
+                                ];
                             @endphp
 
-                            <div class="order-card" data-status="{{ $filterKey }}">
+                            <div class="order-card" data-status="{{ $filterKey }}" data-order='@json($orderPayload)'>
                                 <div class="order-card-top">
                                     <div class="order-meta">
                                         <span class="status-badge {{ $statusClass }}">{{ $statusLabel }}</span>
@@ -241,32 +271,19 @@
                                     </div>
                                 @endforeach
 
-                                <!-- Rincian pembayaran -->
-                                <div class="order-card-breakdown" style="border-top:1px solid #F0E6EB;margin-top:12px;padding-top:12px;">
-                                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;margin-bottom:6px;">
-                                        <span>Subtotal</span>
-                                        <span>Rp. {{ number_format($oSub, 0, ',', '.') }}</span>
+                                <div class="order-card-actions" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid #F0E6EB;">
+                                    <div style="font-size:13px; color:#6E5D65;">
+                                        <span>{{ strtoupper($order->payment_method) }} · {{ $order->payment_status === 'paid' ? 'Lunas' : 'Belum bayar' }}</span>
+                                        <span style="margin:0 6px;">|</span>
+                                        <strong style="font-size:14px; color:#2B1922;">Total: Rp. {{ number_format($order->total_price, 0, ',', '.') }}</strong>
                                     </div>
-                                    @if ($oGift > 0)
-                                        <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;margin-bottom:6px;">
-                                            <span>Kartu Ucapan</span>
-                                            <span>Rp. {{ number_format($oGift, 0, ',', '.') }}</span>
-                                        </div>
-                                    @endif
-                                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E5D65;">
-                                        <span>Ongkos Kirim</span>
-                                        <span>Rp. {{ number_format($oShip, 0, ',', '.') }}</span>
-                                    </div>
-                                </div>
 
-                                <div class="order-card-actions" style="justify-content: space-between; align-items: center;">
-                                    <span style="font-size:12.5px; color:#6E5D65;">
-                                        {{ strtoupper($order->payment_method) }} ·
-                                        {{ $order->payment_status === 'paid' ? 'Lunas' : 'Belum bayar' }}
-                                    </span>
-                                    <span style="font-size:14px; font-weight:700; color:#2B1922;">
-                                        Total: Rp. {{ number_format($order->total_price, 0, ',', '.') }}
-                                    </span>
+                                    <div style="display:flex; gap:10px;">
+                                        <button type="button" class="btn-outline-pink btn-open-detail">Lihat Detail Transaksi</button>
+                                        @if (!$isDone)
+                                            <button type="button" class="btn-solid-pink btn-open-lacak">Lacak Pesanan</button>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         @empty
@@ -331,36 +348,30 @@
             </div>
 
             <div class="modal-body">
-                <span class="status-badge badge-warning">Sedang berlangsung</span>
+                <span class="status-badge badge-warning" id="lacakStatusBadge">Sedang berlangsung</span>
 
                 <div class="modal-meta-list">
                     <div class="modal-meta-row">
                         <span class="meta-label">No Pesanan</span>
-                        <span class="meta-value">IVR/20220926/XXII/IX/1351917796</span>
+                        <span class="meta-value" id="lacakNoPesanan">-</span>
                     </div>
                     <div class="modal-meta-row">
                         <span class="meta-label">Tanggal pembelian</span>
-                        <span class="meta-value">25 November 2026, 11:11 WIB</span>
+                        <span class="meta-value" id="lacakTglBeli">-</span>
                     </div>
                 </div>
 
                 <hr class="modal-divider">
 
                 <h4 class="modal-section-title">Detail produk</h4>
-                <div class="modal-product-row">
-                    <div class="order-thumb"></div>
-                    <div class="order-product-info">
-                        <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                        <p>2 barang x Rp. 4.600</p>
-                    </div>
-                </div>
+                <div id="lacakProductList"></div>
 
                 <div class="progress-header">
                     <h4 class="modal-section-title" style="margin:0;">Progress pesanan</h4>
-                    <span class="progress-percent">60%</span>
+                    <span class="progress-percent" id="lacakProgressText">60%</span>
                 </div>
                 <div class="progress-track">
-                    <div class="progress-fill" style="width: 60%;"></div>
+                    <div class="progress-fill" id="lacakProgressBar" style="width: 60%;"></div>
                 </div>
 
                 <!-- Timeline Status -->
@@ -380,7 +391,7 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Pesanan Dikonfirmasi</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
+                                <span class="timeline-time lacak-step-time">-</span>
                             </div>
                             <p>Pesanan dan pembayaran telah dikonfirmasi.</p>
                         </div>
@@ -401,11 +412,11 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Bunga Sedang Dirangkai</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
+                                <span class="timeline-time lacak-step-time">-</span>
                             </div>
                             <p>Florist sedang merangkai buket pesananmu.</p>
                         </div>
-                        <span class="status-badge badge-warning">Saat ini</span>
+                        <span class="status-badge badge-warning" id="lacakStep2Badge">Saat ini</span>
                     </div>
 
                     <!-- Step 3 -->
@@ -424,7 +435,6 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Siap Diambil / Dikirim</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
                             </div>
                             <p>Buket siap diserahkan kepada pembeli.</p>
                         </div>
@@ -443,7 +453,6 @@
                         <div class="timeline-content">
                             <div class="timeline-title-row">
                                 <h5>Pesanan Selesai</h5>
-                                <span class="timeline-time">26 Nov 2026, 14:20 WIB</span>
                             </div>
                             <p>Buket telah diterima oleh pembeli</p>
                         </div>
@@ -463,8 +472,8 @@
                 </div>
 
                 <div class="modal-footer-actions">
-                    <button type="button" class="btn-outline-pink" data-switch-modal="modalDetail">Lihat Detail Transaksi</button>
-                    <button type="button" class="btn-solid-pink">Chat Penjual</button>
+                    <button type="button" class="btn-outline-pink" id="btnSwitchToDetail">Lihat Detail Transaksi</button>
+                    <a href="https://wa.me/6281234567890" target="_blank" class="btn-solid-pink" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Chat Penjual</a>
                 </div>
             </div>
         </div>
@@ -479,29 +488,23 @@
             </div>
 
             <div class="modal-body">
-                <span class="status-badge badge-success">Pesanan Selesai</span>
+                <span class="status-badge badge-success" id="detailStatusBadge">Pesanan Selesai</span>
 
                 <div class="modal-meta-list">
                     <div class="modal-meta-row">
                         <span class="meta-label">No Pesanan</span>
-                        <span class="meta-value">IVR/20220926/XXII/IX/1351917796</span>
+                        <span class="meta-value" id="detailNoPesanan">-</span>
                     </div>
                     <div class="modal-meta-row">
                         <span class="meta-label">Tanggal pembelian</span>
-                        <span class="meta-value">25 November 2026, 11:11 WIB</span>
+                        <span class="meta-value" id="detailTglBeli">-</span>
                     </div>
                 </div>
 
                 <hr class="modal-divider">
 
                 <h4 class="modal-section-title">Detail produk</h4>
-                <div class="modal-product-row">
-                    <div class="order-thumb"></div>
-                    <div class="order-product-info">
-                        <h4>Buket Bunga Magnolia - Paket Wisuda</h4>
-                        <p>2 barang x Rp. 4.600</p>
-                    </div>
-                </div>
+                <div id="detailProductList"></div>
 
                 <hr class="modal-divider">
 
@@ -509,22 +512,15 @@
                 <div class="shipping-grid">
                     <span class="ship-label">Kurir</span>
                     <span class="ship-colon">:</span>
-                    <span class="ship-val">SiCepat - Regular Package</span>
+                    <span class="ship-val" id="detailCourier">-</span>
 
                     <span class="ship-label">No Resi</span>
                     <span class="ship-colon">:</span>
-                    <span class="ship-val">67676767676</span>
+                    <span class="ship-val" id="detailTrackingNo">-</span>
 
                     <span class="ship-label">Alamat</span>
                     <span class="ship-colon">:</span>
-                    <div class="ship-val">
-                        <strong>Michelle</strong><br>
-                        6283146998877<br>
-                        Harvest City Cluster<br>
-                        orchid F jalan Meranti III blok 22 no. 8<br>
-                        Setu, Kab. Bekasi<br>
-                        Jawa Barat 17320
-                    </div>
+                    <div class="ship-val" id="detailAddress">-</div>
                 </div>
 
                 <hr class="modal-divider">
@@ -533,19 +529,23 @@
                 <div class="payment-rows">
                     <div class="payment-row">
                         <strong>Metode pembayaran</strong>
-                        <span>Mobile Banking</span>
+                        <span id="detailPaymentMethod">-</span>
                     </div>
                     <div class="payment-row">
                         <span>Subtotal harga produk</span>
-                        <span>Rp. 55.000</span>
+                        <span id="detailSubtotal">-</span>
+                    </div>
+                    <div class="payment-row" id="detailGiftRow" style="display:none;">
+                        <span>Kartu ucapan</span>
+                        <span id="detailGiftCard">-</span>
                     </div>
                     <div class="payment-row">
                         <span>Ongkos kirim</span>
-                        <span>Rp. 10.000</span>
+                        <span id="detailShippingCost">-</span>
                     </div>
                     <div class="payment-row total">
                         <strong>Total belanja</strong>
-                        <strong>Rp. 65.000</strong>
+                        <strong id="detailTotal">-</strong>
                     </div>
                 </div>
             </div>

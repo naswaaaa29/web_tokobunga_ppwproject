@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Custom Buket - Florea</title>
+    <title>Rangkai Buket - Florea</title>
     <link rel="icon" type="image/png" href="{{ asset('images/Florea-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,38 +30,38 @@
     <!-- Data Dummy -->
     @php
         $sizes = [
-            ['name' => 'Small', 'data_size' => 'Small Bouquet', 'max' => 10, 'price' => 100000, 'img' => 'size-small.jpeg', 'best' => false, 'selected' => false],
-            ['name' => 'Medium', 'data_size' => 'Medium Bouquet', 'max' => 15, 'price' => 150000, 'img' => 'size-medium.jpeg', 'best' => true, 'selected' => true],
-            ['name' => 'Large', 'data_size' => 'Large Bouquet', 'max' => 20, 'price' => 200000, 'img' => 'size-large.jpg', 'best' => false, 'selected' => false],
+            ['name' => 'Kecil', 'data_size' => 'Buket Kecil', 'max' => 10, 'price' => 100000, 'img' => 'size-Kecil.jpeg', 'best' => false, 'selected' => false],
+            ['name' => 'Sedang', 'data_size' => 'Buket Sedang', 'max' => 15, 'price' => 150000, 'img' => 'size-Sedang.jpeg', 'best' => true, 'selected' => true],
+            ['name' => 'Besar', 'data_size' => 'Buket Besar', 'max' => 20, 'price' => 200000, 'img' => 'size-Besar.jpg', 'best' => false, 'selected' => false],
         ];
 
         $flowerCategories = [
             'all' => 'Semua',
             'mawar' => 'Mawar',
             'tulip' => 'Tulip',
-            'lilies' => 'Lilies',
+            'lilies' => 'Lili',
             'anyelir' => 'Anyelir',
             'gerbera' => 'Gerbera',
-            'daisy-krisan' => 'Daisy & Krisan',
+            'daisy-krisan' => 'Aster & Krisan',
             'hortensia' => 'Hortensia',
             'anggrek' => 'Anggrek',
-            'peony' => 'Peony',
-            'filler' => 'Filler Flowers',
-            'specialty' => 'Specialty Flowers',
+            'peony' => 'Peoni',
+            'filler' => 'Bunga Pengisi',
+            'specialty' => 'Bunga Spesial',
             'daun-hias' => 'Daun Hias',
         ];
 
         $flowers = [
             // 1. Mawar
             ['name' => 'Mawar Merah', 'category' => 'mawar', 'desc' => 'Melambangkan cinta dan gairah dengan warna merah yang klasik.', 'img' => 'flower-mawar-merah.png'],
-            ['name' => 'Mawar Pink', 'category' => 'mawar', 'desc' => 'Memberikan kesan lembut, manis, dan penuh kasih sayang.', 'img' => 'flower-mawar-pink.png'],
+            ['name' => 'Mawar Merah Muda', 'category' => 'mawar', 'desc' => 'Memberikan kesan lembut, manis, dan penuh kasih sayang.', 'img' => 'flower-mawar-pink.png'],
             ['name' => 'Mawar Putih', 'category' => 'mawar', 'desc' => 'Melambangkan ketulusan, kemurnian, dan awal yang baru.', 'img' => 'flower-mawar-putih.png'],
             ['name' => 'Mawar Kuning', 'category' => 'mawar', 'desc' => 'Menghadirkan kesan ceria, hangat, dan penuh persahabatan.', 'img' => 'flower-mawar-kuning.png'],
-            ['name' => 'Mawar Peach', 'category' => 'mawar', 'desc' => 'Memiliki warna hangat yang melambangkan apresiasi dan ketulusan.', 'img' => 'flower-mawar-peach.png'],
-            ['name' => 'Mawar Lavender', 'category' => 'mawar', 'desc' => 'Memberikan kesan unik, elegan, dan penuh pesona.', 'img' => 'flower-mawar-lavender.png'],
+            ['name' => 'Mawar Persik', 'category' => 'mawar', 'desc' => 'Memiliki warna hangat yang melambangkan apresiasi dan ketulusan.', 'img' => 'flower-mawar-peach.png'],
+            ['name' => 'Mawar Ungu Muda', 'category' => 'mawar', 'desc' => 'Memberikan kesan unik, elegan, dan penuh pesona.', 'img' => 'flower-mawar-lavender.png'],
 
             // 2. Tulip
-            ['name' => 'Tulip Pink', 'category' => 'tulip', 'desc' => 'Memberikan kesan manis, lembut, dan penuh kasih sayang.', 'img' => 'flower-tulip-pink.png'],
+            ['name' => 'Tulip Merah Muda', 'category' => 'tulip', 'desc' => 'Memberikan kesan manis, lembut, dan penuh kasih sayang.', 'img' => 'flower-tulip-pink.png'],
             ['name' => 'Tulip Putih', 'category' => 'tulip', 'desc' => 'Melambangkan ketulusan, kedamaian, dan kesederhanaan.', 'img' => 'flower-tulip-putih.png'],
             ['name' => 'Tulip Kuning', 'category' => 'tulip', 'desc' => 'Menghadirkan suasana ceria dan penuh kebahagiaan.', 'img' => 'flower-tulip-kuning.png'],
             ['name' => 'Tulip Merah', 'category' => 'tulip', 'desc' => 'Melambangkan cinta dan perasaan yang mendalam.', 'img' => 'flower-tulip-merah.png'],
@@ -70,39 +70,39 @@
 
             // 3. Lilies
             ['name' => 'Lili Putih', 'category' => 'lilies', 'desc' => 'Memberikan kesan anggun, bersih, dan elegan.', 'img' => 'flower-lili-putih.png'],
-            ['name' => 'Lili Pink', 'category' => 'lilies', 'desc' => 'Memiliki tampilan lembut yang melambangkan kasih sayang.', 'img' => 'flower-lili-pink.png'],
+            ['name' => 'Lili Merah Muda', 'category' => 'lilies', 'desc' => 'Memiliki tampilan lembut yang melambangkan kasih sayang.', 'img' => 'flower-lili-pink.png'],
             ['name' => 'Lili Stargazer', 'category' => 'lilies', 'desc' => 'Memiliki kelopak mencolok dengan tampilan mewah dan romantis.', 'img' => 'flower-lili-stargazer.png'],
             ['name' => 'Lili Kuning', 'category' => 'lilies', 'desc' => 'Menghadirkan kesan ceria dan penuh kehangatan.', 'img' => 'flower-lili-kuning.png'],
             ['name' => 'Lili Oranye', 'category' => 'lilies', 'desc' => 'Memberikan sentuhan warna berani dan penuh energi.', 'img' => 'flower-lili-oranye.png'],
-            ['name' => 'Lili Calla', 'category' => 'lilies', 'desc' => 'Memiliki bentuk menyerupai terompet yang terlihat minimalis dan elegan.', 'img' => 'flower-lili-calla.png'],
+            ['name' => 'Lili Kala', 'category' => 'lilies', 'desc' => 'Memiliki bentuk menyerupai terompet yang terlihat minimalis dan elegan.', 'img' => 'flower-lili-calla.png'],
 
             // 4. Anyelir
-            ['name' => 'Anyelir Pink', 'category' => 'anyelir', 'desc' => 'Melambangkan kasih sayang, kekaguman, dan rasa terima kasih.', 'img' => 'flower-anyelir-pink.png'],
+            ['name' => 'Anyelir Merah Muda', 'category' => 'anyelir', 'desc' => 'Melambangkan kasih sayang, kekaguman, dan rasa terima kasih.', 'img' => 'flower-anyelir-pink.png'],
             ['name' => 'Anyelir Putih', 'category' => 'anyelir', 'desc' => 'Memberikan kesan tulus, sederhana, dan anggun.', 'img' => 'flower-anyelir-putih.png'],
             ['name' => 'Anyelir Merah', 'category' => 'anyelir', 'desc' => 'Menggambarkan cinta dan kekaguman yang mendalam.', 'img' => 'flower-anyelir-merah.png'],
             ['name' => 'Anyelir Kuning', 'category' => 'anyelir', 'desc' => 'Menghadirkan warna cerah yang menyenangkan.', 'img' => 'flower-anyelir-kuning.png'],
             ['name' => 'Anyelir Ungu', 'category' => 'anyelir', 'desc' => 'Memberikan kesan unik dan penuh karakter.', 'img' => 'flower-anyelir-ungu.png'],
-            ['name' => 'Anyelir Peach', 'category' => 'anyelir', 'desc' => 'Memiliki warna hangat yang memberikan sentuhan manis.', 'img' => 'flower-anyelir-peach.png'],
+            ['name' => 'Anyelir Persik', 'category' => 'anyelir', 'desc' => 'Memiliki warna hangat yang memberikan sentuhan manis.', 'img' => 'flower-anyelir-peach.png'],
 
             // 5. Gerbera
-            ['name' => 'Gerbera Pink', 'category' => 'gerbera', 'desc' => 'Memberikan kesan ceria sekaligus manis dan feminin.', 'img' => 'flower-gerbera-pink.png'],
+            ['name' => 'Gerbera Merah Muda', 'category' => 'gerbera', 'desc' => 'Memberikan kesan ceria sekaligus manis dan feminin.', 'img' => 'flower-gerbera-pink.png'],
             ['name' => 'Gerbera Putih', 'category' => 'gerbera', 'desc' => 'Memiliki tampilan sederhana yang melambangkan ketulusan.', 'img' => 'flower-gerbera-putih.png'],
             ['name' => 'Gerbera Merah', 'category' => 'gerbera', 'desc' => 'Menghadirkan warna berani yang penuh energi.', 'img' => 'flower-gerbera-merah.png'],
             ['name' => 'Gerbera Kuning', 'category' => 'gerbera', 'desc' => 'Melambangkan kebahagiaan dan keceriaan.', 'img' => 'flower-gerbera-kuning.png'],
             ['name' => 'Gerbera Oranye', 'category' => 'gerbera', 'desc' => 'Memberikan sentuhan hangat dan penuh semangat.', 'img' => 'flower-gerbera-oranye.png'],
-            ['name' => 'Gerbera Peach', 'category' => 'gerbera', 'desc' => 'Memiliki warna lembut yang memberikan kesan manis.', 'img' => 'flower-gerbera-peach.png'],
+            ['name' => 'Gerbera Persik', 'category' => 'gerbera', 'desc' => 'Memiliki warna lembut yang memberikan kesan manis.', 'img' => 'flower-gerbera-peach.png'],
 
             // 6. Daisy & Krisan
-            ['name' => 'Daisy Putih', 'category' => 'daisy-krisan', 'desc' => 'Bunga sederhana yang memberikan kesan segar dan natural.', 'img' => 'flower-daisy-putih.png'],
-            ['name' => 'Chamomile', 'category' => 'daisy-krisan', 'desc' => 'Bunga kecil menyerupai daisy dengan tampilan manis dan alami.', 'img' => 'flower-chamomile.png'],
-            ['name' => 'Krisan Pink', 'category' => 'daisy-krisan', 'desc' => 'Memiliki kelopak berlapis yang memberikan kesan lembut.', 'img' => 'flower-krisan-pink.png'],
+            ['name' => 'Aster Putih', 'category' => 'daisy-krisan', 'desc' => 'Bunga sederhana yang memberikan kesan segar dan natural.', 'img' => 'flower-daisy-putih.png'],
+            ['name' => 'Kamomil', 'category' => 'daisy-krisan', 'desc' => 'Bunga kecil menyerupai aster dengan tampilan manis dan alami.', 'img' => 'flower-chamomile.png'],
+            ['name' => 'Krisan Merah Muda', 'category' => 'daisy-krisan', 'desc' => 'Memiliki kelopak berlapis yang memberikan kesan lembut.', 'img' => 'flower-krisan-pink.png'],
             ['name' => 'Krisan Putih', 'category' => 'daisy-krisan', 'desc' => 'Memberikan tampilan bersih dan elegan dengan kelopak yang rimbun.', 'img' => 'flower-krisan-putih.png'],
             ['name' => 'Krisan Kuning', 'category' => 'daisy-krisan', 'desc' => 'Menghadirkan warna cerah yang memberikan kesan ceria.', 'img' => 'flower-krisan-kuning.png'],
-            ['name' => 'Button Mum', 'category' => 'daisy-krisan', 'desc' => 'Krisan berukuran kecil berbentuk bulat yang menambah tekstur buket.', 'img' => 'flower-button-mum.png'],
+            ['name' => 'Krisan Kancing', 'category' => 'daisy-krisan', 'desc' => 'Krisan berukuran kecil berbentuk bulat yang menambah tekstur buket.', 'img' => 'flower-button-mum.png'],
 
             // 7. Hortensia
-            ['name' => 'Hortensia Biru', 'category' => 'hortensia', 'desc' => 'Memberikan kesan tenang, lembut, dan dreamy.', 'img' => 'flower-hortensia-biru.png'],
-            ['name' => 'Hortensia Pink', 'category' => 'hortensia', 'desc' => 'Memiliki tampilan romantis dengan kumpulan bunga yang rimbun.', 'img' => 'flower-hortensia-pink.png'],
+            ['name' => 'Hortensia Biru', 'category' => 'hortensia', 'desc' => 'Memberikan kesan tenang, lembut, dan menawan.', 'img' => 'flower-hortensia-biru.png'],
+            ['name' => 'Hortensia Merah Muda', 'category' => 'hortensia', 'desc' => 'Memiliki tampilan romantis dengan kumpulan bunga yang rimbun.', 'img' => 'flower-hortensia-pink.png'],
             ['name' => 'Hortensia Putih', 'category' => 'hortensia', 'desc' => 'Memberikan kesan bersih, elegan, dan mewah.', 'img' => 'flower-hortensia-putih.png'],
             ['name' => 'Hortensia Ungu', 'category' => 'hortensia', 'desc' => 'Menghadirkan warna anggun dengan sentuhan unik.', 'img' => 'flower-hortensia-ungu.png'],
             ['name' => 'Hortensia Hijau', 'category' => 'hortensia', 'desc' => 'Memberikan kesan segar dan natural.', 'img' => 'flower-hortensia-hijau.png'],
@@ -116,60 +116,60 @@
             ['name' => 'Anggrek Putih', 'category' => 'anggrek', 'desc' => 'Memiliki tampilan sederhana yang melambangkan keanggunan.', 'img' => 'flower-anggrek-putih.png'],
 
             // 9. Peony
-            ['name' => 'Peony Pink', 'category' => 'peony', 'desc' => 'Memiliki kelopak berlapis yang memberikan kesan romantis dan mewah.', 'img' => 'flower-peony-pink.png'],
-            ['name' => 'Peony Putih', 'category' => 'peony', 'desc' => 'Memberikan tampilan lembut dengan bentuk bunga yang penuh.', 'img' => 'flower-peony-putih.png'],
-            ['name' => 'Peony Merah', 'category' => 'peony', 'desc' => 'Menghadirkan warna kuat yang memberikan kesan dramatis.', 'img' => 'flower-peony-merah.png'],
-            ['name' => 'Peony Coral', 'category' => 'peony', 'desc' => 'Memiliki perpaduan warna hangat yang terlihat manis dan unik.', 'img' => 'flower-peony-coral.png'],
-            ['name' => 'Peony Peach', 'category' => 'peony', 'desc' => 'Memberikan sentuhan lembut dengan tampilan yang elegan.', 'img' => 'flower-peony-peach.png'],
+            ['name' => 'Peoni Merah Muda', 'category' => 'peony', 'desc' => 'Memiliki kelopak berlapis yang memberikan kesan romantis dan mewah.', 'img' => 'flower-peony-pink.png'],
+            ['name' => 'Peoni Putih', 'category' => 'peony', 'desc' => 'Memberikan tampilan lembut dengan bentuk bunga yang penuh.', 'img' => 'flower-peony-putih.png'],
+            ['name' => 'Peoni Merah', 'category' => 'peony', 'desc' => 'Menghadirkan warna kuat yang memberikan kesan dramatis.', 'img' => 'flower-peony-merah.png'],
+            ['name' => 'Peoni Koral', 'category' => 'peony', 'desc' => 'Memiliki perpaduan warna hangat yang terlihat manis dan unik.', 'img' => 'flower-peony-coral.png'],
+            ['name' => 'Peoni Persik', 'category' => 'peony', 'desc' => 'Memberikan sentuhan lembut dengan tampilan yang elegan.', 'img' => 'flower-peony-peach.png'],
 
             // 10. Filler Flowers
-            ['name' => "Baby's Breath", 'category' => 'filler', 'desc' => 'Bunga kecil berwarna putih yang memberikan kesan ringan dan romantis.', 'img' => 'flower-babys-breath.png'],
-            ['name' => 'Wax Flower', 'category' => 'filler', 'desc' => 'Bunga mungil dengan kelopak menyerupai lilin yang menambah tekstur buket.', 'img' => 'flower-wax-flower.png'],
+            ['name' => 'Bunga Napas Bayi', 'category' => 'filler', 'desc' => 'Bunga kecil berwarna putih yang memberikan kesan ringan dan romantis.', 'img' => 'flower-babys-breath.png'],
+            ['name' => 'Bunga Lilin', 'category' => 'filler', 'desc' => 'Bunga mungil dengan kelopak menyerupai lilin yang menambah tekstur buket.', 'img' => 'flower-wax-flower.png'],
             ['name' => 'Statice', 'category' => 'filler', 'desc' => 'Bunga berukuran kecil yang memberikan warna dan volume tambahan.', 'img' => 'flower-statice.png'],
             ['name' => 'Limonium', 'category' => 'filler', 'desc' => 'Bunga mungil bercabang yang menciptakan tampilan buket lebih bervolume.', 'img' => 'flower-limonium.png'],
-            ['name' => 'Feverfew', 'category' => 'filler', 'desc' => 'Bunga kecil menyerupai daisy yang memberikan kesan natural.', 'img' => 'flower-feverfew.png'],
+            ['name' => 'Feverfew', 'category' => 'filler', 'desc' => 'Bunga kecil menyerupai aster yang memberikan kesan natural.', 'img' => 'flower-feverfew.png'],
             ['name' => 'Solidago', 'category' => 'filler', 'desc' => 'Bunga kuning kecil yang memberikan aksen cerah pada buket.', 'img' => 'flower-solidago.png'],
 
             // 11. Specialty Flowers
             ['name' => 'Bunga Matahari', 'category' => 'specialty', 'desc' => 'Memiliki tampilan mencolok yang melambangkan kebahagiaan dan optimisme.', 'img' => 'flower-bunga-matahari.png'],
-            ['name' => 'Ranunculus', 'category' => 'specialty', 'desc' => 'Memiliki kelopak berlapis tipis yang memberikan kesan romantis.', 'img' => 'flower-ranunculus.png'],
-            ['name' => 'Anemone', 'category' => 'specialty', 'desc' => 'Bunga dengan bagian tengah berwarna kontras yang terlihat unik.', 'img' => 'flower-anemone.png'],
+            ['name' => 'Ranunkulus', 'category' => 'specialty', 'desc' => 'Memiliki kelopak berlapis tipis yang memberikan kesan romantis.', 'img' => 'flower-ranunculus.png'],
+            ['name' => 'Anemon', 'category' => 'specialty', 'desc' => 'Bunga dengan bagian tengah berwarna kontras yang terlihat unik.', 'img' => 'flower-anemone.png'],
             ['name' => 'Lisianthus', 'category' => 'specialty', 'desc' => 'Memiliki kelopak lembut menyerupai mawar dengan tampilan elegan.', 'img' => 'flower-lisianthus.png'],
             ['name' => 'Delphinium', 'category' => 'specialty', 'desc' => 'Bunga bertangkai tinggi dengan susunan bunga kecil yang anggun.', 'img' => 'flower-delphinium.png'],
-            ['name' => 'Snapdragon', 'category' => 'specialty', 'desc' => 'Memiliki bentuk bunga bertingkat yang memberikan dimensi pada buket.', 'img' => 'flower-snapdragon.png'],
+            ['name' => 'Bunga Mulut Naga', 'category' => 'specialty', 'desc' => 'Memiliki bentuk bunga bertingkat yang memberikan dimensi pada buket.', 'img' => 'flower-snapdragon.png'],
 
             // 12. Daun Hias
-            ['name' => 'Eucalyptus', 'category' => 'daun-hias', 'desc' => 'Daun berwarna hijau keabu-abuan yang memberikan kesan modern dan natural.', 'img' => 'flower-eucalyptus.png'],
-            ['name' => 'Baby Eucalyptus', 'category' => 'daun-hias', 'desc' => 'Memiliki daun kecil yang memberikan tampilan lembut dan ringan.', 'img' => 'flower-baby-eucalyptus.png'],
-            ['name' => 'Italian Ruscus', 'category' => 'daun-hias', 'desc' => 'Daun memanjang berwarna hijau tua yang menambah volume buket.', 'img' => 'flower-italian-ruscus.png'],
-            ['name' => 'Leather Fern', 'category' => 'daun-hias', 'desc' => 'Daun pakis yang rimbun untuk memberikan tekstur alami.', 'img' => 'flower-leather-fern.png'],
+            ['name' => 'Ekaliptus', 'category' => 'daun-hias', 'desc' => 'Daun berwarna hijau keabu-abuan yang memberikan kesan modern dan natural.', 'img' => 'flower-eucalyptus.png'],
+            ['name' => 'Ekaliptus Mini', 'category' => 'daun-hias', 'desc' => 'Memiliki daun kecil yang memberikan tampilan lembut dan ringan.', 'img' => 'flower-baby-eucalyptus.png'],
+            ['name' => 'Ruskus Italia', 'category' => 'daun-hias', 'desc' => 'Daun memanjang berwarna hijau tua yang menambah volume buket.', 'img' => 'flower-italian-ruscus.png'],
+            ['name' => 'Pakis Kulit', 'category' => 'daun-hias', 'desc' => 'Daun pakis yang rimbun untuk memberikan tekstur alami.', 'img' => 'flower-leather-fern.png'],
             ['name' => 'Monstera', 'category' => 'daun-hias', 'desc' => 'Daun tropis dengan bentuk khas yang memberikan kesan unik.', 'img' => 'flower-monstera.png'],
-            ['name' => 'Olive Branch', 'category' => 'daun-hias', 'desc' => 'Daun berwarna hijau keabu-abuan yang memberikan sentuhan rustic dan elegan.', 'img' => 'flower-olive-branch.png'],
+            ['name' => 'Ranting Zaitun', 'category' => 'daun-hias', 'desc' => 'Daun berwarna hijau keabu-abuan yang memberikan sentuhan rustic dan elegan.', 'img' => 'flower-olive-branch.png'],
         ];
 
         $wrappers = [
-            ['label' => 'Korean Style<br>Wrapping', 'value' => 'Korean Style Wrapping', 'price' => 0, 'img' => 'wrap-korean.png', 'selected' => true],
-            ['label' => 'Cellophane<br>Wrapping', 'value' => 'Cellophane Wrapping', 'price' => 0, 'img' => 'wrap-cellophane.png', 'selected' => false],
-            ['label' => 'Kraft Paper<br>Wrapping', 'value' => 'Kraft Paper Wrapping', 'price' => 0, 'img' => 'wrap-kraft.png', 'selected' => false],
-            ['label' => 'Fabric<br>Wrapping', 'value' => 'Fabric Wrapping', 'price' => 10000, 'img' => 'wrap-fabric.png', 'selected' => false],
-            ['label' => 'Newspaper<br>Wrapping', 'value' => 'Newspaper Wrapping', 'price' => 0, 'img' => 'wrap-newspaper.png', 'selected' => false],
+            ['label' => 'Pembungkus<br>Gaya Korea', 'value' => 'Pembungkus Gaya Korea', 'price' => 0, 'img' => 'wrap-korean.png', 'selected' => true],
+            ['label' => 'Pembungkus<br>Plastik Bening', 'value' => 'Pembungkus Plastik Bening', 'price' => 0, 'img' => 'wrap-cellophane.png', 'selected' => false],
+            ['label' => 'Pembungkus<br>Kertas Kraft', 'value' => 'Pembungkus Kertas Kraft', 'price' => 0, 'img' => 'wrap-kraft.png', 'selected' => false],
+            ['label' => 'Pembungkus<br>Kain', 'value' => 'Pembungkus Kain', 'price' => 10000, 'img' => 'wrap-fabric.png', 'selected' => false],
+            ['label' => 'Pembungkus<br>Kertas Koran', 'value' => 'Pembungkus Kertas Koran', 'price' => 0, 'img' => 'wrap-newspaper.png', 'selected' => false],
         ];
 
         $wrapperColors = [
-            ['name' => 'White', 'hex' => '#FFFFFF', 'border' => '#D1D5DB', 'selected' => true],
-            ['name' => 'Blue', 'hex' => '#93C5FD', 'border' => null, 'selected' => false],
-            ['name' => 'Brown', 'hex' => '#A47551', 'border' => null, 'selected' => false],
-            ['name' => 'Green', 'hex' => '#86EFAC', 'border' => null, 'selected' => false],
-            ['name' => 'Pink', 'hex' => '#F9A8D4', 'border' => null, 'selected' => false],
-            ['name' => 'Cream', 'hex' => '#FDF3DC', 'border' => '#E5D5B5', 'selected' => false],
-            ['name' => 'Lilac', 'hex' => '#D8B4FE', 'border' => null, 'selected' => false],
+            ['name' => 'Putih', 'hex' => '#FFFFFF', 'border' => '#D1D5DB', 'selected' => true],
+            ['name' => 'Biru', 'hex' => '#93C5FD', 'border' => null, 'selected' => false],
+            ['name' => 'Cokelat', 'hex' => '#A47551', 'border' => null, 'selected' => false],
+            ['name' => 'Hijau', 'hex' => '#86EFAC', 'border' => null, 'selected' => false],
+            ['name' => 'Merah Muda', 'hex' => '#F9A8D4', 'border' => null, 'selected' => false],
+            ['name' => 'Krem', 'hex' => '#FDF3DC', 'border' => '#E5D5B5', 'selected' => false],
+            ['name' => 'Ungu Muda', 'hex' => '#D8B4FE', 'border' => null, 'selected' => false],
         ];
 
         $addons = [
-            ['name' => 'Ribbon', 'price' => 5000, 'img' => 'addon-ribbon.png'],
-            ['name' => 'Pearl String', 'price' => 8000, 'img' => 'addon-pearl-string.png'],
-            ['name' => 'Artificial Butterflies', 'price' => 10000, 'img' => 'addon-butterflies.png'],
-            ['name' => 'Glitter', 'price' => 5000, 'img' => 'addon-glitter.png'],
+            ['name' => 'Pita', 'price' => 5000, 'img' => 'addon-ribbon.png'],
+            ['name' => 'Untaian Mutiara', 'price' => 8000, 'img' => 'addon-pearl-string.png'],
+            ['name' => 'Kupu-kupu Buatan', 'price' => 10000, 'img' => 'addon-butterflies.png'],
+            ['name' => 'Serbuk Kilau', 'price' => 5000, 'img' => 'addon-glitter.png'],
         ];
     @endphp
 
@@ -188,14 +188,14 @@
             <div class="cb-hero-content">
                 <p class="cb-hero-tagline">Pilih bunga favoritmu &bull; Sesuaikan desainnya &bull; Buat momen lebih spesial</p>
                 <h1 class="cb-hero-title">
-                    More than flowers,<br>
-                    <span>it's a feeling!</span>
+                    Lebih dari sekedar bunga,<br>
+                    <span>ini adalah ungkapan rasa!</span>
                 </h1>
                 <p class="cb-hero-desc">
                     Rayakan setiap momen spesial dengan buket bunga terbaik dari Florea. Pilih bunga, wrapping, hingga pita sesuai selera dan momen spesialmu!
                 </p>
                 <button type="button" class="cb-btn-solid" id="btnStartCustom">
-                    Mulai Custom Sekarang &rsaquo;
+                    Mulai Rangkai Sekarang &rsaquo;
                 </button>
             </div>
         </div>
@@ -207,28 +207,28 @@
 
             <!-- Header Judul & Stepper -->
             <div class="cb-header">
-                <h1 class="cb-main-title">Buket Bunga Custom</h1>
+                <h1 class="cb-main-title">Rangkai Buket Bunga</h1>
                 <p class="cb-main-subtitle">Rangkai buket impianmu dengan mudah dan buat setiap momen lebih spesial</p>
 
                 <div class="cb-stepper">
                     <div class="step-item active" data-step-indicator="1">
                         <div class="step-circle">1</div>
-                        <span class="step-label">Size</span>
+                        <span class="step-label">Ukuran</span>
                     </div>
                     <div class="step-line" data-line="1"></div>
                     <div class="step-item" data-step-indicator="2">
                         <div class="step-circle">2</div>
-                        <span class="step-label">Customize</span>
+                        <span class="step-label">Pilih Bunga</span>
                     </div>
                     <div class="step-line" data-line="2"></div>
                     <div class="step-item" data-step-indicator="3">
                         <div class="step-circle">3</div>
-                        <span class="step-label">Wrapper</span>
+                        <span class="step-label">Pembungkus</span>
                     </div>
                     <div class="step-line" data-line="3"></div>
                     <div class="step-item" data-step-indicator="4">
                         <div class="step-circle">4</div>
-                        <span class="step-label">Order</span>
+                        <span class="step-label">Pesan</span>
                     </div>
                 </div>
             </div>
@@ -247,7 +247,7 @@
                              data-max="{{ $size['max'] }}"
                              data-price="{{ $size['price'] }}">
                             @if ($size['best'])
-                                <span class="badge-bestseller">Best seller</span>
+                                <span class="badge-bestseller">Terlaris</span>
                             @endif
                             <div class="size-photo-slot">
                                 <img src="{{ asset('Images/' . $size['img']) }}" alt="{{ $size['data_size'] }}" onerror="this.style.display='none';">
@@ -262,7 +262,7 @@
                 </div>
 
                 <div class="step-actions-center">
-                    <button type="button" class="cb-btn-solid" onclick="goToStep(2)">Next: Customize</button>
+                    <button type="button" class="cb-btn-solid" onclick="goToStep(2)">Next: Pilih Bunga favoritmu!</button>
                 </div>
             </div>
 
@@ -271,7 +271,7 @@
                 <div class="two-col-workspace">
                     <!-- Kiri: Pilihan Bunga -->
                     <div class="white-panel">
-                        <h2 class="panel-title">Add your flowers</h2>
+                        <h2 class="panel-title">Tambahkan bungamu!</h2>
                         <p class="panel-subtitle">Pilih bunga favoritmu, dengan maksimum sesuai ukuran buket yang dipilih.</p>
                         <hr class="panel-divider">
 
@@ -332,7 +332,7 @@
                             <img src="{{ asset('images/preview-base.png') }}" alt="Preview Buket" class="preview-img" onerror="this.style.display='none';">
                         </div>
 
-                        <button type="button" class="canvas-btn reset-btn" id="btnResetFlowers">Reset</button>
+                        <button type="button" class="canvas-btn reset-btn" id="btnResetFlowers">Atur ulang</button>
                         <div class="zoom-controls">
                             <button type="button" class="zoom-btn" id="zoomInBtn">+</button>
                             <button type="button" class="zoom-btn" id="zoomOutBtn">&minus;</button>
@@ -351,8 +351,8 @@
                 <div class="two-col-workspace">
                     <!-- Kiri: Pilihan Wrapper, Warna & Add-ons -->
                     <div class="white-panel">
-                        <h2 class="panel-title">Choose Your Wrapper</h2>
-                        <p class="panel-subtitle">Pilih jenis wrapping, warna kertas, serta add-ons untuk mempercantik buketmu!</p>
+                        <h2 class="panel-title">Pilih jenis pembungkus</h2>
+                        <p class="panel-subtitle">Pilih jenis pembungkus, warna kertas, serta aksesoris tambahan untuk mempercantik buketmu!</p>
                         <hr class="panel-divider">
 
                         <!-- 1. Jenis Wrapping -->
@@ -428,7 +428,7 @@
 
                 <div class="step-actions-between">
                     <button type="button" class="cb-btn-outline" onclick="goToStep(2)">&lsaquo; Kembali</button>
-                    <button type="button" class="cb-btn-solid" onclick="goToStep(4)">Next: Complete Order</button>
+                    <button type="button" class="cb-btn-solid" onclick="goToStep(4)">Lanjut: Selesaikan Pesanan</button>
                 </div>
             </div>
 
@@ -436,7 +436,7 @@
             <div class="cb-step-panel" id="step-4">
                 <div class="order-workspace">
                     <div class="white-panel">
-                        <h2 class="panel-title">Almost done!</h2>
+                        <h2 class="panel-title">Hampir selesai!</h2>
                         <p class="panel-subtitle">Tulis catatan untuk florist jika kamu ada permintaan khusus.</p>
                         <hr class="panel-divider">
 
@@ -460,7 +460,7 @@
                                 <img src="{{ asset('images/summary-thumb.png') }}" alt="Ringkasan Buket" onerror="this.style.display='none';">
                             </div>
                             <div class="summary-product-detail">
-                                <h4 id="summarySizeName">Medium Bouquet</h4>
+                                <h4 id="summarySizeName">Sedang Bouquet</h4>
                                 <span id="summaryFlowerCount">15 bunga</span>
                             </div>
                             <span class="summary-product-price" id="summaryBasePrice">Rp.150.000</span>
