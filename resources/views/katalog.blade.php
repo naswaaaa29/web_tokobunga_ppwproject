@@ -56,18 +56,19 @@
             <button type="button" class="category-tab active" data-category="semua">Semua</button>
             <button type="button" class="category-tab" data-category="ulang-tahun">Ulang Tahun</button>
             <button type="button" class="category-tab" data-category="wisuda">Wisuda</button>
-            <button type="button" class="category-tab" data-category="anniversary">Anniversary</button>
-            <button type="button" class="category-tab" data-category="terimakasih">Terimakasih</button>
+            <button type="button" class="category-tab" data-category="anniversary">Perayaan</button>
+            <button type="button" class="category-tab" data-category="terimakasih">Terima kasih</button>
         </div>
 
         <div class="bouquet-grid" id="bouquet-list">
             @foreach ($products as $item)
                 @php
                     $isOut = !$item->is_available || $item->status === 'out';
+                    $badgeClass = $isOut ? 'badge-out' : 'badge-' . $item->status;
                     $badgeLabel = match (true) {
                             $isOut => 'Stok habis',
                             $item->status === 'low' => 'Stok terbatas',
-                            $item->status === 'best' => 'Best seller',
+                            $item->status === 'best' => 'Terlaris',
                             default => 'Stok Tersedia',
                         };
                 @endphp
@@ -80,7 +81,7 @@
                     data-price="{{ $item->product_price }}">
 
                     <div class="card-image-box">
-                        <span class="stock-badge badge-{{ $item->status }}">{{ $badgeLabel }}</span>
+                        <span class="stock-badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                         @if ($item->img_product)
                             <img src="{{ asset('images/' . $item->img_product) }}" alt="{{ $item->name_product }}">
                         @endif

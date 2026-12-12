@@ -26,16 +26,16 @@
         @php
             // Data dummy template kartu, nanti diganti data asli dari backend
             $cardTemplates = [
-                ['name' => 'Soft Lilac', 'bg' => '#EFE7FC', 'text' => '#000000'],
-                ['name' => 'Spring', 'bg' => '#FBD9E7', 'text' => '#000000'],
-                ['name' => 'Fresh Green', 'bg' => '#0B8457', 'text' => '#FFFFFF'],
-                ['name' => 'Sunlight', 'bg' => '#FFB020', 'text' => '#000000'],
+                ['name' => 'Lilac Lembut', 'bg' => '#EFE7FC', 'text' => '#000000'],
+                ['name' => 'Musim Semi', 'bg' => '#FBD9E7', 'text' => '#000000'],
+                ['name' => 'Hutan', 'bg' => '#0B8457', 'text' => '#FFFFFF'],
+                ['name' => 'Cahaya Matahari', 'bg' => '#FFB020', 'text' => '#000000'],
             ];
         @endphp
 
         <div class="page-heading">
             <h1 class="page-title">TULIS KARTU UCAPANMU</h1>
-            <p class="page-subtitle">Pilih template untuk kartu ucapanmu dan tuliskan!</p>
+            <p class="page-subtitle">Pilih desain untuk kartu ucapanmu dan tuliskan!</p>
         </div>
 
         <div class="card-layout">
@@ -45,7 +45,7 @@
                 <section class="step-card">
                     <div class="step-header">
                         <span class="step-number">1</span>
-                        <h2 class="step-title">PILIH TEMPLATE</h2>
+                        <h2 class="step-title">PILIH DESAIN</h2>
                     </div>
 
                     <div class="template-list">
@@ -71,13 +71,13 @@
 
                     <div class="field">
                         <label for="card-to">Penerima</label>
-                        <input type="text" id="card-to" class="text-input" placeholder="To my beloved,">
+                        <input type="text" id="card-to" class="text-input" placeholder="Untuk kesayanganku,">
                     </div>
 
                     <div class="message-block">
                         <div class="field">
                             <label for="card-message">Pesan</label>
-                            <textarea id="card-message" class="text-input message-input" maxlength="200" placeholder="Keep it short, warm, and card-size"></textarea>
+                            <textarea id="card-message" class="text-input message-input" maxlength="200" placeholder="Tulis secara singkat dan hangat"></textarea>
                         </div>
                         <div class="message-meta">
                             <span>Pesan maksimal 200 karakter</span>
@@ -88,7 +88,7 @@
 
                     <div class="field">
                         <label for="card-from">Pengirim</label>
-                        <input type="text" id="card-from" class="text-input" placeholder="With hugs,">
+                        <input type="text" id="card-from" class="text-input" placeholder="Dengan hangat, [namamu]">
                     </div>
                 </section>
 
@@ -112,8 +112,8 @@
 
                 <p class="field-error save-error is-hidden"></p>
 
+                <p class='caption'>Kartu akan dicetak ukuran A6 dan diselipkan pada buket</p>
                 <button type="button" class="primary-button save-card-button">Simpan Kartu</button>
-                {{-- Alamat Batal sekaligus dipakai sebagai tujuan setelah simpan, sesuaikan dengan route keranjang --}}
                 <a href="/keranjang" class="ghost-button cancel-card-link">Batal</a>
             </div>
         </div>

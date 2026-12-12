@@ -119,6 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
         box.classList.toggle('is-compact', cardCount === 0);
         box.querySelector('.gift-card-count').textContent = cardCount + '/' + data.qty;
 
+        box.querySelectorAll('.add-card-button').forEach((btn) => {
+            btn.disabled = !canAddCard;
+            btn.classList.toggle('is-disabled', !canAddCard);
+            btn.title = !canAddCard ? 'Kuota kartu ucapan sudah penuh' : '';
+        });
+
         const list = box.querySelector('.gift-card-list');
         list.innerHTML = '';
         data.cards.forEach((card) => list.append(buildCardRow(card)));
@@ -431,6 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
             toggleEmptyCartState();
             return;
         } else if (event.target.closest('.add-card-button')) {
+            const addBtn = event.target.closest('.add-card-button');
+            if (addBtn.disabled || addBtn.classList.contains('is-disabled')) return;
             goToCardPage(id);
             return;
         } else if (event.target.closest('.edit-card-button')) {
@@ -464,6 +472,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.persisted) window.location.reload();
     });
 
-    restoreFormState();  
+    restoreFormState();
     renderAll();
 });
