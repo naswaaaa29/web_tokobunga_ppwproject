@@ -17,7 +17,9 @@ class custom_options extends Model
     protected $fillable = [
         'id_custom',
         'option_category',
+        'flower_category',
         'custom_name',
+        'description',
         'custom_price',
         'img_option',
         'is_available',

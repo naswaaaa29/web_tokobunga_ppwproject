@@ -30,9 +30,9 @@
     <!-- Data Dummy -->
     @php
         $sizes = [
-            ['name' => 'Kecil', 'data_size' => 'Buket Kecil', 'max' => 10, 'price' => 100000, 'img' => 'size-Kecil.jpeg', 'best' => false, 'selected' => false],
-            ['name' => 'Sedang', 'data_size' => 'Buket Sedang', 'max' => 15, 'price' => 150000, 'img' => 'size-Sedang.jpeg', 'best' => true, 'selected' => true],
-            ['name' => 'Besar', 'data_size' => 'Buket Besar', 'max' => 20, 'price' => 200000, 'img' => 'size-Besar.jpg', 'best' => false, 'selected' => false],
+            ['name' => 'Kecil', 'data_size' => 'Buket Kecil', 'max' => 10, 'price' => 100000, 'img' => 'size-small.jpeg', 'best' => false, 'selected' => false],
+            ['name' => 'Sedang', 'data_size' => 'Buket Sedang', 'max' => 15, 'price' => 150000, 'img' => 'size-medium.jpeg', 'best' => true, 'selected' => true],
+            ['name' => 'Besar', 'data_size' => 'Buket Besar', 'max' => 20, 'price' => 200000, 'img' => 'size-large.jpg', 'best' => false, 'selected' => false],
         ];
 
         $flowerCategories = [
@@ -250,7 +250,7 @@
                                 <span class="badge-bestseller">Terlaris</span>
                             @endif
                             <div class="size-photo-slot">
-                                <img src="{{ asset('Images/' . $size['img']) }}" alt="{{ $size['data_size'] }}" onerror="this.style.display='none';">
+                                <img src="{{ asset('images/img_custom/' . $size['img']) }}" alt="{{ $size['data_size'] }}" onerror="this.style.display='none';">
                             </div>
                             <div class="size-card-info">
                                 <h3>{{ $size['name'] }}</h3>
@@ -300,13 +300,34 @@
                         </div>
 
                         <!-- Grid Kartu Bunga -->
-                        <div class="flower-grid">
+                         <div class="flower-grid">
                             @foreach ($flowers as $flower)
+                                @php
+                                    $keyword = match ($flower['category']) {
+                                        'mawar'        => 'rose',
+                                        'tulip'        => 'tulip',
+                                        'lilies'       => 'lily',
+                                        'anyelir'      => 'carnation',
+                                        'gerbera'      => 'gerbera',
+                                        'daisy-krisan' => 'chrysanthemum',
+                                        'hortensia'    => 'hydrangea',
+                                        'anggrek'      => 'orchid',
+                                        'peony'        => 'peony',
+                                        'filler'       => 'flower',
+                                        'specialty'    => 'flower',
+                                        'daun-hias'    => 'leaf',
+                                        default        => 'flower',
+                                    };
+                                    // lock = biar gambar tiap kartu konsisten, nggak berubah pas refresh
+                                    $imgUrl = 'https://loremflickr.com/320/320/' . $keyword . ',flower?lock=' . ($loop->index + 1);
+                                @endphp
                                 <div class="flower-card"
-                                     data-category="{{ $flower['category'] }}"
-                                     data-flower-name="{{ $flower['name'] }}">
+                                    data-category="{{ $flower['category'] }}"
+                                    data-flower-name="{{ $flower['name'] }}"
+                                    data-flower-img="{{ $imgUrl }}"
+                                    data-price="15000">
                                     <div class="flower-photo-slot">
-                                        <img src="{{ asset('images/' . $flower['img']) }}" alt="{{ $flower['name'] }}" onerror="this.style.display='none';">
+                                        <img src="{{ $imgUrl }}" alt="{{ $flower['name'] }}" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                     <div class="flower-card-body">
                                         <h4>{{ $flower['name'] }}</h4>
@@ -518,36 +539,55 @@
         </div>
     </main>
 
-    <script>
-        const btnAddToCartServer = document.getElementById('btnAddToCart');
-        if (btnAddToCartServer) {
-            // capture: true -> baca ringkasan SEBELUM custom-buket.js me-reset wizard
-            btnAddToCartServer.addEventListener('click', () => {
-                if (typeof window.checkLoginBeforeOrder === 'function' && !window.checkLoginBeforeOrder()) return;
-
-                const sizeName = document.getElementById('summarySizeName')?.textContent.trim() || 'Custom Bouquet';
-                const price = parseInt((document.getElementById('summarySubtotal')?.textContent || '0').replace(/[^\d]/g, ''), 10) || 0;
-                const flowerCount = document.getElementById('summaryFlowerCount')?.textContent.trim() || '';
-                const wrapper = document.getElementById('summaryWrapperName')?.textContent.trim() || '';
-                const addons = document.getElementById('summaryAddonsName')?.textContent.trim() || '';
-                const note = document.getElementById('floristNote')?.value.trim() || '';
-
-                const notes = `Ukuran: ${sizeName}; Bunga: ${flowerCount}; Wrapper: ${wrapper}; Add-on: ${addons}`
-                            + (note ? `; Catatan: ${note}` : '');
-
-                fetch('/keranjang/add-custom', {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                    },
-                    body: JSON.stringify({ name: 'Custom Buket - ' + sizeName, price: price, notes: notes }),
-                });
-            }, true);
+    <style>
+        #bouquetPreviewStage { position: relative; overflow: hidden; }
+        #bouquetPreviewStage .preview-stem {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 90px; height: 90px;
+            object-fit: contain;
+            transform-origin: center bottom;
+            transition: transform .15s ease;
+            pointer-events: none;
         }
-    </script>
+    </style>
 
+    <script>
+        function renderBouquetPreview() {
+            const stage = document.getElementById('bouquetPreviewStage');
+            if (!stage) return;
+
+            const stems = [];
+            document.querySelectorAll('#step-2 .flower-card').forEach(card => {
+                const qty = parseInt(card.querySelector('.qty-val')?.textContent || '0', 10) || 0;
+                const img = card.dataset.flowerImg;
+                if (img) for (let i = 0; i < qty; i++) stems.push(img);
+            });
+
+            stage.querySelectorAll('.preview-stem').forEach(e => e.remove());
+
+            const n = stems.length;
+            stems.forEach((src, i) => {
+                const el = document.createElement('img');
+                el.src = src;
+                el.className = 'preview-stem';
+                const angle  = n > 1 ? (i / n) * 360 : 0;
+                const radius = n > 1 ? 60 : 0;
+                const x = Math.cos(angle * Math.PI / 180) * radius - 45;
+                const y = Math.sin(angle * Math.PI / 180) * radius - 45;
+                el.style.transform = `translate(${x}px, ${y}px) rotate(${(angle - 90) / 4}deg)`;
+                stage.appendChild(el);
+            });
+
+            const counter = document.getElementById('currentFlowerCount');
+            if (counter) counter.textContent = n;
+        }
+
+        document.querySelector('#step-2 .flower-grid')
+            ?.addEventListener('click', () => setTimeout(renderBouquetPreview, 0));
+        document.getElementById('btnResetFlowers')
+            ?.addEventListener('click', () => setTimeout(renderBouquetPreview, 0));
+    </script>
     @include('footer')
 </body>
 </html>

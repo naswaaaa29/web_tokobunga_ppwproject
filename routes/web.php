@@ -11,6 +11,7 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\CustomOptionsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,9 +28,10 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/custom-buket', function () {
-    return view('custom-buket');
-})->name('custom-buket');
+Route::get('/custom-buket', [CustomOptionsController::class, 'index'])->name('custom-buket');
+// Route::get('/custom-buket', function () {
+//     return view('custom-buket');
+// })->name('custom-buket');
 
 Route::get('/syarat-dan-ketentuan', function () {
     return view('s&k');
