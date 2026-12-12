@@ -52,8 +52,8 @@
             <h3 class="footer-heading">Bantuan</h3>
             <ul class="footer-links">
                 <li><a href="{{ url('/beranda#faq') }}">FAQ</a></li>
-                <li><a href="#">Cara pembayaran</a></li>
-                <li><a href="#">Pengiriman dan ambil di toko</a></li>
+                <li><a href="{{ url('/cara-pembayaran')}}">Cara pembayaran</a></li>
+                <li><a href="{{ url('/bantuan-pengiriman')}}">Pengiriman dan ambil di toko</a></li>
                 <li><a href="{{ url('/syarat-dan-ketentuan')}}">Syarat dan ketentuan</a></li>
             </ul>
         </div>

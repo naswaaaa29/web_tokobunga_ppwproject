@@ -40,7 +40,9 @@ export default defineConfig({
                 'resources/js/admin-orders.js',
                 'resources/css/admin-statistics.css',
                 'resources/js/admin-statistics.js',
-                'resources/css/s&k.css'
+                'resources/css/s&k.css',
+                'resources/css/bantuan-pengiriman.css',
+                'resources/css/carapembayaran.css'
             ],
             refresh: true,
         }),

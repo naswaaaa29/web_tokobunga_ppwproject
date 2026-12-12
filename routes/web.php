@@ -37,6 +37,14 @@ Route::get('/syarat-dan-ketentuan', function () {
     return view('s&k');
 });
 
+Route::get('/bantuan-pengiriman', function () {
+    return view('bantuan-pengiriman');
+});
+
+Route::get('/cara-pembayaran', function () {
+    return view('carapembayaran');
+});
+
 Route::get('/catalogue', [CatalogController::class, 'index'])->name('catalogue');
 
 Route::get('/kartu', function () {
