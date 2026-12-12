@@ -26,10 +26,10 @@
     @php
         $statusTabs = [
             ['key' => 'all', 'label' => 'Semua'],
-            ['key' => 'accepted', 'label' => 'Accepted'],
-            ['key' => 'arranging', 'label' => 'Arranging'],
-            ['key' => 'preparing', 'label' => 'Preparing'],
-            ['key' => 'completed', 'label' => 'Completed'],
+            ['key' => 'accepted', 'label' => 'Diterima'],
+            ['key' => 'arranging', 'label' => 'Dirangkai'],
+            ['key' => 'preparing', 'label' => 'Sedang disiapkan'],
+            ['key' => 'completed', 'label' => 'Selesai!'],
         ];
 
         $orders = [
@@ -41,7 +41,7 @@
                 'date' => '14 Des',
                 'schedule' => 'Dikirim hari ini',
                 'status' => 'preparing',
-                'status_label' => 'Preparing',
+                'status_label' => 'Sedang disiapkan',
                 'card_msg' => 'Selamat ulang tahun! Semoga sehat dan bahagia selalu.',
                 'img' => 'scarlet romance.png',
             ],
@@ -53,7 +53,7 @@
                 'date' => '13 Des',
                 'schedule' => 'Selesai diantar 13 Des',
                 'status' => 'completed',
-                'status_label' => 'Completed',
+                'status_label' => 'Selesai!',
                 'card_msg' => 'Lekas sembuh ya, semangat!',
                 'img' => 'meadow fresh.png',
             ],
@@ -65,7 +65,7 @@
                 'date' => '12 Des',
                 'schedule' => 'Dikirim besok, 10.00 WIB',
                 'status' => 'arranging',
-                'status_label' => 'Arranging',
+                'status_label' => 'Dirangkai',
                 'card_msg' => 'Happy Graduation! Sukses selalu ke depannya.',
                 'img' => 'golden sunshine.png',
             ],
@@ -77,7 +77,7 @@
                 'date' => '11 Des',
                 'schedule' => 'Dikirim 15 Des, 14.00 WIB',
                 'status' => 'accepted',
-                'status_label' => 'Accepted',
+                'status_label' => 'Diterima',
                 'card_msg' => '-',
                 'img' => 'sweet spring.png',
             ],
@@ -89,7 +89,7 @@
                 'date' => '10 Des',
                 'schedule' => 'Dikirim hari ini',
                 'status' => 'preparing',
-                'status_label' => 'Preparing',
+                'status_label' => 'Sedang disiapkan',
                 'card_msg' => 'Terima kasih banyak atas bantuannya!',
                 'img' => 'fairy floss.png',
             ],
@@ -101,7 +101,7 @@
                 'date' => '9 Des',
                 'schedule' => 'Selesai diantar 9 Des',
                 'status' => 'completed',
-                'status_label' => 'Completed',
+                'status_label' => 'Selesai!',
                 'card_msg' => 'Happy Anniversary!',
                 'img' => 'scarlet romance.png',
             ],
@@ -113,7 +113,7 @@
                 'date' => '8 Des',
                 'schedule' => 'Dikirim besok, 13.00 WIB',
                 'status' => 'arranging',
-                'status_label' => 'Arranging',
+                'status_label' => 'Dirangkai',
                 'card_msg' => 'Semoga harimu menyenangkan.',
                 'img' => null,
             ],
@@ -125,7 +125,7 @@
                 'date' => '7 Des',
                 'schedule' => 'Dikirim 16 Des, 09.00 WIB',
                 'status' => 'accepted',
-                'status_label' => 'Accepted',
+                'status_label' => 'Diterima',
                 'card_msg' => 'Untuk Ibu tersayang.',
                 'img' => 'blushing peony.png',
             ],
@@ -138,21 +138,17 @@
         {{-- Topbar Judul & Profil --}}
         <div class="dashboard-topbar">
             <div class="greeting-box">
-                <h1>Orders</h1>
+                <h1>Pesanan</h1>
                 <p>Lacak pesanan dari diterima sampai selesai.</p>
             </div>
 
             <div class="user-dropdown">
                 <button type="button" class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">
                     <span class="user-avatar">N</span>
-                    <span>Nazwa Ismi Z.</span>
+                    <span>Admin Florist</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ url('/') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
@@ -277,10 +273,10 @@
                 <div class="form-group">
                     <label for="modalOrderStatus">Status Pesanan</label>
                     <select id="modalOrderStatus">
-                        <option value="accepted">Accepted</option>
-                        <option value="arranging">Arranging</option>
-                        <option value="preparing">Preparing</option>
-                        <option value="completed">Completed</option>
+                        <option value="accepted">Diterima</option>
+                        <option value="arranging">Dirangkai</option>
+                        <option value="preparing">Sedang disiapkan</option>
+                        <option value="completed">Selesai!</option>
                     </select>
                 </div>
 

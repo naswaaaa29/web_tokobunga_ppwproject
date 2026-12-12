@@ -26,21 +26,17 @@
     <main class="admin-main">
         <div class="dashboard-topbar">
             <div class="greeting-box">
-                <h1>Inventory</h1>
+                <h1>Stok</h1>
                 <p>Pantau stok bunga di tokomu.</p>
             </div>
 
             <div class="user-dropdown">
                 <button type="button" class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">
                     <span class="user-avatar">N</span>
-                    <span>Nazwa Ismi Z.</span>
+                    <span>Admin Florist</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ url('/') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
@@ -110,7 +106,7 @@
                                     <span class="stock-pill {{ $statusClass }}">{{ $statusText }}</span>
                                 </td>
                                 <td class="col-action">
-                                    <button type="button" class="btn-restock">Restock</button>
+                                    <button type="button" class="btn-restock">Isi ulang stok</button>
                                 </td>
                             </tr>
                         @endforeach
@@ -123,7 +119,7 @@
     <div class="admin-modal-overlay" id="restockModalOverlay">
         <div class="admin-modal-box">
             <div class="admin-modal-header">
-                <h2>Restock Produk</h2>
+                <h2>Isi Ulang Produk</h2>
                 <button type="button" class="modal-close-btn" data-close-modal="restockModalOverlay">
                     <span class="material-symbols-outlined">close</span>
                 </button>
@@ -227,8 +223,8 @@
                 <div class="form-group">
                     <label for="newStockCategory">Kategori</label>
                     <select id="newStockCategory" name="category" required>
-                        <option value="Bouquet">Bouquet</option>
-                        <option value="Flower">Flower</option>
+                        <option value="Bouquet">Buket</option>
+                        <option value="Flower">Bunga</option>
                         <option value="Wrapper">Wrapper</option>
                     </select>
                 </div>

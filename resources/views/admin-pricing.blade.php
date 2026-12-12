@@ -16,7 +16,8 @@
         'resources/css/admin.css',
         'resources/css/admin-pricing.css',
         'resources/js/global.js',
-        'resources/js/admin-pricing.js'
+        'resources/js/admin-pricing.js',
+        'resources/js/admin-select.js'
     ])
 </head>
 
@@ -28,21 +29,17 @@
         {{-- Topbar Judul & Profil --}}
         <div class="dashboard-topbar">
             <div class="greeting-box">
-                <h1>Pricing</h1>
+                <h1>Harga</h1>
                 <p>Atur harga jual, margin, dan diskon produk</p>
             </div>
 
             <div class="user-dropdown">
                 <button type="button" class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">
                     <span class="user-avatar">N</span>
-                    <span>Nazwa Ismi Z.</span>
+                    <span>Admin Florist</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ url('/') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
@@ -122,11 +119,11 @@
 
                         @csrf
                         <div class="bulk-field">
-                            <select id="bulkCategory" name="category" required>
+                            <select id="bulkCategory" name="category" required data-custom-select="pill">
                                 <option value="" selected disabled>Kategori</option>
                                 <option value="all">Semua Kategori</option>
-                                <option value="Bouquet">Bouquet</option>
-                                <option value="Flower">Flower</option>
+                                <option value="Bouquet">Buket</option>
+                                <option value="Flower">Bunga</option>
                                 <option value="Wrapper">Wrapper</option>
                             </select>
                             <span class="material-symbols-outlined select-arrow">keyboard_arrow_down</span>

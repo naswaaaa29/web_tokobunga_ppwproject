@@ -28,14 +28,14 @@
             ['key' => 'buket', 'label' => 'Buket'],
             ['key' => 'bunga-satuan', 'label' => 'Bunga Satuan'],
             ['key' => 'wrapper', 'label' => 'Wrapper'],
-            ['key' => 'accessory', 'label' => 'Accessory'],
+            ['key' => 'accessory', 'label' => 'Aksesoris'],
         ];
     @endphp
 
     <main class="admin-main">
         <div class="dashboard-topbar">
             <div class="greeting-box">
-                <h1>Catalog</h1>
+                <h1>Katalog</h1>
                 <p>Kelola semua produk, bunga, wrapper, dan aksesoris di tokomu.</p>
             </div>
 
@@ -46,10 +46,6 @@
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ route('logout') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
@@ -177,7 +173,7 @@
                             <option value="buket">Buket</option>
                             <option value="bunga-satuan">Bunga Satuan</option>
                             <option value="wrapper">Wrapper</option>
-                            <option value="accessory">Accessory</option>
+                            <option value="accessory">Aksesoris</option>
                         </select>
                     </div>
                 </div>

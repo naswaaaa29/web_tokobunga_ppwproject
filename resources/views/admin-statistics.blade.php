@@ -25,17 +25,17 @@
 
     @php
         $kpiCards = [
-            ['id' => 'statRevenue', 'label' => 'Total revenue', 'value' => 'Rp50.000.000'],
-            ['id' => 'statOrders', 'label' => 'Total orders', 'value' => '320'],
+            ['id' => 'statRevenue', 'label' => 'Total pendapatan', 'value' => 'Rp50.000.000'],
+            ['id' => 'statOrders', 'label' => 'Total pesanan', 'value' => '320'],
             ['id' => 'statAvgOrder', 'label' => 'Rata-rata order', 'value' => 'Rp156.000'],
             ['id' => 'statNewCustomers', 'label' => 'Pelanggan baru', 'value' => '48'],
         ];
 
         $categorySales = [
-            ['name' => 'Bouquet', 'percent' => 80],
-            ['name' => 'Standing flower', 'percent' => 55],
+            ['name' => 'Buket', 'percent' => 80],
+            ['name' => 'Karangan Bunga', 'percent' => 55],
             ['name' => 'Hampers', 'percent' => 40],
-            ['name' => 'Dried flower', 'percent' => 25],
+            ['name' => 'Bunga kering', 'percent' => 25],
         ];
 
         $bestSellers = [
@@ -49,21 +49,17 @@
         {{-- Topbar Judul & Profil --}}
         <div class="dashboard-topbar">
             <div class="greeting-box">
-                <h1>Statistics</h1>
+                <h1>Statistik</h1>
                 <p>Ringkasan performa penjualan tokomu.</p>
             </div>
 
             <div class="user-dropdown">
                 <button type="button" class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">
                     <span class="user-avatar">N</span>
-                    <span>Nazwa Ismi Z.</span>
+                    <span>Admin Florist</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
-                    <a href="{{ url('/profile') }}" class="dropdown-item">
-                        <span class="material-symbols-outlined dropdown-icon">person</span>
-                        <span>Profil Toko</span>
-                    </a>
                     <a href="{{ url('/') }}" class="dropdown-item logout">
                         <span class="material-symbols-outlined dropdown-icon">logout</span>
                         <span>Keluar</span>
@@ -87,7 +83,7 @@
             {{-- Kartu Kiri: Grafik Garis Revenue --}}
             <section class="stats-panel">
                 <div class="stats-panel-header">
-                    <h2 id="chartTitle">Revenue Mingguan</h2>
+                    <h2 id="chartTitle">Pendapatan Mingguan</h2>
                     <button type="button" class="btn-period-toggle" id="periodToggleBtn" data-period="7d">7 hari</button>
                 </div>
 
@@ -132,7 +128,7 @@
                         <tr>
                             <th>Produk</th>
                             <th>Terjual</th>
-                            <th>Revenue</th>
+                            <th>Pendapatan</th>
                         </tr>
                     </thead>
                     <tbody>

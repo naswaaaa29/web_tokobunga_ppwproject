@@ -41,28 +41,28 @@
         $statsCards = [
             [
                 'icon' => 'assignment',
-                'label' => 'Total orders',
+                'label' => 'Total pesanan',
                 'value' => '13',
                 'trend' => null,
                 'trend_type' => null,
             ],
             [
                 'icon' => 'account_balance_wallet',
-                'label' => 'Total revenue',
+                'label' => 'Total pendapatan',
                 'value' => 'Rp50.000.000',
                 'trend' => '↑ 12%',
                 'trend_type' => 'up',
             ],
             [
                 'icon' => 'inventory_2',
-                'label' => 'Low stock',
+                'label' => 'Stok menipis',
                 'value' => '3',
                 'trend' => '↓ 5%',
                 'trend_type' => 'down',
             ],
             [
                 'icon' => 'receipt_long',
-                'label' => 'New orders',
+                'label' => 'Pesanan baru',
                 'value' => '30',
                 'trend' => '↑ 67%',
                 'trend_type' => 'up',
@@ -72,14 +72,14 @@
         $salesDays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 
         $recentOrders = [
-            ['id' => '#ORD-145', 'customer' => 'Nazwa I.', 'items' => '1× Pink Roses Bouquet', 'total' => 'Rp350.000', 'date' => '14 Des', 'status' => 'Preparing', 'status_class' => 'preparing'],
-            ['id' => '#ORD-144', 'customer' => 'Nazwa I.', 'items' => '1× White Lily Bundle', 'total' => 'Rp275.000', 'date' => '13 Des', 'status' => 'Completed', 'status_class' => 'completed'],
-            ['id' => '#ORD-143', 'customer' => 'Nazwa I.', 'items' => '1× Sunflower Joy', 'total' => 'Rp220.000', 'date' => '12 Des', 'status' => 'Arranging', 'status_class' => 'arranging'],
-            ['id' => '#ORD-142', 'customer' => 'Nazwa I.', 'items' => '1× Tulip Garden Mix', 'total' => 'Rp310.000', 'date' => '11 Des', 'status' => 'Accepted', 'status_class' => 'accepted'],
-            ['id' => '#ORD-141', 'customer' => 'Nazwa I.', 'items' => "1× Baby's Breath Vase", 'total' => 'Rp190.000', 'date' => '10 Des', 'status' => 'Preparing', 'status_class' => 'preparing'],
-            ['id' => '#ORD-140', 'customer' => 'Nazwa I.', 'items' => '1× Red Rose Dozen', 'total' => 'Rp450.000', 'date' => '9 Des', 'status' => 'Completed', 'status_class' => 'completed'],
-            ['id' => '#ORD-139', 'customer' => 'Nazwa I.', 'items' => '1× Lavender Bundle', 'total' => 'Rp180.000', 'date' => '8 Des', 'status' => 'Arranging', 'status_class' => 'arranging'],
-            ['id' => '#ORD-138', 'customer' => 'Nazwa I.', 'items' => '1× Peony Blush Box', 'total' => 'Rp520.000', 'date' => '7 Des', 'status' => 'Accepted', 'status_class' => 'accepted'],
+            ['id' => '#ORD-145', 'customer' => 'Nazwa I.', 'items' => '1× Pink Roses Bouquet', 'total' => 'Rp350.000', 'date' => '14 Des', 'status' => 'Sedang disiapkan', 'status_class' => 'preparing'],
+            ['id' => '#ORD-144', 'customer' => 'Nazwa I.', 'items' => '1× White Lily Bundle', 'total' => 'Rp275.000', 'date' => '13 Des', 'status' => 'Selesai!', 'status_class' => 'completed'],
+            ['id' => '#ORD-143', 'customer' => 'Nazwa I.', 'items' => '1× Sunflower Joy', 'total' => 'Rp220.000', 'date' => '12 Des', 'status' => 'Dirangkai', 'status_class' => 'arranging'],
+            ['id' => '#ORD-142', 'customer' => 'Nazwa I.', 'items' => '1× Tulip Garden Mix', 'total' => 'Rp310.000', 'date' => '11 Des', 'status' => 'Diterima', 'status_class' => 'accepted'],
+            ['id' => '#ORD-141', 'customer' => 'Nazwa I.', 'items' => "1× Baby's Breath Vase", 'total' => 'Rp190.000', 'date' => '10 Des', 'status' => 'Sedang disiapkan', 'status_class' => 'preparing'],
+            ['id' => '#ORD-140', 'customer' => 'Nazwa I.', 'items' => '1× Red Rose Dozen', 'total' => 'Rp450.000', 'date' => '9 Des', 'status' => 'Selesai!', 'status_class' => 'completed'],
+            ['id' => '#ORD-139', 'customer' => 'Nazwa I.', 'items' => '1× Lavender Bundle', 'total' => 'Rp180.000', 'date' => '8 Des', 'status' => 'Dirangkai', 'status_class' => 'arranging'],
+            ['id' => '#ORD-138', 'customer' => 'Nazwa I.', 'items' => '1× Peony Blush Box', 'total' => 'Rp520.000', 'date' => '7 Des', 'status' => 'Diterima', 'status_class' => 'accepted'],
         ];
 
         $topSelling = [
@@ -101,13 +101,13 @@
         <div class="dashboard-topbar">
             <div class="greeting-box">
                 <h1>Selamat sore, Florist!</h1>
-                <p>Here's what's happening in your store today.</p>
+                <p>Berikut ringkasan aktivitas di toko Anda hari ini.</p>
             </div>
 
             <div class="user-dropdown" id="adminProfileDropdown">
                 <button type="button" class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">
                     <span class="user-avatar">N</span>
-                    <span>Nazwa Ismi Z.</span>
+                    <span>Admin Florist</span>
                     <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span>
                 </button>
                 <div class="dropdown-menu">
@@ -148,7 +148,7 @@
                     <div class="dash-card-header">
                         <div class="dash-card-title">
                             <span class="material-symbols-outlined">bar_chart</span>
-                            <h2>Sales Overview</h2>
+                            <h2>Ringkasan Penjualan</h2>
                         </div>
 
                         <div class="period-select-wrap">
@@ -187,7 +187,7 @@
                     <div class="dash-card-header">
                         <div class="dash-card-title">
                             <span class="material-symbols-outlined">assignment</span>
-                            <h2>Recent Orders</h2>
+                            <h2>Pesanan Terbaru</h2>
                         </div>
                         <a href="{{ url('/admin-orders') }}" class="lihat-semua">Lihat semua &rarr;</a>
                     </div>
@@ -197,8 +197,8 @@
                             <thead>
                                 <tr>
                                     <th>Order ID</th>
-                                    <th>Customer</th>
-                                    <th>Items</th>
+                                    <th>Pelanggan</th>
+                                    <th>Produk</th>
                                     <th>Total</th>
                                     <th>Tanggal</th>
                                     <th>Status</th>
@@ -232,7 +232,7 @@
                     <div class="dash-card-header">
                         <div class="dash-card-title">
                             <span class="material-symbols-outlined">emoji_events</span>
-                            <h2>Top Selling</h2>
+                            <h2>Terlaris</h2>
                         </div>
                         <a href="{{ url('/admin-catalog') }}" class="lihat-semua">Lihat semua &rarr;</a>
                     </div>
@@ -260,7 +260,7 @@
                     <div class="dash-card-header">
                         <div class="dash-card-title">
                             <span class="material-symbols-outlined">inventory_2</span>
-                            <h2>Inventory Alert</h2>
+                            <h2>Peringatan Stok</h2>
                         </div>
                     </div>
 
@@ -274,7 +274,7 @@
                                         <p>{{ $alert['left'] }}</p>
                                     </div>
                                 </div>
-                                <a href="{{ url('/admin-inventory') }}" class="btn-restock">Restock</a>
+                                <a href="{{ url('/admin-inventory') }}" class="btn-restock">Isi ulang stok</a>
                             </div>
                         @endforeach
                     </div>
