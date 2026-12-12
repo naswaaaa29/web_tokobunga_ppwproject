@@ -39,13 +39,27 @@
                     <input type="text" id="search-bouquet" placeholder="Cari buket atau bunga...">
                     </div>
 
-                <div class="sort-box">
-                    <select id="sort-bouquet">
-                        <option value="newest">Terbaru</option>
-                        <option value="price-asc">Harga Terendah</option>
-                        <option value="price-desc">Harga Tertinggi</option>
-                    </select>
-                    <span class="material-symbols-outlined">expand_more</span>
+                <div class="sort-box" id="sort-dropdown">
+                    <button type="button" class="sort-trigger" id="sort-trigger"
+                        aria-haspopup="listbox" aria-expanded="false">
+                        <span class="sort-label" id="sort-label">Terbaru</span>
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+
+                    <ul class="sort-menu" role="listbox" aria-label="Urutkan buket">
+                        <li>
+                            <button type="button" class="sort-option active" data-value="newest"
+                                role="option" aria-selected="true">Terbaru</button>
+                        </li>
+                        <li>
+                            <button type="button" class="sort-option" data-value="price-asc"
+                                role="option" aria-selected="false">Harga Terendah</button>
+                        </li>
+                        <li>
+                            <button type="button" class="sort-option" data-value="price-desc"
+                                role="option" aria-selected="false">Harga Tertinggi</button>
+                        </li>
+                    </ul>
                 </div>
             </div>
 

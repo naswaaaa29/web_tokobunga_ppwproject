@@ -96,7 +96,7 @@
                                         <div class="item-detail">
                                             <div>
                                                 <h3 class="item-name">{{ $item['name'] }}</h3>
-                                                <p class="item-price">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                                                <p class="item-price">Rp{{ number_format($item['price'], 0, ',', '.') }}</p>
                                             </div>
                                             <div class="quantity-picker">
                                                 <button type="button" class="quantity-button quantity-minus">
@@ -110,7 +110,7 @@
                                         </div>
                                     </div>
                                     <div class="item-side">
-                                        <p class="item-total">Rp. {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}</p>
+                                        <p class="item-total">Rp{{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}</p>
                                         <button type="button" class="delete-item">
                                             <span class="material-symbols-outlined">delete</span>
                                             <span>Hapus</span>
@@ -129,7 +129,7 @@
                                             <span class="material-symbols-outlined">redeem</span>
                                             Kartu Ucapan
                                         </span>
-                                        <span class="gift-card-note">Opsional · Rp 5.000 per kartu · <span class="gift-card-count">0/{{ $item['qty'] }}</span> terisi</span>
+                                        <span class="gift-card-note">Opsional · Rp5.000 per kartu · <span class="gift-card-count">0/{{ $item['qty'] }}</span> terisi</span>
                                         <button type="button" class="outline-button add-card-button compact-add-button"><span class="material-symbols-outlined">add</span></button>
                                     </div>
 
@@ -190,7 +190,7 @@
                                 <span class="material-symbols-outlined option-checked">check_circle</span>
                                 <span class="option-unchecked"></span>
                             </span>
-                            <span class="option-name">Delivery</span>
+                            <span class="option-name">Pengiriman</span>
                             <span class="option-description">Buketnya dikirimkan ke alamatmu</span>
                         </label>
 
@@ -201,7 +201,7 @@
                                 <span class="material-symbols-outlined option-checked">check_circle</span>
                                 <span class="option-unchecked"></span>
                             </span>
-                            <span class="option-name">Pickup</span>
+                            <span class="option-name">Ambil di Toko</span>
                             <span class="option-description">Ambil buketnya di toko kami</span>
                         </label>
                     </div>
@@ -231,7 +231,7 @@
                                     >
                                     <div class="saved-address-top">
                                         <span class="saved-address-badge">{{ $addr['label'] }}</span>
-                                        <span class="saved-address-shipping">Ongkir {{ 'Rp. ' . number_format($addr['shipping'], 0, ',', '.') }}</span>
+                                        <span class="saved-address-shipping">Ongkir {{ 'Rp' . number_format($addr['shipping'], 0, ',', '.') }}</span>
                                     </div>
                                     <p class="saved-address-text">{{ $addr['address'] }}</p>
                                 </label>
@@ -246,7 +246,7 @@
                                 class="text-input"
                                 placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota..."
                             >
-                            <small class="shipping-estimate-note">Estimasi ongkir flat area Jabodetabek: <strong>Rp. 20.000</strong></small>
+                            <small class="shipping-estimate-note">Estimasi ongkir flat area Jabodetabek: <strong>Rp20.000</strong></small>
                         </div>
                     </div>
 
@@ -289,15 +289,15 @@
                 <hr class="summary-divider">
 
                 <ul class="summary-list">
-                    <li class="summary-row"><span class="summary-label">Subtotal</span><strong class="summary-value summary-subtotal">Rp. 0</strong></li>
-                    <li class="summary-row"><span class="summary-label summary-gift-label">Kartu Ucapan × 0</span><strong class="summary-value summary-gift-total">Rp. 0</strong></li>
+                    <li class="summary-row"><span class="summary-label">Subtotal</span><strong class="summary-value summary-subtotal">Rp0</strong></li>
+                    <li class="summary-row"><span class="summary-label summary-gift-label">Kartu Ucapan × 0</span><strong class="summary-value summary-gift-total">Rp0</strong></li>
                     <li class="summary-row"><span class="summary-label">Ongkos Kirim</span><span class="summary-label summary-shipping">Isi Alamat Dahulu</span></li>
                 </ul>
                 <hr class="summary-divider">
 
                 <div class="summary-total-row">
                     <span>Total</span>
-                    <strong class="summary-total">RP. 0</strong>
+                    <strong class="summary-total">RP0</strong>
                 </div>
 
                 <button type="button" class="primary-button checkout-trigger">Lanjut ke Pembayaran</button>
@@ -329,7 +329,7 @@
         <div class="mobile-checkout-bar" id="mobile-checkout-bar">
             <div class="mobile-total-info">
                 <span class="mobile-total-label">TOTAL PEMBAYARAN</span>
-                <strong class="mobile-summary-total">RP. 0</strong>
+                <strong class="mobile-summary-total">RP0</strong>
             </div>
             <button type="button" class="primary-button mobile-pay-button checkout-trigger">Lanjut ke Pembayaran</button>
         </div>

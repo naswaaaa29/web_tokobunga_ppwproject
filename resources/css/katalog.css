@@ -77,12 +77,14 @@ main{
     width: 200px;
 }
 
-.sort-box select {
+.sort-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     height: 48px;
-    padding: 0 16px;
-    
-    appearance: none;
+    padding: 0 12px 0 16px;
+
     background-color: #FFFFFF;
     border: 1px solid #5F5780;
     border-radius: 10px;
@@ -90,15 +92,85 @@ main{
     font-family: inherit;
     font-size: 14px;
     color: #1E1536;
+    text-align: left;
     cursor: pointer;
 }
 
-.sort-box span{
-    position: absolute;
-    right: 12px;
+.sort-trigger:hover {
+    border-color: #D91B5B;
+}
+
+.sort-trigger:focus-visible {
+    outline: 2px solid #3C5BDA;
+    outline-offset: 2px;
+}
+
+.sort-trigger .material-symbols-outlined {
     font-size: 20px;
     color: #1E1536;
     pointer-events: none;
+    transition: transform 0.2s ease;
+}
+
+.sort-box.open .sort-trigger {
+    border-color: #D91B5B;
+}
+
+.sort-box.open .sort-trigger .material-symbols-outlined {
+    transform: rotate(180deg);
+}
+
+.sort-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+
+    list-style: none;
+    background-color: #FFFFFF;
+    border: 1px solid #FBD9E7;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 20px rgba(30, 21, 54, 0.15);
+
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 300;
+}
+
+.sort-box.open .sort-menu {
+    display: flex;
+}
+
+.sort-option {
+    width: 100%;
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+    background: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #1E1536;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sort-option:hover {
+    background-color: #FCE7EF;
+    color: #D91B5B;
+}
+
+.sort-option.active {
+    background-color: #FBD9E7;
+    color: #D91B5B;
+    font-weight: 600;
+}
+
+.sort-option:focus-visible {
+    outline: 2px solid #3C5BDA;
 }
 
 .katalog-count {

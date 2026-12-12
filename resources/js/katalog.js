@@ -2,7 +2,11 @@ const cards = Array.from(document.querySelectorAll('.bouquet-card'));
 const paginationBar = document.getElementById('pagination-bar');
 const countText = document.getElementById('katalog-count');
 const searchInput = document.getElementById('search-bouquet');
-const sortSelect = document.getElementById('sort-bouquet');
+const sortDropdown = document.getElementById('sort-dropdown');
+const sortTrigger = document.getElementById('sort-trigger');
+const sortLabel = document.getElementById('sort-label');
+const sortOptionBtns = document.querySelectorAll('.sort-option');
+let sortValue = 'newest';
 const categoryTabs = document.querySelectorAll('.category-tab');
 const listContainer = document.getElementById('bouquet-list');
 
@@ -27,9 +31,9 @@ function renderKatalog() {
     });
 
     // Urutkan harga terendah/tertinggi
-    if (sortSelect.value === 'price-asc') {
+    if (sortValue === 'price-asc') {
         filtered.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
-    } else if (sortSelect.value === 'price-desc') {
+    } else if (sortValue === 'price-desc') {
         filtered.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
     }
 
@@ -131,10 +135,52 @@ searchInput.addEventListener('input', () => {
     renderKatalog();
 });
 
-sortSelect.addEventListener('change', () => {
-    currentPage = 1;
-    renderKatalog();
-});
+// Dropdown urutkan custom (Select bawaan browser tidak bisa di-style)
+function setSortValue(value) {
+    sortValue = value;
+
+    sortOptionBtns.forEach((btn) => {
+        const isActive = btn.dataset.value === value;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) sortLabel.textContent = btn.textContent.trim();
+    });
+}
+
+function closeSortMenu() {
+    sortDropdown.classList.remove('open');
+    sortTrigger.setAttribute('aria-expanded', 'false');
+}
+
+if (sortDropdown && sortTrigger) {
+    sortTrigger.addEventListener('click', () => {
+        const isOpen = sortDropdown.classList.toggle('open');
+        sortTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    sortOptionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setSortValue(btn.dataset.value);
+            closeSortMenu();
+            currentPage = 1;
+            renderKatalog();
+            sortTrigger.focus();
+        });
+    });
+
+    // Tutup dropdown saat klik di luar
+    document.addEventListener('click', (e) => {
+        if (!sortDropdown.contains(e.target)) closeSortMenu();
+    });
+
+    // Tutup dropdown dengan tombol Escape
+    sortDropdown.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeSortMenu();
+            sortTrigger.focus();
+        }
+    });
+}
 
 // Tombol "Hapus Pencarian" di Empty State
 if (btnClearSearch) {
@@ -151,7 +197,7 @@ if (btnResetAll) {
     btnResetAll.addEventListener('click', () => {
         searchInput.value = '';
         activeCategory = 'semua';
-        sortSelect.value = 'newest';
+        setSortValue('newest');
         categoryTabs.forEach((t) => {
             t.classList.toggle('active', t.dataset.category === 'semua');
         });

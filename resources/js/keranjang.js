@@ -3,7 +3,7 @@ const STORAGE_KEY = 'floreaKeranjang';
 const FORM_KEY = 'floreaCheckoutForm';
 
 function formatRupiah(angka) {
-    return 'Rp. ' + angka.toLocaleString('id-ID');
+    return 'Rp' + angka.toLocaleString('id-ID');
 }
 
 function loadState() {
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return {
                 isValidAddress: true,
                 cost: 0,
-                label: 'Gratis',
+                label: 'Rp0',
                 addressText: 'Ambil di Toko Florea',
             };
         }
