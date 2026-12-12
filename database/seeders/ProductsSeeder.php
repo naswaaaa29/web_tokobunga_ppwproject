@@ -3,12 +3,15 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 use App\Models\Products;
 
 class ProductsSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->copySeedImages();
+
         Products::create([
             'id_product'    => 'PRD001',
             'name_product'  => 'Buket Mawar Merah',
@@ -44,5 +47,26 @@ class ProductsSeeder extends Seeder
             'img_product'   => null,
             'is_available'  => false,
         ]);
+    }
+
+    private function copySeedImages(): void
+    {
+        $source = database_path('seeders/seed_images');
+        $dest   = public_path('images');
+
+        if (!File::exists($source)) {
+            return; 
+        }
+
+        if (!File::exists($dest)) {
+            File::makeDirectory($dest, 0755, true);
+        }
+
+        foreach (File::files($source) as $file) {
+            $target = $dest . DIRECTORY_SEPARATOR . $file->getFilename();
+            if (!File::exists($target)) {
+                File::copy($file->getPathname(), $target);
+            }
+        }
     }
 }
